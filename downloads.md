@@ -148,10 +148,7 @@ the repository's `verify` workflow runs.
 - **The filled rows are the Authority's errors, not transcription errors.** Where
   a time is filled and noted, the published value is reproduced exactly and the
   note says why it cannot be right.
-- **Nothing here is modelled or corrected.** This is what the Authority said. The
-  reconstruction that *does* reproduce an unseen year is the subject of the
-  [main report](reports/reverse-engineering/), and it is kept separate on purpose
- , a file that quietly blended the two would be worth much less than either.
+- **Nothing here is modelled or corrected.** These files show what the Authority published. The reconstruction is covered separately in the [main report](reports/reverse-engineering/). Keeping published values and calculated values separate makes the archive easier to audit.
 - **2027 is not an independent test.** See the note above.
 
 *The method and the evidence are in the reports, the files are here so that the
