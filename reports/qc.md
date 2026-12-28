@@ -6,7 +6,7 @@ permalink: /reports/qc/
 lang: en
 direction: ltr
 translation_url: /ar/reports/qc/
-translation_status: pending
+translation_status: review
 ---
 
 # Can the archive be trusted?

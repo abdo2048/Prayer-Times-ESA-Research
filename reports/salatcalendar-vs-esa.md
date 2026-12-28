@@ -6,7 +6,7 @@ permalink: /reports/salatcalendar-vs-esa/
 lang: en
 direction: ltr
 translation_url: /ar/reports/salatcalendar-vs-esa/
-translation_status: pending
+translation_status: review
 ---
 
 # salatcalendar.com and ESA: a comparison with unresolved locations

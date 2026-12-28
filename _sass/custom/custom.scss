@@ -296,6 +296,17 @@ html[dir="rtl"] .side-bar + .main {
   display: block;
 }
 
+/* Keep the hover state active while the pointer crosses the visual gap. */
+.glossary-term__tooltip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.5rem;
+  height: 0.5rem;
+  background: transparent;
+}
+
 .glossary-term__arabic {
   display: block;
   margin-top: 0.45rem;

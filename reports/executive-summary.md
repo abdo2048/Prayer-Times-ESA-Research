@@ -6,7 +6,7 @@ permalink: /reports/executive-summary/
 lang: en
 direction: ltr
 translation_url: /ar/reports/executive-summary/
-translation_status: pending
+translation_status: translated
 ---
 
 # Executive summary

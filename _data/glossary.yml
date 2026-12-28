@@ -1,36 +1,54 @@
 reconstruction:
   term: Reconstruction
+  term_ar: "إعادة الاشتقاق"
   arabic_proposal: "إعادة الاشتقاق"
   definition: "A calculation method inferred from published prayer times and then tested against those values. It is not a copy of the Authority's software."
+  definition_ar: "طريقة حساب نستنتجها من مواقيت الصلاة التي تنشرها الهيئة، ثم نختبرها بمقارنة نتائجها بتلك المواقيت. وهي ليست نسخة من برنامج الهيئة."
 forward-validation:
   term: Forward validation
+  term_ar: "التحقق المستقبلي"
   arabic_proposal: "التحقق المستقبلي"
   definition: "A check against a later data set that was not used to fit the model parameters. It tests whether the method continues to perform well beyond the period used for fitting."
+  definition_ar: "اختبار الطريقة على بيانات لاحقة لم تُستخدم في تقدير معلمات النموذج. يبيّن هذا الاختبار ما إذا كانت الطريقة تحتفظ بأدائها الجيد بعد فترة تقدير المعلمات."
 clean-subset:
   term: Clean subset
-  arabic_proposal: "subset نظيف"
+  term_ar: "المجموعة الفرعية السليمة"
+  arabic_proposal: "المجموعة الفرعية السليمة"
   definition: "The 75-city portion of the 2027 calendar retained for the headline comparison after three city blocks with incorrect labels were excluded."
+  definition_ar: "الجزء الذي يضم 75 مدينة من تقويم 2027، بعد استبعاد سجلات ثلاث مدن ظهرت بأسماء غير صحيحة. ويُستخدم هذا الجزء في المقارنة الرئيسية."
 published-value:
   term: Published value
+  term_ar: "القيمة المنشورة"
   arabic_proposal: "القيمة المنشورة"
   definition: "One prayer-time entry as served by ESA for one city on one date. The archive preserves the published value even when another check shows it is physically impossible."
+  definition_ar: "قيمة واحدة من مواقيت الصلاة التي يعرضها موقع الهيئة لمدينة واحدة في تاريخ محدد. يحتفظ الأرشيف بالقيمة كما نُشرت، حتى إذا أظهر فحص آخر أنها مستحيلة فلكيًا."
 city-day:
   term: City-day
+  term_ar: "يوم-مدينة"
   arabic_proposal: "يوم-مدينة"
   definition: "One row for one city on one date. Each row contains six prayer-time values."
+  definition_ar: "سجل واحد لمدينة واحدة في تاريخ واحد. ويحتوي كل سجل على ست قيم لمواقيت الصلاة."
 fajr:
   term: Fajr
+  term_ar: "الفجر"
   arabic_proposal: "الفجر"
   definition: "The dawn prayer. In the recovered ESA method, its start is set by a solar depression angle of 19.5 degrees."
+  definition_ar: "صلاة الفجر. تبدأ وفق الطريقة التي استنتجتها الدراسة عندما تكون الشمس على زاوية انخفاض مقدارها 19.5 درجة تحت الأفق."
 solar-declination:
   term: Solar declination
+  term_ar: "ميل الشمس"
   arabic_proposal: "ميل الشمس"
   definition: "The Sun's angular position north or south of the celestial equator. It changes through the year and affects the time of each solar event."
+  definition_ar: "الموضع الزاوي للشمس شمال خط الاستواء السماوي أو جنوبه. ويتغير خلال السنة، ويؤثر في توقيت الظواهر الشمسية."
 equation-of-time:
   term: Equation of time
+  term_ar: "معادلة الزمن"
   arabic_proposal: "معادلة الزمن"
   definition: "The difference between apparent solar time and mean clock time. It shifts the clock time of local solar noon and the other solar events."
+  definition_ar: "الفرق بين الزمن الشمسي الظاهري والزمن المتوسط الذي تقيسه الساعة. ويؤثر هذا الفرق في توقيت الظهر الشمسي وبقية الظواهر الشمسية."
 coordinate-era:
   term: Coordinate era
+  term_ar: "فترة الإحداثيات"
   arabic_proposal: "فترة الإحداثيات"
   definition: "A period during which the effective coordinates inferred from one city's published prayer times remain stable. These periods are inferred from ESA's output, not read from its internal database."
+  definition_ar: "فترة تظل فيها الإحداثيات الفعلية المستنتجة من مواقيت مدينة معينة مستقرة. وقد استنتجت الدراسة هذه الفترات من القيم المنشورة، ولم تحصل عليها من قاعدة بيانات الهيئة الداخلية."

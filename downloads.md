@@ -10,7 +10,7 @@ description: >-
 lang: en
 direction: ltr
 translation_url: /ar/downloads/
-translation_status: pending
+translation_status: translated
 ---
 
 # Downloads

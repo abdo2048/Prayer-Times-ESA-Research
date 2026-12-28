@@ -6,7 +6,7 @@ permalink: /reports/claims/
 lang: en
 direction: ltr
 translation_url: /ar/reports/claims/
-translation_status: pending
+translation_status: translated
 ---
 
 # The project's claims and how to test them

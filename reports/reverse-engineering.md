@@ -6,7 +6,7 @@ permalink: /reports/reverse-engineering/
 lang: en
 direction: ltr
 translation_url: /ar/reports/reverse-engineering/
-translation_status: pending
+translation_status: review
 ---
 
 # How ESA's prayer-time method was recovered
