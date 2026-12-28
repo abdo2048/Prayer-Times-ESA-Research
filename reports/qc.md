@@ -554,9 +554,17 @@ pre-merge draft state and are left as written.
 executive summary and `reports/README.md` still described the ~8-second
 afternoon bias as an open limit even though D-027 and `FINDINGS.md` section 12.16
 withdrew it. Both public summaries now record the withdrawal and leave only
-the unexplained eastward coordinate offset open, the detailed report and
+the unexplained eastward coordinate offset open. The detailed report and
 historical entries are unchanged. The scoring-table label was changed to
 **historical sample (period-specific city coordinates)**, with “coordinate era”
 defined as a per-city stable period and a note that boundaries can differ by
-city. No archive row, measurement, model number, workbook or code changed;
-the site was rebuilt from the edited documentation.
+city. No archive row, measurement, model number, workbook or code changed. The site was rebuilt from the edited documentation.
+
+
+*2026-12-28 (repository rename).* The repository was renamed to
+`Prayer-Times-ESA-Research`. The Pages site now publishes at
+**https://abdo2048.github.io/Prayer-Times-ESA-Research/**. The migration commit
+`da560e1` passed the full `verify` workflow (run `52282804684`) and the Pages
+workflow built and deployed that exact commit successfully (run
+`52284296680`). The historical release entry above keeps the former URL
+because it records the site address at the time of that release.
