@@ -95,10 +95,10 @@ The archive also gives other researchers and developers a reproducible way to te
 
 | Question | Report |
 |---|---|
-| How was the method recovered? | [How ESA computes the prayer times](reverse-engineering/) |
-| Can the archive be trusted? | [Data quality](qc/) |
-| Does Dar al-Ifta calculate independently? | [Dar al-Ifta](dar-alifta/) |
-| What happened in the salatcalendar comparison? | [salatcalendar.com vs ESA](salatcalendar-vs-esa/) |
-| What are the ten main claims and how could they be disproved? | [The claims](claims/) |
-| Which outside sources were not used? | [Sources registry](sources-registry/) |
-| Where is the full experiment record? | [FINDINGS.md](../findings/) |
+| How was the method recovered? | [How ESA computes the prayer times](../reverse-engineering/) |
+| Can the archive be trusted? | [Data quality](../qc/) |
+| Does Dar al-Ifta calculate independently? | [Dar al-Ifta](../dar-alifta/) |
+| What happened in the salatcalendar comparison? | [salatcalendar.com vs ESA](../salatcalendar-vs-esa/) |
+| What are the ten main claims and how could they be disproved? | [The claims](../claims/) |
+| Which outside sources were not used? | [Sources registry](../sources-registry/) |
+| Where is the full experiment record? | [FINDINGS.md](../../findings/) |

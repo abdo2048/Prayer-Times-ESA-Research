@@ -16,7 +16,7 @@ translation_status: pending
 
 This report checks whether the archive is a faithful copy of the prayer times ESA published. It explains how the data was collected, what was checked against the live site and printed records, and where the source itself has gaps or impossible values.
 
-It does not explain the calculation method. That is covered in [How ESA computes the prayer times](reverse-engineering/).
+It does not explain the calculation method. That is covered in [How ESA computes the prayer times](../reverse-engineering/).
 
 ## What this report covers
 

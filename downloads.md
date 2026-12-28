@@ -25,7 +25,7 @@ The files are stored in the repository rather than served by the website. The li
 
 The workbooks preserve the six times ESA published on its [daily prayer-times page](https://www.esa.gov.eg/praytimes.aspx). The archive was collected directly from that page through its ASP.NET WebForms calendar postback. The six harvest runs took place between **2026-12-07 and 2026-12-17**. Each request returned the Authority's city table for one date. The project did not calculate or interpolate the times in these files.
 
-ESA also served its own 2027 calendar ahead of the year. Those values were harvested on **2026-12-16** and are included as published. The [data-quality report](reports/qc/) explains how the archive was collected and checked.
+ESA also served its own 2027 calendar ahead of the year. Those values were harvested on **2026-12-16** and are included as published. The [data-quality report](../reports/qc/) explains how the archive was collected and checked.
 
 ---
 
@@ -148,7 +148,7 @@ the repository's `verify` workflow runs.
 - **The filled rows are the Authority's errors, not transcription errors.** Where
   a time is filled and noted, the published value is reproduced exactly and the
   note says why it cannot be right.
-- **Nothing here is modelled or corrected.** These files show what the Authority published. The reconstruction is covered separately in the [main report](reports/reverse-engineering/). Keeping published values and calculated values separate makes the archive easier to audit.
+- **Nothing here is modelled or corrected.** These files show what the Authority published. The reconstruction is covered separately in the [main report](../reports/reverse-engineering/). Keeping published values and calculated values separate makes the archive easier to audit.
 - **2027 is not an independent test.** See the note above.
 
 *The method and the evidence are in the reports, the files are here so that the

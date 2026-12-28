@@ -36,7 +36,7 @@ full description of each.
 
 ### Geographic boundary and place data
 
-These sources were examined while trying to recover ESA's per-city coordinates. **None of them contributes to a reported number.** The coordinates in the [technical report](reverse-engineering/) are inferred by fitting the published times against a Meeus ephemeris. They were not taken from any of the datasets listed here.
+These sources were examined while trying to recover ESA's per-city coordinates. **None of them contributes to a reported number.** The coordinates in the [technical report](../reverse-engineering/) are inferred by fitting the published times against a Meeus ephemeris. They were not taken from any of the datasets listed here.
 
 | Source | Publisher / origin | What it contains | Why it is not incorporated | What it must not be used for |
 |---|---|---|---|---|

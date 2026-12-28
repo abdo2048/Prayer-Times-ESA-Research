@@ -28,7 +28,7 @@ This file is the detailed record of the investigation. It keeps the experiments,
 5. **Some apparent confirmations are copies, not independent calculations.** Dar al-Ifta's values match ESA's in 20 archived snapshots. This supports the archive's fidelity but does not independently test the method.
 6. **Several limits remain open.** The exact software ESA runs is unknown. The city coordinates are inferred rather than read from the Authority's database. A small eastward offset remains unexplained, and minute-only data cannot separate the physical and fitted horizon values.
 
-For the current interpretation and exact denominators, start with [the executive summary](reports/executive-summary/) and [the technical report](reports/reverse-engineering/). This file remains the complete experiment trail.
+For the current interpretation and exact denominators, start with [the executive summary](../reports/executive-summary/) and [the technical report](../reports/reverse-engineering/). This file remains the complete experiment trail.
 
 ---
 
