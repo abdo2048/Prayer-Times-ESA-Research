@@ -9,56 +9,33 @@ translation_url: /ar/reports/dar-alifta/
 translation_status: pending
 ---
 
-# Dar al-Ifta al-Misriyyah and ESA: mirror, not second computation
+# Dar al-Ifta republishes ESA's prayer times
 
-**A self-contained verdict. No prior reading required.**
+Dar al-Ifta al-Misriyyah (دار الإفتاء المصرية), Egypt's official fatwa body, also displays daily prayer times. The key question is whether it calculates those times independently or republishes the values served by the Egyptian General Authority of Survey.
 
-*Written 2026-12-13. Evidence: 20 archived snapshots plus a live endpoint test.*
+The evidence points to republication. A live comparison matched all 24 values tested. A second comparison of archived snapshots matched all 20 snapshots across sixteen months.
 
----
+## How Dar al-Ifta serves the times
 
-## 0. The question
-
-Egypt's **Dar al-Ifta al-Misriyyah** (دار الإفتاء المصرية) — the country's official fatwa body, and the source many people cite when they want an "official" prayer time — publishes prayer times on its website. ESA (the Egyptian General Authority of Survey) also publishes them.
-
-Two possibilities:
-
-1. Dar al-Ifta computes prayer times itself, in which case its times are a genuine **second opinion** and any disagreement with ESA is meaningful.
-2. Dar al-Ifta republishes ESA's numbers, in which case it is **not evidence of anything** beyond ESA, and its output can be used as corroboration of ESA's data but never as a check on ESA's method.
-
-This report settles it. The answer is **2, unambiguously**, with a specific and testable mechanism.
-
----
-
-## 1. How Dar al-Ifta serves the times
-
-The prayer table is delivered by a small server-side fragment, not by a page render:
+The prayer table comes from a small server-side endpoint:
 
 ```
 GET https://www.dar-alifta.org/ar/Partial/_TimePrayer?town=<city>
 ```
 
-Properties worth knowing, all confirmed by direct request:
+Direct requests confirmed these behaviours:
 
-- **No session, cookie, viewstate or authentication.** A bare GET returns the table.
-- **Today only.** Passing a `date=` parameter is silently ignored; the fragment always describes the current date.
-- **One city per request**, selected by the `town` query parameter.
-- **Unknown town falls back to Cairo** rather than erroring, so a bad parameter produces plausible-looking output — a trap for a harvester.
-- The city list itself is a `<select>` with a hardcoded option list, and one of its entries is literally **`45792`** — a leaked database ID where a place name should be. That is a small but telling sign of a hand-maintained lookup table rather than a geodetic dataset.
+- No session, cookie, viewstate or authentication is required. A plain GET returns the table.
+- The endpoint serves the current day. A `date=` parameter is ignored.
+- One city is requested at a time through the `town` parameter.
+- An unknown town silently falls back to Cairo. A harvester must check the selected city rather than trusting a successful response.
+- The city selector contains a value of `45792`, which appears to be a database ID rather than a place name.
 
-Sample fragment content for a Cairo request (whitespace as served):
+A Cairo response contains six time strings, but no AM or PM markers. The spacing and leading zeroes are also inconsistent. These details matter when another application parses the fragment.
 
-```
-5 :5      6:37      11:46      2:36      4:55      6:17
-```
+## Live comparison
 
-Six times, no AM/PM markers, colons padded inconsistently.
-
----
-
-## 2. Live comparison, 2026-12-07
-
-ESA's calendar and Dar al-Ifta's fragment were queried for the same cities on the same day.
+On 7 December 2026, the ESA calendar and Dar al-Ifta endpoint were queried for the same four cities.
 
 | City | Values compared | Identical | Different |
 |---|---:|---:|---:|
@@ -68,66 +45,46 @@ ESA's calendar and Dar al-Ifta's fragment were queried for the same cities on th
 | الأقصر (Luxor) | 6 | 6 | 0 |
 | **Total** | **24** | **24** | **0** |
 
-Every value, every city. Not "within a minute" — **identical**.
+All 24 values were identical, not merely within one minute.
 
----
+## Archived comparison
 
-## 3. Historical comparison, 2025-04 → 2026-11
+A single day cannot show whether the match persists. The project therefore retrieved the endpoint from Internet Archive snapshots and compared each result with the matching ESA archive row.
 
-A single day proves nothing; a shared upstream could drift, or a copy could go stale. So the fragment was harvested from the Internet Archive across its whole available history.
+The process used `scripts/dar_wayback_discover.mjs` to find snapshots, then `scripts/dar_wayback_harvest.mjs` to retrieve and parse the six times. The comparison is stored in `data/dar_wayback.json`.
 
-Method: `scripts/dar_wayback_discover.mjs` lists snapshots of the prayer page, `dar_wayback_harvest.mjs` requests each one through the Wayback Machine with `id_` (raw, un-rewritten) delivery, parses the six times, and `--compare` joins each against the ESA archive row for that date and city.
+**Result: 20 snapshots from April 2025 to November 2026. All 20 matched ESA. No values differed.**
 
-**Result: 20 snapshots, spanning 2025-04 to 2026-11 → 20 identical, 0 differing.** Stored at `data/dar_wayback.json`.
+The snapshots span sixteen months, including a daylight-saving change and a leap-year boundary. That long, exact agreement supports the conclusion that Dar al-Ifta republishes ESA's values.
 
-Sixteen months, no drift, no stale copy, no divergence. A separately maintained computation would not stay bit-identical to another organisation's output across sixteen months, including a DST change and a leap-year boundary.
+## Why the two sites can look different
 
----
+Three display problems can make the same values appear to disagree.
 
-## 4. Why people think the two disagree
+1. **Dhuhr can appear with a PM marker.** The full-page display showed Cairo's Dhuhr as `11:46 م`, or 11:46 PM, where the time should be marked AM.
+2. **The fragment omits AM and PM markers.** It returns strings such as `5 :5` and `2:36`. A consumer that assumes PM can shift several prayers by twelve hours.
+3. **The next-prayer highlight uses the wrong Asr hour.** The page compares against a hardcoded hour of 2 in an otherwise 24-hour calculation. After noon, the highlight can point to the wrong row.
 
-Three concrete presentation bugs on Dar al-Ifta's side create the *impression* of difference while the numbers agree. All three were reproduced.
+These are display and parsing problems. They do not show a difference in the underlying prayer-time calculation.
 
-**(1) Dhuhr is printed with a PM marker.** The full-page render shows Cairo's Dhuhr as `11:46 م` — 11:46 **PM** — where it should be `11:46 ص` (AM). Anyone reading the page sees an obviously impossible noon prayer, and reasonably concludes the source is different or broken.
+## What this comparison establishes
 
-**(2) The fragment omits the markers entirely.** `_TimePrayer` returns `5 :5`, `2:36` — no `ص`/`م` at all. A consumer that assumes PM gets Asr at 02:36 and Maghrib at 04:55, i.e. a table shifted by twelve hours in four places. This is the most common way a downstream app ends up "disagreeing with ESA" while using ESA's numbers.
+Dar al-Ifta is a second host for the same published numbers. Its output is useful as corroboration that ESA served those values. It is not an independent test of ESA's method because the two sites do not appear to run separate calculations.
 
-**(3) The "next prayer" highlight is wrong from noon onward.** The page's `highlightNextPrayer()` compares against a hardcoded `{asr: hour 2}` in what is otherwise a 24-hour comparison. So from midday the highlight points at the wrong row. It is cosmetic, but it makes the table *look* internally inconsistent, which invites the conclusion that the times themselves are unreliable.
+The endpoint is also not a substitute for a historical archive. It serves the current day only, and the available Wayback coverage is sparse.
 
-None of the three is an astronomical disagreement. All three are display logic.
+## Reproduce the comparison
 
----
-
-## 5. Verdict
-
-> **Dar al-Ifta al-Misriyyah republishes ESA's prayer times. It is a mirror, not a second computation.**
-
-Consequences, stated carefully:
-
-- **As corroboration:** Dar al-Ifta's output is independent *evidence about ESA's data* — it confirms that ESA has served the same numbers continuously since at least 2025-04, from a second host, through a second code path. That is genuinely useful for the archive's integrity case.
-- **As a check on ESA's method:** it is worth **nothing**. A mirror cannot disagree with its source, so agreement tells you nothing about whether the method is right.
-- **As an authority:** citing Dar al-Ifta as an independent confirmation of ESA's times is a category error, even though the numbers are correct. It is the same number, twice.
-- **As a fallback data source:** it is unusable for history — the endpoint serves today only, and the Wayback coverage is sparse (20 snapshots over 16 months).
-
----
-
-## 6. Reproduction
+From the repository's `scripts` directory:
 
 ```bash
-cd scripts
-node dar_wayback_harvest.mjs --compare   # 20 snapshots vs the archive: 20 identical, 0 differ
+node dar_wayback_harvest.mjs --compare
 ```
 
-The live endpoint can be checked by hand in one request:
+The live endpoint can be checked directly:
 
 ```bash
 curl "https://www.dar-alifta.org/ar/Partial/_TimePrayer?town=%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"
 ```
 
-and compared against `https://www.esa.gov.eg/praytimes.aspx` for the same day.
-
----
-
-## 7. One-line summary
-
-Twenty-four values on one day, twenty snapshots over sixteen months, zero differences, plus three display bugs on the republisher's side — **one source, one buggy mirror.**
+Compare the returned times with the same date and city on [ESA's prayer-times page](https://www.esa.gov.eg/praytimes.aspx).

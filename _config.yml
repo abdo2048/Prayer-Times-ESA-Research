@@ -28,6 +28,15 @@ defaults:
       type: pages
     values:
       layout: default
+  # This is a Liquid-rendered stylesheet page from Just the Docs, not an HTML
+  # content page. Put this more specific rule last because later defaults win.
+  - scope:
+      path: "assets/css/just-the-docs-head-nav.css"
+      type: pages
+    values:
+      lang: en
+      direction: ltr
+      layout: null
 
 # Just the Docs, pinned. The site is built by GitHub's own Pages runner, which
 # ships `github-pages` 232 (Jekyll 3.10.0, Liquid 4.0.4). 0.12.0 is the newest

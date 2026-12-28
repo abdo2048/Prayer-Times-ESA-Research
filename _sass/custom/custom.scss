@@ -253,3 +253,62 @@ html[dir="rtl"] .side-bar + .main {
   body { color: #111; font-size: 11pt; }
   .language-switcher { display: none; }
 }
+
+
+/* Inline glossary notes work with mouse, keyboard and touch. */
+.glossary-term {
+  display: inline;
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted currentColor;
+  text-decoration: none;
+  outline-offset: 0.18em;
+}
+
+.glossary-term__label {
+  text-decoration: none;
+}
+
+.glossary-term__tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  z-index: 100;
+  width: 22rem;
+  max-width: 82vw;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #202124;
+  box-shadow: 0 0.35rem 1rem rgba(15, 23, 42, 0.16);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+
+.glossary-term:hover .glossary-term__tooltip,
+.glossary-term:focus .glossary-term__tooltip,
+.glossary-term:focus-within .glossary-term__tooltip,
+.glossary-term:active .glossary-term__tooltip {
+  display: block;
+}
+
+.glossary-term__arabic {
+  display: block;
+  margin-top: 0.45rem;
+}
+
+.glossary-term__tooltip a {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-weight: 600;
+}
+
+html[dir="rtl"] .glossary-term__tooltip {
+  left: auto;
+  right: 0;
+  text-align: right;
+}

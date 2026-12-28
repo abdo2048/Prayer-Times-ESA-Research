@@ -1,0 +1,36 @@
+reconstruction:
+  term: Reconstruction
+  arabic_proposal: "إعادة الاشتقاق"
+  definition: "A calculation method inferred from published prayer times and then tested against those values. It is not a copy of the Authority's software."
+forward-validation:
+  term: Forward validation
+  arabic_proposal: "التحقق المستقبلي"
+  definition: "A check against a later data set that was not used to fit the model parameters. It tests whether the method continues to perform well beyond the period used for fitting."
+clean-subset:
+  term: Clean subset
+  arabic_proposal: "subset نظيف"
+  definition: "The 75-city portion of the 2027 calendar retained for the headline comparison after three city blocks with incorrect labels were excluded."
+published-value:
+  term: Published value
+  arabic_proposal: "القيمة المنشورة"
+  definition: "One prayer-time entry as served by ESA for one city on one date. The archive preserves the published value even when another check shows it is physically impossible."
+city-day:
+  term: City-day
+  arabic_proposal: "يوم-مدينة"
+  definition: "One row for one city on one date. Each row contains six prayer-time values."
+fajr:
+  term: Fajr
+  arabic_proposal: "الفجر"
+  definition: "The dawn prayer. In the recovered ESA method, its start is set by a solar depression angle of 19.5 degrees."
+solar-declination:
+  term: Solar declination
+  arabic_proposal: "ميل الشمس"
+  definition: "The Sun's angular position north or south of the celestial equator. It changes through the year and affects the time of each solar event."
+equation-of-time:
+  term: Equation of time
+  arabic_proposal: "معادلة الزمن"
+  definition: "The difference between apparent solar time and mean clock time. It shifts the clock time of local solar noon and the other solar events."
+coordinate-era:
+  term: Coordinate era
+  arabic_proposal: "فترة الإحداثيات"
+  definition: "A period during which the effective coordinates inferred from one city's published prayer times remain stable. These periods are inferred from ESA's output, not read from its internal database."
