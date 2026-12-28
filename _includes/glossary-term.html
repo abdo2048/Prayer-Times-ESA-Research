@@ -1,0 +1,13 @@
+{%- assign entry = site.data.glossary[include.key] -%}
+{% if entry %}
+<details class="glossary-term">
+  <summary>{{ include.label | default: entry.term | escape }}</summary>
+  <span class="glossary-term__tooltip" role="note">
+    <span>{{ entry.definition | escape }}</span>
+    <span class="glossary-term__arabic">Arabic proposal: <bdi lang="ar" dir="rtl">{{ entry.arabic_proposal | escape }}</bdi> <em>(draft)</em></span>
+    <a href="{{ '/glossary/' | relative_url }}#{{ include.key }}">Open glossary</a>
+  </span>
+</details>
+{% else %}
+{{ include.label }}
+{% endif %}

@@ -4,98 +4,97 @@ layout: default
 nav_order: 1
 permalink: /
 description: >-
-  How the Egyptian General Authority of Survey computes the prayer times it
-  publishes, recovered from its own calendar and proved against it.
+  An evidence-led reconstruction of the Egyptian General Authority of Survey
+  prayer-time method, tested against its published calendar.
 lang: en
 direction: ltr
 translation_url: /ar/
 translation_status: pending
 ---
 
-# Reading the ESA prayer-time archive
+# Can ESA's prayer-time method be recovered?
 
-The Egyptian General Authority of Survey (ESA, الهيئة المصرية العامة للمساحة)
-publishes prayer times for Egypt. This repository asks one question about them:
+The Egyptian General Authority of Survey (ESA, الهيئة المصرية العامة للمساحة) publishes six daily prayer times for cities across Egypt. It publishes the times to the nearest minute, but not the calculation details behind them.
 
-> **Given only the rounded minutes the Authority publishes, can its calculation
-> method be recovered — and how does that reconstruction perform against a later
-> ESA-published calendar when every use of that calendar is disclosed?**
+This project asks whether the method can be recovered from those published minutes, and whether the reconstructed method reproduces the Authority's results.
 
-It can, and it does. Fajr at 19.5°, Isha at 17.5°, standard Shafi'i Asr, a flat
-horizon with no elevation term, each prayer evaluated at its own instant. Fitted
-on the 2022–2026 numerical sample and evaluated on 2027 forward-validation data:
+**The method can be recovered.** The evidence points to the standard Egyptian calculation: Fajr at 19.5 degrees, Isha at 17.5 degrees, standard Shafi'i Asr, a flat horizon, and solar quantities evaluated at each prayer's own instant. City coordinates are inferred separately from the published times.
 
-| | exact | within ±1 minute |
-|---|---|---|
-| fit sample, 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
-| 2027 forward validation, clean 75-city subset, 164,250 values | **96.93 %** | **99.998 %** |
+The project tests that {% include glossary-term.html key="reconstruction" label="reconstruction" %} against an archive of 146,669 observations. The archive preserves what ESA published, including values that appear to be wrong.
 
-The 2027 calendar was excluded from numerical parameter fitting, but it was
-consulted once during D-030 method selection to choose the Asr convention. Its
-score is therefore **forward validation, not a completely untouched blind test**.
-The next genuinely untouched calendar is 2028. The score remains useful: it shows
-how the recovered method performs on ESA's later published calendar. The archive
-also contains source defects that the reconstruction does not reproduce: 31 of
-146,669 published rows are physically impossible, and 18 cities were wrong by up
-to 16 minutes in 2023. Those findings are documented, not silently corrected.
+## How closely does the method reproduce ESA?
 
----
+The historical sample covers 116,149 city-day rows and 696,894 individual prayer-time values. It runs from 1 January 2022 to 9 December 2026. The 2027 results are shown separately because that calendar was used once during method selection.
 
-## Start here
+| Test set | Model tier | Values compared | Exact match | Within ±1 minute |
+|---|---|---:|---:|---:|
+| Historical sample | v2.1 fitted | 696,894 | **89.249%** | **99.821%** |
+| Historical sample | v2.1 physical | 696,894 | **87.880%** | **99.801%** |
+| 2027 {% include glossary-term.html key="clean-subset" label="clean 75-city subset" %} | Forward validation | 164,250 | **96.926%** | **99.998%** |
+| 2027, all 78 cities | Forward validation | 170,820 | **93.244%** | **96.613%** |
 
-| | |
+The fitted tier uses a global latitude correction of +0.020 degrees and a fitted horizon of −0.845 degrees. The physical tier uses the standard −0.833 degree horizon and no latitude correction. Both results are reported so readers can distinguish the physical constants from the small improvement obtained by fitting two global parameters.
+
+## What the method uses
+
+| Part of the calculation | Recovered result |
 |---|---|
-| **[Executive summary](reports/executive-summary/)** | One page. What was done, what it found, what it does not claim. |
-| **[How ESA computes the times](reports/reverse-engineering/)** | The central report, §0–§17. The angles, the horizon, the coordinates, the rounding. |
-| **[Data quality](reports/qc/)** | Can the archive be trusted, and exactly where are its holes? |
-| **[Dar al-Ifta](reports/dar-alifta/)** | Is the second source independent, or the same numbers twice? |
+| Fajr and Isha | 19.5° and 17.5°, applied nationally |
+| Asr | Standard Shafi'i rule: one object-height plus the shadow at solar noon |
+| Solar position | Declination and equation of time evaluated at each prayer's own instant |
+| Horizon | Flat, with no elevation term |
+| Coordinates | Effective per-city positions inferred from the published times |
+| Rounding | Nearest minute |
 
-Then, once you know which report you care about:
+The project does not claim to have identified the exact software ESA runs. It shows that a standard astronomical calculation with the recovered settings reproduces the Authority's published results.
 
-| | |
+## What the archive reveals
+
+The archive is a faithful record of what ESA served. That does not mean every published value is astronomically correct.
+
+- **31 rows out of 146,669** contain physically impossible times. They affect 23 cities.
+- **18 cities** carry incorrect effective coordinates in part of 2023. The resulting times differ by up to 16 minutes.
+- Dar al-Ifta republishes ESA's values. Twenty archived snapshots match exactly, so it is not an independent calculation.
+- A comparison with salatcalendar.com remains incomplete because ten of the 24 city locations were not resolved by that service.
+
+These findings matter because copying an Authority's table also copies its errors. A reconstruction can be useful as an independent check, not just as another copy of the same values.
+
+## Start with the result, then follow the evidence
+
+| Read | What you will find |
 |---|---|
-| **[The ten claims](reports/claims/)** | Each with its status, the number carrying it, and the observation that would end it. |
-| **[Sources registry](reports/sources-registry/)** | Everything outside the repository we looked at and deliberately did *not* incorporate. |
-| **[Full evidence trail](findings/)** | `FINDINGS.md` — §1–§20, including every experiment that failed and every claim withdrawn. |
-| **[The reports index](reports/)** | The reading order, the status-marker scale, and what none of it establishes. |
+| [Executive summary](reports/executive-summary/) | The main findings, results and limits in one place. |
+| [How the method was recovered](reports/reverse-engineering/) | The astronomy, the inversion, the recovered parameters and the accuracy tests. |
+| [Data quality](reports/qc/) | How the archive was collected, checked and reconciled with ESA's live output. |
+| [The reports index](reports/) | A guide to each report and the evidence it contains. |
+| [The ten claims](reports/claims/) | Each major claim, its evidence and what could disprove it. |
+| [Downloads](downloads/) | Six annual workbooks and the source CSV export. |
+| [Full evidence record](findings/) | The experiments, corrections and decisions that built the project. |
+| [Glossary](glossary/) | Definitions of the technical terms used on this site. |
 
----
+## Where this could be wrong
 
-## What this is not
+The results have clear limits.
 
-It is not a religious authority, and it is not a prayer-time calculator. It is a
-description of what the Authority publishes, checked against what it publishes.
+- **The exact ESA software is unknown.** The output is consistent with a Meeus solar ephemeris to within seconds. That does not prove ESA uses that specific implementation.
+- **The coordinates are estimates.** Longitude is recovered to about ±0.02 degrees and latitude to about ±0.4 degrees. The original survey points have not been identified.
+- **The horizon cannot be pinned to one value.** Minute-rounded data does not separate the physical −0.833 degree horizon from the fitted −0.845 degree value. Unrounded ESA times would help resolve this.
+- **A small eastward coordinate offset remains unexplained.** It is not absorbed into the model as if it were measured.
+- **The archive starts in 2022.** The 2015 worked example is a single-date check, not a historical series.
+- **The 2027 score is forward validation, not a blind test.** The calendar was excluded from numerical parameter fitting but consulted once during D-030 to choose the Asr convention. The next untouched calendar is 2028.
 
-- **The software ESA runs is not identified.** The output matches a Meeus
-  ephemeris to within seconds; any ephemeris of comparable quality gives the same
-  answer.
-- **ESA's true coordinates are not recovered to survey precision.** Longitudes to
-  ±0.02°, latitudes only to ±0.4°.
-- **Nothing is claimed before 2022.** A 2015 reproduction is a single-date check,
-  not coverage.
-- **2027 is out-of-sample but not untouched.** It was consulted once, to choose
-  between Asr conventions. The next untouched calendar is 2028.
+## What this project is, and what it is not
 
----
+This is an independent study of the prayer times ESA publishes. It is not a religious authority, a fatwa, or a prayer-time application. It does not tell readers which timetable they should follow. It documents a method, tests it against published values, and makes the evidence available for others to inspect.
 
-## The archive itself
+## The archive
 
-2,191 of 2,191 dates present, 2022-01-01 → 2027-12-31, 146,669 city-days, 880,014
-published values. Every row is ESA server output; nothing is modelled. The
-export is tracked as gzipped CSV and rebuilds exactly:
+The tracked archive contains 2,191 dates from 1 January 2022 to 31 December 2027. It holds 146,669 city-day rows and 880,014 published values. Each row is copied from ESA's server output. No prayer time in the archive was calculated or interpolated by this project.
+
+The CSV export is the source for the working database and the six annual workbooks. Anyone can check the database rebuild with:
 
 ```sh
-node scripts/rebuild_db.mjs --verify     # prints IDENTICAL
+node scripts/rebuild_db.mjs --verify
 ```
 
-Every number on these pages is re-derivable from that export. The repository is
-at [github.com/abdo2048/testing1](https://github.com/abdo2048/Prayer-Times-ESA-Research).
-
-If you would rather have the times as files than as an argument, **[the downloads
-page](downloads/)** carries six annual Excel workbooks — 2022 through 2027, one
-row per city-day, the Authority's own values with its known errors marked rather
-than smoothed away — alongside the gzipped CSV export they were generated from.
-
-*This site publishes the reports, `FINDINGS.md` and the downloads index. The
-collaboration workspace, the raw harvest cache, and the scripts that produced
-them stay in the repository, where they are citable but not browsable.*
+The command must print `IDENTICAL`. The [repository](https://github.com/abdo2048/Prayer-Times-ESA-Research) contains the export, source material, scripts and full evidence record.
