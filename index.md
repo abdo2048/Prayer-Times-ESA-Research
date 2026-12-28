@@ -9,7 +9,7 @@ description: >-
 lang: en
 direction: ltr
 translation_url: /ar/
-translation_status: pending
+translation_status: translated
 ---
 
 # Can ESA's prayer-time method be recovered?
