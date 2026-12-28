@@ -1,14 +1,1 @@
-{% assign entry = site.data.glossary[include.key] %}
-{% if entry %}
-{% assign tooltip_id = include.id | default: include.key %}
-<span class="glossary-term" tabindex="0" aria-describedby="glossary-tooltip-{{ tooltip_id }}">
-  <span class="glossary-term__label">{{ include.label | default: entry.term | escape }}</span>
-  <span class="glossary-term__tooltip" id="glossary-tooltip-{{ tooltip_id }}" role="note">
-    <span>{{ entry.definition | escape }}</span>
-    <span class="glossary-term__arabic">Arabic proposal: <bdi lang="ar" dir="rtl">{{ entry.arabic_proposal | escape }}</bdi> <em>(draft)</em></span>
-    <a href="{{ '/glossary/' | relative_url }}#{{ include.key }}">Open glossary</a>
-  </span>
-</span>
-{% else %}
-{{ include.label }}
-{% endif %}
+{% assign entry = site.data.glossary[include.key] %}{% if entry %}{% assign tooltip_id = include.id | default: include.key %}<span class="glossary-term" tabindex="0" aria-describedby="glossary-tooltip-{{ tooltip_id }}"><span class="glossary-term__label">{{ include.label | default: entry.term | escape }}</span><span class="glossary-term__tooltip" id="glossary-tooltip-{{ tooltip_id }}" role="note"><span>{{ entry.definition | escape }}</span><span class="glossary-term__arabic">Arabic proposal: <bdi lang="ar" dir="rtl">{{ entry.arabic_proposal | escape }}</bdi> <em>(draft)</em></span><a href="{{ '/glossary/' | relative_url }}#{{ include.key }}">Open glossary</a></span></span>{% else %}{{ include.label }}{% endif %}
