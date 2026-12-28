@@ -17,6 +17,16 @@ baseurl: /Prayer-Times-ESA-Research
 # Untagged pages default to the English reading experience; page-level
 # `lang: ar` overrides this on corresponding Arabic routes.
 defaults:
+  # Just the Docs ships this stylesheet as a Liquid-rendered .css page.
+  # It must not inherit the site's HTML layout or the browser receives a
+  # complete HTML document where the header-navigation stylesheet belongs.
+  - scope:
+      path: "assets/css/just-the-docs-head-nav.css"
+      type: pages
+    values:
+      lang: en
+      direction: ltr
+      layout: null
   - scope:
       path: ""
       type: pages
