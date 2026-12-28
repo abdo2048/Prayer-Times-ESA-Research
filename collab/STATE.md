@@ -431,3 +431,20 @@ transition dates can differ by city. `reports/qc.md` distinguishes the browser p
 `8115dce` deployment. No archive rows, model numbers, workbooks or code
 changed. The local main working tree was updated after this review and pushed
 to `main`; `verify` and Pages then rebuilt the site from the new commit.
+
+
+## Repository rename (2026-12-28)
+
+The GitHub repository was renamed from `testing1` to
+`Prayer-Times-ESA-Research`. GitHub retains the repository history and
+redirects the old repository URL, but current links and setup instructions now
+use the new name. The Pages project site now uses
+`https://abdo2048.github.io/Prayer-Times-ESA-Research/`; Jekyll's explicit
+`url` and `baseurl` values point to that address. The dated 2026-12-25
+release entry above keeps the former Pages URL because it records where that
+release was published at the time.
+
+The cloud bootstrap now clones the renamed repository and defaults to the
+existing `main` branch. Old dated references in the handoff and QC history
+were retained where they describe an earlier state. No data, calculation
+code, model parameters, exports or workbooks changed.

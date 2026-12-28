@@ -57,7 +57,7 @@ again.
 ```sh
 bash docs/cloud/bootstrap.sh          # inside a clone
 # or from anywhere:
-curl -fsSL https://raw.githubusercontent.com/abdo2048/testing1/judge/feedback-adjudication/docs/cloud/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/abdo2048/Prayer-Times-ESA-Research/main/docs/cloud/bootstrap.sh | bash
 ```
 
 Overrides, all optional:
@@ -65,7 +65,7 @@ Overrides, all optional:
 | Variable | Default | Meaning |
 |---|---|---|
 | `REPO_DIR` | `/content/esa` on Colab, `~/esa` elsewhere | where to clone |
-| `BRANCH` | `judge/feedback-adjudication` | branch to check out |
+| `BRANCH` | `main` | branch to check out |
 | `NODE_VER` | `22` | major version to install if needed |
 
 Then read the per-surface guide:
