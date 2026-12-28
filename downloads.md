@@ -15,94 +15,61 @@ translation_status: pending
 
 # Downloads
 
-Two ways to take the archive away with you: the annual workbooks, which are for
-reading and printing, and the raw export, which is the dataset everything on this
-site was computed from. Neither is a prayer-time calculator and neither is
-modelled — every time in both is a value the Authority published.
+This page provides two forms of the archive. The annual workbooks are designed for reading, filtering and printing. The CSV export is the source data used to rebuild the database and workbooks.
 
-The live site does not serve these files itself; they are large binaries and CSV,
-so the links below point at the files in the repository.
+**These files contain ESA's published times.** They are not a calculated timetable. Values that appear physically impossible are preserved and explained in the workbook notes.
 
-## Where these times come from
+The files are stored in the repository rather than served by the website. The links below open the files directly on GitHub.
 
-The workbooks preserve the six times ESA published on its [daily prayer-times
-page](https://www.esa.gov.eg/praytimes.aspx). The archive was collected directly
-from that page through scripted HTTP requests using its ASP.NET WebForms calendar
-postback, in six harvest runs between **2026-12-07 and 2026-12-17**. Each request
-returned the Authority's daily city table; the project did not calculate or
-interpolate the prayer times in these files. The 2027 rows are also ESA-published
-values: they were served as a forward calendar and harvested on **2026-12-16**,
-before those dates occurred.
+## Where the times came from
 
-The tracked CSV export is the source from which the database and annual workbooks
-are rebuilt. The data-quality report documents collection, coverage, re-fetches
-and known gaps: [Data-quality report](reports/qc/).
+The workbooks preserve the six times ESA published on its [daily prayer-times page](https://www.esa.gov.eg/praytimes.aspx). The archive was collected directly from that page through its ASP.NET WebForms calendar postback. The six harvest runs took place between **2026-12-07 and 2026-12-17**. Each request returned the Authority's city table for one date. The project did not calculate or interpolate the times in these files.
+
+ESA also served its own 2027 calendar ahead of the year. Those values were harvested on **2026-12-16** and are included as published. The [data-quality report](reports/qc/) explains how the archive was collected and checked.
 
 ---
 
-## Annual workbooks, 2022 – 2027
+## Annual workbooks, 2022 to 2027
 
-One file per calendar year, generated from the archive on **2026-12-24** by
-`scripts/make_workbooks.py`. They are generated artefacts: nothing in them was
-typed by hand and nothing in them is adjusted, so regenerating from the same
-database on the same platform reproduces the same file, byte for byte. A check
-in CI rebuilds all six and fails if any cell, style or note differs while the
-export is unchanged; if the host's zlib merely compresses the identical XML
-into different container bytes, the check says so and passes.
+There is one workbook for each year. The six files were generated from the archive on **2026-12-24** with `scripts/make_workbooks.py`. No prayer time was typed or corrected by hand. When rebuilt from the same database on the same platform, the files reproduce byte for byte. CI rebuilds all six and compares their cells, styles, notes and internal workbook parts.
 
 | Year | File | Rows | Cities | Rows carrying a note |
 |---|---|---|---|---|
-| 2022 | [2022.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2022.xlsx) | 2,783 | 79 | 0 — a partial year at source, see its Read Me |
+| 2022 | [2022.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2022.xlsx) | 2,783 | 79 | 0. Partial year at source; see its Read Me. |
 | 2023 | [2023.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2023.xlsx) | 29,565 | 81 | 42 notes, 3,877 rows filled |
 | 2024 | [2024.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2024.xlsx) | 28,914 | 79 | 5 notes, 5 rows filled |
 | 2025 | [2025.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2025.xlsx) | 28,469 | 78 | 0 |
 | 2026 | [2026.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2026.xlsx) | 28,468 | 78 | 0 |
 | 2027 | [2027.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2027.xlsx) | 28,470 | 78 | 0 |
 
-The six files together hold the whole archive: 146,669 city-days over 2,191
-dates, 880,014 published values, 82 city keys across the six years. The city
-count changes year to year — that is the Authority's roster, not a gap in the
-harvest — and each workbook names the cities that are missing from that year.
+The six workbooks together cover **146,669 city-day rows**, **2,191 dates** and **880,014 published values**. The number of cities changes from year to year because ESA's roster changed. Each workbook lists the cities that do not appear in that year's source data.
 
-### What is in a workbook
+### What each workbook contains
 
 Every file has the same four sheets:
 
 | Sheet | What it holds |
 |---|---|
-| **Prayer Times** | One row per city-day. The six prayer times are real Excel time values formatted `h:mm AM/PM`, so they sort and difference correctly — there is no display-only text column anywhere in the sheet. |
+| **Prayer Times** | One row per city-day. The six prayer times are real Excel time values formatted `h:mm AM/PM`, so they sort and difference correctly - there is no display-only text column anywhere in the sheet. |
 | **Notes** | What must not be misread in that year, plus one row per affected date window, naming the city, the date and the size of the problem. |
 | **Locations** | City key, Arabic name, English name and the number of days that city appears in that year. |
 | **Read Me** | That year's coverage, the cities absent from its roster, and the caveats specific to it. |
 
-**Colour is a pointer, not a verdict.** A filled row is one the `Notes` sheet
-explains. In 2023 the fill runs from each city's first wrong day through
-2023-12-31, because the wrong coordinates stayed in place until the end of that
-year; the `Notes` row for the city gives the exact start date and the offset. In
-2024 five rows are filled for physically impossible published times. No other
-year has a filled row.
+**Colour points to a note. It does not mean that the project changed the time.** In 2023, rows are shaded from the first affected date through 31 December because the coordinate problem continued for the rest of the year. The Notes sheet gives the city, start date and measured offset. In 2024, five rows are shaded because the published times are physically impossible. No other year has shaded rows.
 
-The English city-name column exists only so the sheet is readable to someone who
-does not read Arabic. The Arabic name is authoritative; the English follows the
-ten spellings fixed in §12.1 of the main report.
+The Arabic city name is the source label. The English name is included to make the workbook easier to use for readers who do not read Arabic.
 
-### The one thing to know before using 2027
+### Notes about 2027 and 2022
 
-2027 is the Authority's published forward calendar, and it is included here
-unmodified. It is *out of sample but not untouched*: it was consulted once, to
-choose between Asr conventions (decision D-030). A workbook is not a test of the
-method and 2027 is not an independent holdout. The next untouched calendar is
-2028.
+The 2027 workbook contains ESA's own published forward calendar. It was not used to fit the numerical parameters, but it was consulted once during D-030 to choose the Asr convention. The model's 2027 score is therefore forward validation, not an untouched test. The next untouched calendar is 2028.
 
-2022 is the mirror case: it is short at source, not at harvest. 76 of its 79
-cities hold only 31 January days, and its Read Me says so.
+The 2022 workbook is short because ESA served only January data for 76 of its 79 cities. This is a source limitation, not a gap created when the archive was collected. The workbook Read Me identifies the affected cities.
 
 ---
 
-## The raw export
+## The CSV export
 
-The dataset itself, gzipped UTF-8 CSV. This is the lossless form of the archive
-and the thing the site's numbers are re-derived from.
+The gzipped UTF-8 CSV files are the tracked source data. The database and the annual workbooks are rebuilt from these files.
 
 | File | Size | What it is |
 |---|---|---|
@@ -118,9 +85,7 @@ The round trip is verifiable and was designed to be:
 node scripts/rebuild_db.mjs --verify     # prints IDENTICAL
 ```
 
-`city_label` in the CSV is padded with kashida (tatweel) characters, and
-`raw_times` drops leading zeros. `city_key` is clean and is what the workbooks
-join on — use that, not the label.
+The `city_label` field preserves ESA's Arabic label, including tatweel characters. The `raw_times` field preserves the time strings as served, including inconsistent spacing and omitted leading zeroes. Use `city_key` when joining records because it is the normalized key.
 
 ---
 
@@ -143,7 +108,7 @@ On Windows: `Get-FileHash 2023.xlsx -Algorithm SHA256`. On macOS or Linux:
 
 ---
 
-## How these were made
+## How the files are produced
 
 ```
 data/esa.sqlite  (59 MB, gitignored, rebuilt from the CSV export)
@@ -176,7 +141,7 @@ the repository's `verify` workflow runs.
 
 ---
 
-## What these files do not claim
+## What these files do and do not represent
 
 - **They are not a religious authority.** They are a transcription of what the
   Authority publishes, with its errors preserved and marked.
