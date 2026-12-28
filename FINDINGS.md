@@ -6,7 +6,7 @@ permalink: /findings/
 lang: en
 direction: ltr
 translation_url: /ar/findings/
-translation_status: pending
+translation_status: review
 ---
 
 # ESA prayer-time research: evidence and experiment record
