@@ -52,12 +52,12 @@ into different container bytes, the check says so and passes.
 
 | Year | File | Rows | Cities | Rows carrying a note |
 |---|---|---|---|---|
-| 2022 | [2022.xlsx](https://github.com/abdo2048/testing1/blob/main/data/workbooks/2022.xlsx) | 2,783 | 79 | 0 — a partial year at source, see its Read Me |
-| 2023 | [2023.xlsx](https://github.com/abdo2048/testing1/blob/main/data/workbooks/2023.xlsx) | 29,565 | 81 | 42 notes, 3,877 rows filled |
-| 2024 | [2024.xlsx](https://github.com/abdo2048/testing1/blob/main/data/workbooks/2024.xlsx) | 28,914 | 79 | 5 notes, 5 rows filled |
-| 2025 | [2025.xlsx](https://github.com/abdo2048/testing1/blob/main/data/workbooks/2025.xlsx) | 28,469 | 78 | 0 |
-| 2026 | [2026.xlsx](https://github.com/abdo2048/testing1/blob/main/data/workbooks/2026.xlsx) | 28,468 | 78 | 0 |
-| 2027 | [2027.xlsx](https://github.com/abdo2048/testing1/blob/main/data/workbooks/2027.xlsx) | 28,470 | 78 | 0 |
+| 2022 | [2022.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2022.xlsx) | 2,783 | 79 | 0 — a partial year at source, see its Read Me |
+| 2023 | [2023.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2023.xlsx) | 29,565 | 81 | 42 notes, 3,877 rows filled |
+| 2024 | [2024.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2024.xlsx) | 28,914 | 79 | 5 notes, 5 rows filled |
+| 2025 | [2025.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2025.xlsx) | 28,469 | 78 | 0 |
+| 2026 | [2026.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2026.xlsx) | 28,468 | 78 | 0 |
+| 2027 | [2027.xlsx](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/workbooks/2027.xlsx) | 28,470 | 78 | 0 |
 
 The six files together hold the whole archive: 146,669 city-days over 2,191
 dates, 880,014 published values, 82 city keys across the six years. The city
@@ -106,11 +106,11 @@ and the thing the site's numbers are re-derived from.
 
 | File | Size | What it is |
 |---|---|---|
-| [observations.csv.gz](https://github.com/abdo2048/testing1/blob/main/data/export/observations.csv.gz) | 2.85 MB | All 146,669 rows, 15 columns. |
-| [days.csv.gz](https://github.com/abdo2048/testing1/blob/main/data/export/days.csv.gz) | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
-| [runs.csv.gz](https://github.com/abdo2048/testing1/blob/main/data/export/runs.csv.gz) | <1 KB | The six harvest runs and their statistics. |
-| [observations.sha256](https://github.com/abdo2048/testing1/blob/main/data/export/observations.sha256) | <1 KB | Digest of the six prayer-time columns of every row, checked by `rebuild_db.mjs --verify`. |
-| [schema.sql](https://github.com/abdo2048/testing1/blob/main/data/schema.sql) | <1 KB | Table definitions. |
+| [observations.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.csv.gz) | 2.85 MB | All 146,669 rows, 15 columns. |
+| [days.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/days.csv.gz) | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
+| [runs.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/runs.csv.gz) | <1 KB | The six harvest runs and their statistics. |
+| [observations.sha256](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.sha256) | <1 KB | Digest of the six prayer-time columns of every row, checked by `rebuild_db.mjs --verify`. |
+| [schema.sql](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/schema.sql) | <1 KB | Table definitions. |
 
 The round trip is verifiable and was designed to be:
 

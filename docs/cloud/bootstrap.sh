@@ -11,13 +11,13 @@
 #
 # Environment overrides:
 #   REPO_DIR   where to clone (default: /content/esa on Colab, ~/esa elsewhere)
-#   BRANCH     branch to check out (default: judge/feedback-adjudication)
+#   BRANCH     branch to check out (default: main)
 #   NODE_VER   Node major to install (default: 22 — the minimum for node:sqlite)
 
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/abdo2048/testing1.git}"
-BRANCH="${BRANCH:-judge/feedback-adjudication}"
+REPO_URL="${REPO_URL:-https://github.com/abdo2048/Prayer-Times-ESA-Research.git}"
+BRANCH="${BRANCH:-main}"
 NODE_VER="${NODE_VER:-22}"
 
 if [ -z "${REPO_DIR:-}" ]; then

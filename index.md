@@ -89,7 +89,7 @@ node scripts/rebuild_db.mjs --verify     # prints IDENTICAL
 ```
 
 Every number on these pages is re-derivable from that export. The repository is
-at [github.com/abdo2048/testing1](https://github.com/abdo2048/testing1).
+at [github.com/abdo2048/testing1](https://github.com/abdo2048/Prayer-Times-ESA-Research).
 
 If you would rather have the times as files than as an argument, **[the downloads
 page](downloads/)** carries six annual Excel workbooks — 2022 through 2027, one

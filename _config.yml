@@ -11,6 +11,8 @@ description: >-
   Independent, evidence-led reconstruction of the Egyptian General Authority
   of Survey's published prayer-time calculations and historical timetable.
 lang: en
+url: https://abdo2048.github.io
+baseurl: /Prayer-Times-ESA-Research
 
 # Untagged pages default to the English reading experience; page-level
 # `lang: ar` overrides this on corresponding Arabic routes.
@@ -50,7 +52,7 @@ color_scheme: light
 
 # The site is a reading path, not a code browser.
 aux_links:
-  Repository: https://github.com/abdo2048/testing1
+  Repository: https://github.com/abdo2048/Prayer-Times-ESA-Research
 aux_links_new_tab: true
 
 footer_content: >-
