@@ -6,7 +6,7 @@ permalink: /reports/dar-alifta/
 lang: en
 direction: ltr
 translation_url: /ar/reports/dar-alifta/
-translation_status: pending
+translation_status: translated
 ---
 
 # Dar al-Ifta republishes ESA's prayer times
