@@ -1,5 +1,5 @@
 ---
-title: "salatcalendar.com vs ESA (voided: see note)"
+title: "salatcalendar.com vs ESA (partial comparison)"
 layout: default
 nav_order: 9
 permalink: /reports/salatcalendar-vs-esa/
