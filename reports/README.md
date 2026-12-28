@@ -6,7 +6,7 @@ permalink: /reports/
 lang: en
 direction: ltr
 translation_url: /ar/reports/
-translation_status: pending
+translation_status: translated
 ---
 
 # Read the research
