@@ -1,142 +1,91 @@
-# Prayer times of the Egyptian General Authority of Survey
+# Reconstructing Egypt's official prayer times
 
-A working reconstruction of how the **Egyptian General Authority of Survey**
-(الهيئة المصرية العامة للمساحة) computes the prayer times it publishes — and a
-proof of that reconstruction against the Authority's own output rather than
-against a plausible story.
+This project investigates how the Egyptian General Authority of Survey (ESA) calculates the prayer times it publishes.
 
-The short version: the method is not a secret. It is the textbook Egyptian
-calculation — **Fajr 19.5°, Isha 17.5°, Shafi'i Asr, a flat horizon, real
-per-city coordinates, solar noon for Dhuhr, rounded to the minute**, with the
-sun's declination and equation of time taken **at each prayer's own instant**
-rather than once at noon, and with the Asr shadow target measured from the noon
-declination while the hour angle is solved at the event's own declination.
-Reconstructed from the numbers alone, it reproduces **89.25 % of the 696,894
-values in the era-scored sample exactly and 99.82 % within one minute** at the
-fitted horizon (−0.845°, latitude bias +0.020°), and **87.88 % / 99.80 %** at the
-physical horizon (−0.833°, zero bias) with no free parameter. The numerical
-parameters were fitted without 2027, but that calendar was consulted once during
-D-030 method selection to choose the Asr convention. The result is forward
-validation, not a blind test: it reproduces **96.93 % of the Authority's own 2027
-calendar exactly, 99.998 % within one minute** on the 164,250 values whose city labels are sound
-(**93.24 % / 96.61 %** keeping all 170,820, because three of the 2027 city
-blocks are published with another city's coordinates — that defect is measured
-and named in §12, not smoothed away); the physical tier gives **94.65 / 99.998**
-on the clean 164,250 and **91.05 / 96.60** on all 170,820. The 0.18 % that remain
-outside ±1 minute are not rounding noise: the largest part is a documented
-service defect — an exhaustive classification covers the 304 values beyond 5
-minutes (93.75 % high-confidence source-data anomalies, 0.66 % likely, 5.59 %
-unresolved), while the band between 1 and 5 minutes is counted but not
-individually explained. This event-instant model is the **canonical model**
-(`scripts/eras_v2.mjs`, v2.1); the older noon-evaluated model reaches 80.24 % and
-is kept only as the before-half of that comparison.
+We recovered a method that closely reproduces those published times. It follows the standard Egyptian convention: Fajr at 19.5°, Isha at 17.5°, Shafi'i Asr, a flat horizon, solar noon for Dhuhr, and rounding to the nearest minute. The model evaluates the Sun's declination and the equation of time at each prayer's own instant. For Asr, it uses the noon declination to set the shadow target.
 
-The interesting part is what happens when you test that claim against sources
-outside the reconstruction fit.
+The method was reconstructed from ESA's published times. We did not inspect the Authority's source code or internal calculation system.
 
----
+## Main results
 
-## What is in here
+The historical results use two parameter sets. The fitted tier uses a horizon of -0.845° and a global latitude correction of +0.020°. The physical tier uses the standard -0.833° horizon and zero global latitude correction. Both tiers infer city coordinates from ESA's own output.
 
-| Folder | What it holds |
-|---|---|
-| `FINDINGS.md` | The full evidence trail, §1–§20. The primary record. |
-| `reports/` | Six self-contained files written for a reader who has not seen the rest — four reports plus the claims and sources registries. Start with `reverse-engineering.md`. |
-| `RESUME.md` | The "where we are" handoff: state, current numbers, open questions. |
-| `data/export/` | **The archive**, as gzipped CSV — 146,669 city-days, 2022-01-01 → 2027-12-31. |
-| `data/schema.sql` | The table definitions the export rebuilds into. |
-| `data/scan/1447/` | Reading copies of 81 photographed Ramadan 1447 sheets. |
-| `scripts/` | Every number in the project comes from a script here. |
-| `sources/` | The outside material everything rests on: the Authority's own 2027 table, its press pages and Facebook cards, the Accurate Times 5.7 exports, and the literature. Read `sources/README.md` before citing any of it. |
-| `archive/` | Material the record **rejects**, kept so it can be rejected on evidence rather than by forgetting. Read `archive/README.md` first. |
-| `docs/` | Operational guides, including `docs/cloud/` for Colab, Kaggle and GitHub Actions. |
-| `collab/` | Three-agent collaboration: protocol, task board, claim cards. |
+| Test set | Exact agreement | Within ±1 minute | Scope |
+|---|---:|---:|---|
+| Historical, fitted tier | 89.249% (621,974 / 696,894) | 99.821% (695,648 / 696,894) | 116,149 city-day rows, 2022 to 2026 |
+| Historical, physical tier | 87.880% (612,430 / 696,894) | 99.801% (695,506 / 696,894) | Same 696,894 values |
+| 2027 forward validation, 75-city clean subset | 96.926% (159,201 / 164,250) | 99.998% | 164,250 values |
+| 2027 forward validation, all 78 cities | 93.244% | 96.613% | 170,820 values |
 
-`data/esa.sqlite` (the working database) is **not** tracked — it is a binary
-that rewrites itself on every harvest. The archive in git is the CSV export, and
-it rebuilds exactly:
+The fitted tier is the canonical v2.1 model. The earlier v1 model, which evaluates the Sun at noon, remains in the repository as a comparison. It scores 80.240% exact and 99.667% within one minute on the same historical sample.
+
+## Other findings
+
+- ESA's 2027 annual table matches the Authority's live calendar on 157,314 of 157,320 values. All 157,320 are within one minute.
+- Dar al-Ifta's archived prayer pages matched ESA in all 20 Wayback snapshots tested. It is not an independent calculation source for those dates.
+- During eight months in 2023, 18 cities published times belonging to another location. A live re-fetch of the same 1,944 rows found no differences.
+- A scan of the full archive found 31 rows with 36 physical-invariant violations across 23 cities.
+
+## How the model works
+
+The reconstruction uses the Meeus solar ephemeris. It calculates declination and the equation of time at each prayer's own event instant, rather than using one noon value for the whole day.
+
+The Asr calculation uses the noon declination for the shadow target. It solves the hour angle using the Sun's declination at the Asr event. The resulting model is v2.1 and is implemented in `scripts/eras_v2.mjs`.
+
+The repository also contains an independent implementation of the NREL Solar Position Algorithm. It checks the solar calculations against a second ephemeris. It is a verification tool, not the engine used for the reported reconstruction.
+
+## Where this could be wrong
+
+The historical score is based on 696,894 values from 116,149 city-day rows. This is a deliberate scoring sample, not the full archive. It uses Cairo's 1,470-date calendar. The 334 Menouf-only rows outside that date set are not included.
+
+The full archive contains 146,669 city-day rows, 2,191 dates, 82 cities, and 880,014 prayer-time values from 2022-01-01 to 2027-12-31.
+
+The 2027 calendar was not used to fit numerical parameters. It was consulted once during D-030 to choose the Asr convention. The 2027 scores are therefore forward validation, not a blind test. The clean 75-city subset excludes three city blocks whose labels do not match the coordinates of their published times. The next untouched annual calendar is 2028.
+
+The reconstructed coordinates are effective reference points inferred from prayer times. They are not confirmed identities or survey-grade positions of ESA stations. The calculation also does not identify the software ESA uses.
+
+The largest residuals have been classified across all 304 values more than five minutes from the model. A total of 285 values (93.75%) have high-confidence source-data anomaly signatures, 2 (0.66%) are likely anomalies, and 17 (5.59%) remain unresolved. Values between one and five minutes from the model are counted, but they have not each been explained.
+
+The archive preserves what ESA published. It does not assume that every published value is physically correct. The archive starts on 2022-01-01, so the project makes no continuous claim about earlier years.
+
+## Read the research
+
+The [executive summary](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/executive-summary/) gives the main findings. The [Arabic edition](https://abdo2048.github.io/Prayer-Times-ESA-Research/ar/) is also available.
+
+For more detail:
+
+- [How ESA calculates the prayer times](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/reverse-engineering/)
+- [Archive quality and known defects](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/qc/)
+- [The claims and their evidence status](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/claims/)
+- [Dar al-Ifta comparison](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/dar-alifta/)
+- [Sources registry](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/sources-registry/)
+- [Full evidence record](FINDINGS.md)
+
+## Where files live
+
+- `reports/` contains the reader-facing reports and reference pages.
+- `FINDINGS.md` is the full chronological evidence record.
+- `RESUME.md` is the current project handoff.
+- `data/export/` contains the tracked archive in compressed CSV files.
+- `data/esa.sqlite` is the local working database. It is rebuilt from the tracked export and is not committed.
+- `scripts/` contains the model, database tools, and research probes. See [the script guide](scripts/README.md).
+- `sources/` contains material collected from outside the repository.
+- `collab/` contains agent briefs, claim cards, reviews, and decisions.
+- `docs/cloud/` explains how to run the project in Colab, Kaggle, or GitHub Actions.
+- `archive/` contains superseded drafts that are kept for provenance, not as evidence.
+
+The editorial review queue is in [docs/editorial/README.md](docs/editorial/README.md).
+
+## Reproduce the main result
+
+Run these commands from the repository root. The core model requires Node.js 22.5 or later.
 
 ```sh
-node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
+node scripts/rebuild_db.mjs --force
+node scripts/rebuild_db.mjs --verify
+node scripts/eras_v2.mjs
 ```
 
-## What was found
+The first command builds the local SQLite database from the tracked CSV archive. The second checks that the archive reproduces the prayer-time inputs. The third runs the canonical v2.1 model and prints the physical and fitted results.
 
-- **The method**, recovered by solar inversion from the times alone, for all
-  79 cities (`data/city_fit.json`): **81.20 % exact / 99.778 % ±1** on the clean
-  2022–2026 period using period-specific city coordinates. A corrected
-  evaluation instant then pushes that historical reconstruction from **80.24 %
-  to 89.25 % exact** with no free parameter added,
-  and the per-city twilight angles collapse back to the nominal 19.5° / 17.5°
-  they were fitted to absorb. "No free parameter" is a statement about the
-  *global* physical constants — horizon and zero latitude bias — not about the
-  coordinates: longitude and latitude are still fitted per city per era from the
-  Authority's own output, as any reconstruction must be.
-- **A leaked 2027 annual table is the Authority's own calendar**, value for
-  value: **157,314 of 157,320 values identical to the live site**, compared
-  directly with no model in between. The current v2.1 reconstruction reaches
-  **96.93 % exact / 99.998 % ±1** on the clean 164,250-value subset, at its own
-  fitted noise floor rather than below it. The numerical parameters were fitted
-  without 2027, but D-030 consulted that calendar *once* to choose the Asr
-  convention. The v2.1 score is therefore **forward validation, not an
-  unaided prediction or untouched blind test**. The initial v2.0 comparison was
-  a genuine forward prediction before that method-selection step. The next
-  independent validation is the untouched 2028 calendar.
-- **The horizon is flat.** Any elevation term is rejected: a free horizon fits
-  at **0.844°** (p10 0.841, p90 0.847), implying ≤ 0.2 m of height, and 0 of 78
-  cities want more than 100 m. Inverting the horizon under the corrected model
-  gives a per-city spread of **0.0067°**, against the ~0.3° a 1,000 m elevation
-  would demand. The fitted national horizon is **−0.845°**.
-- **One method, every year, no weather term.** Coordinates fitted on 2025 alone
-  score **90.10 %** on 2025 and **90.25 %** on the *unseen* 2026 — the held-out
-  year beats the fitted year, so there is nothing being retuned annually; fitted
-  on 2024 the next three years sit flat at 84.8 / 84.9 / 83.0 %. The implied
-  horizon wobbles by a median of only **0.0021°** within a year, where real
-  atmospheric variation would move it 0.05–0.1°, so the refraction is a fixed
-  constant and a bad year is a **data** problem, not a method change.
-- **Dhuhr is solar noon, nothing else.** Across all 28,470 values of the 2027 calendar it matches the
-  sunrise–sunset midpoint with mean deviation **−0.0 min**, and Friday is not
-  special (mean 0.004 vs 0.0 min) — there is no Jumu'ah adjustment. (2022–2026
-  have not been tested for this identity.)
-- **Dar al-Ifta is a verbatim mirror**, 20 of 20 Wayback snapshots identical.
-- **The archive's `hijri` column is not a date.** It runs under two regimes: a
-  static served-page stamp for 2022–2025 (1,461 dates, 89,731 rows carrying
-  «30 ربيع الأول 1448») and a computed day-by-day mapping from 2026-01-01. It
-  must never key a date, and it moves no prayer time.
-- **A 2023 data-quality incident is real and on the live site**, not a harvest
-  artefact: 18 cities published another location's times for eight months. A
-  live re-fetch of 1,944 rows found **zero** differences.
-- **The Authority's own output is not always self-consistent.** A full invariant
-  scan of all 146,669 rows finds **31 rows (36 violations) across 23 cities**
-  where a time is physically impossible — 25 NOON, 7 TWILIGHT, 4 ORDER — 18 of
-  the NOON cases on a single date, 2023-06-06. Those rows cap any claim of a
-  100 % reconstruction, and they are served, not scraped.
-- **The ±5-minute precaution printed in 1975 is gone.** It survives in none of
-  the 2022+ values and in neither decoded modern printed channel.
-
-## Reading order
-
-0. `reports/README.md` — the index: what each report answers, what evidence
-   it rests on, and a four-level status marker on every headline claim.
-1. `reports/reverse-engineering.md` — the method and the accuracy.
-2. `reports/qc.md` — the archive's own quality, gaps and anomalies.
-3. `reports/dar-alifta.md` — the mirror verdict.
-4. `reports/salatcalendar-vs-esa.md` — why a well-built third-party calculator
-   still diverges, and what the residual actually is.
-5. `reports/claims.md` — the ten claims this project makes, each with the number
-   behind it and what would prove it wrong.
-6. `reports/sources-registry.md` — what we looked at and did **not** use, and
-   what each of those must not be cited for.
-7. `FINDINGS.md` — the evidence behind all of it.
-
-If you want the one-page result instead of the method, read
-`reports/executive-summary.md` first.
-
-## Environment
-
-Windows, PowerShell. Node 26 (built-in `node:sqlite`, no native modules),
-Python 3 with `openpyxl`, `pdfplumber`, `Pillow`. No API keys, no services.
-
-Two traps worth knowing before you run anything: the console is cp1256-era, so
-**never print Arabic to stdout** and **never pass Arabic as a command-line
-argument** — write it to a file and read the file.
+The core reconstruction needs no API key or service account. Harvesting new dates makes requests to the Authority's website. Some supporting analyses use Python 3.11 or optional Node packages. Their requirements are listed in [scripts/README.md](scripts/README.md).
