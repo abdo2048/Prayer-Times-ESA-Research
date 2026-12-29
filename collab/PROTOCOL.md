@@ -14,7 +14,7 @@ The project has three research roles: the originator/judge, Arena, and Qwen. The
 
 The owner holds both maintainer and judge responsibilities. These are separate permission sets, not a general permission to edit claimant work: the owner must not write in either claimant folder or alter a submitted claim card. Arena and Qwen do not inherit any owner permission. All owner-managed changes remain subject to the project's evidence, data-integrity, and review guardrails.
 
-The judge is also the originator, which is a conflict of interest. §5 bounds it: the rubric is fixed in advance, and either claimant may open a **challenge** against anything the judge has written, including this protocol.
+The judge is also the originator, which is a conflict of interest. Section 5 explains how this is bounded: the rubric is fixed in advance, and either claimant may open a **challenge** against anything the judge has written, including this protocol.
 
 ---
 
@@ -55,11 +55,11 @@ The last section is load-bearing. *"What would change"* forces the claimant to n
 
 ## 3. Three rules that keep work from vanishing
 
-**R1 — Own folder.** A claimant writes only inside its own folder. An edit that touches any other path is returned for repair and is not incorporated. The owner checks the complete changed-file list before committing; GitHub branch protections and CODEOWNERS are not substitutes for this check.
+**R1: Own folder.** A claimant writes only inside its own folder. An edit that touches any other path is returned for repair and is not incorporated. The owner checks the complete changed-file list before committing; GitHub branch protections and CODEOWNERS are not substitutes for this check.
 
-**R2 — Every number has a script.** A percentage, residual, coordinate, count, or other computed value must come from a file in collab/<agent>/scripts/ that the judge can run from a clean checkout with no manual steps. Numbers pasted from a chat window, a notebook cell, or a mental estimate are rejected on sight. This is what makes a claim survive the agent that made it.
+**R2: Every number has a script.** A percentage, residual, coordinate, count, or other computed value must come from a file in collab/<agent>/scripts/ that the judge can run from a clean checkout with no manual steps. Numbers pasted from a chat window, a notebook cell, or a mental estimate are rejected on sight. This is what makes a claim survive the agent that made it.
 
-**R3 — Append, never overwrite.** New results get a new card with a new number. To revise ARENA-004, write ARENA-011 that supersedes it, and say which one replaces which. The old card stays unchanged; the judge records the supersession in collab/judge/DECISIONS.md. The record grows; it never gets rewritten. A reader six months from now must be able to see the order things happened in.
+**R3: Append, never overwrite.** New results get a new card with a new number. To revise ARENA-004, write ARENA-011 that supersedes it, and say which one replaces which. The old card stays unchanged; the judge records the supersession in collab/judge/DECISIONS.md. The record grows; it never gets rewritten. A reader six months from now must be able to see the order things happened in.
 
 ---
 
@@ -69,7 +69,7 @@ The three directions are chosen so that **agreement is informative and disagreem
 
 | Agent | Direction | What it must not look at until the independence condition is released |
 |---|---|---|
-| judge | Theory-driven inversion — fit coordinates and angles, then explain residual physics | — |
+| judge | Theory-driven inversion (fit coordinates and angles, then explain residual physics) | Not applicable |
 | **Arena** | **Blind numerical search** plus **oracle probing** of the live site | data/city_fit.json and the judge's fitted parameters, until its first card is promoted |
 | **Qwen** | **Documentary** (the printed Arabic sheets, never OCR as primary evidence) plus **statistics-only** (no astronomy) | Any prayer-time formula |
 
@@ -79,7 +79,7 @@ The point is that a blind search from a random starting point, a documentary rea
 
 ## 5. Judging
 
-The fixed rubric is in collab/judge/SCORECARD.md. It has six criteria, 0–2 each. **R1 is a gate, not a score**: a card whose script does not run from a clean checkout is returned for repair, not graded. A card that passes R1 is **promoted** at ≥ 8/12. Nothing else — not elegance, agreement with the judge, or length — contributes.
+The fixed rubric is in collab/judge/SCORECARD.md. It has six criteria, scored from 0 to 2 each. **R1 is a gate, not a score**: a card whose script does not run from a clean checkout is returned for repair, not graded. A card that passes R1 is **promoted** at ≥ 8/12. Nothing else, including elegance, agreement with the judge, or length, contributes.
 
 The judge may not reject a card because its own number differs. It may reject only on a scorecard criterion and must name which one. If two numbers genuinely differ and both cards pass, that is a **contradiction**, the most valuable thing this project can produce; it is recorded in collab/judge/DECISIONS.md as an open contradiction rather than resolved by seniority.
 
@@ -96,7 +96,7 @@ The current public repository is **https://github.com/abdo2048/Prayer-Times-ESA-
 - **Claimants do not create branches, pull requests, commits, or pushes.** They write only in their own folders. The owner checks every changed path and reviews the content before incorporating it.
 - **The owner may use branches and pull requests** for repository maintenance, documentation, model changes, or other owner-managed work. This does not change the claimant workflow or grant claimants additional write permissions.
 - CODEOWNERS was removed deliberately. It does not restrict who may push; it only requests review on a pull request. With one committer, every review would be the owner approving himself.
-- Do not commit data/esa.sqlite. It is a local working database rebuilt from the tracked export; see §7 and data/README.md.
+- Do not commit data/esa.sqlite. It is a local working database rebuilt from the tracked export; see Section 7 and data/README.md.
 - Binary outputs go in collab/<agent>/out/. Keep them small; if a file would exceed a few MB, commit the script and a compact summary instead.
 
 The claimant boundary is enforced at the handoff and review boundary, not by assuming that GitHub permissions or CODEOWNERS confine local file edits. The owner must reject or revert any claimant change outside that claimant's folder before committing.
@@ -121,7 +121,7 @@ After a harvest that should update the committed archive, the owner synchronizes
 
 Do not sync or rewrite the export merely to make a claimant script run. A card whose script reads the database must state in its Evidence section that it ran after the owner rebuilt the working database with rebuild_db.mjs --force.
 
-The observations digest covers the model inputs — date, city key, and six prayer-time columns — not the complete SQLite database or its days and runs harvesting metadata. Do not describe it as a full database checksum.
+The observations digest covers the model inputs (date, city key, and six prayer-time columns), not the complete SQLite database or its days and runs harvesting metadata. Do not describe it as a full database checksum.
 
 Two traps have already cost this project hours:
 
