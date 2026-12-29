@@ -8,11 +8,11 @@ The project has three research roles: the originator/judge, Arena, and Qwen. The
 
 | Role | Holder | Owns / responsibility | May write |
 |---|---|---|---|
-| **Repository owner / originator / dataset maintainer / judge** | Repository owner | Dataset and model maintenance; canonical findings and reports; adjudication and repository-level collaboration guidance | data/, scripts/, FINDINGS.md, reports/, PLAN.md, RESUME.md, collab/judge/, collab/STATE.md, collab/TASKS.md, AGENTS.md, collab/PROTOCOL.md, docs/editorial/ |
+| **Repository owner / originator / dataset maintainer / judge** | Repository owner | Dataset and model maintenance; canonical findings and reports; adjudication and repository-level collaboration guidance | Owner-maintained repository paths outside the claimant folders. Principal areas: data/, scripts/, FINDINGS.md, reports/, PLAN.md, RESUME.md, README.md, README.ar.md, docs/, .github/, collab/judge/, collab/STATE.md, collab/TASKS.md, AGENTS.md, collab/PROTOCOL.md. |
 | **Claimant** | Arena AI | Independent blind numerical search and live-site probing | collab/arena/ only |
 | **Claimant** | Qwen AI | Documentary and statistics-only investigation | collab/qwen/ only |
 
-The owner holds both maintainer and judge responsibilities. These are separate permission sets, not a general permission to edit every file: the owner must not rewrite claimant folders or submitted claim cards. Arena and Qwen do not inherit any owner permission.
+The owner holds both maintainer and judge responsibilities. These are separate permission sets, not a general permission to edit claimant work: the owner must not write in either claimant folder or alter a submitted claim card. Arena and Qwen do not inherit any owner permission. All owner-managed changes remain subject to the project's evidence, data-integrity, and review guardrails.
 
 The judge is also the originator, which is a conflict of interest. §5 bounds it: the rubric is fixed in advance, and either claimant may open a **challenge** against anything the judge has written, including this protocol.
 
