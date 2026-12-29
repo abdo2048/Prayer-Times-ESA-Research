@@ -2,7 +2,7 @@
 
 Updated only by the judge. If this file is stale, say so in a card.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
 ---
 
@@ -57,7 +57,7 @@ number, so nothing is left standing against the record.
 | One method, all years | **Freeze-invariance.** Coordinates fitted on 2025 alone score 2025 **90.100 %** and the *unseen* 2026 **90.247 %** exact (2027 86.502); fitted on 2024 gives 2025 84.810 / 2026 84.882 / 2027 83.041 — flat, not decaying. **No annual retuning.** Implied horizon over 2025–2027: within-year spread median **0.0021°**, max 0.0051°; 61 month-years, mean −0.8472°, sd 0.0286°. Real weather would move the horizon 0.05–0.1°, so the refraction is **fixed**, 25–50× tighter than atmosphere allows. Bad years are **input rows to quarantine or segment** (2024 coordinate break, 2027 mislabels), never parameters to re-fit | §12.14, D-024 |
 | Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 6,942 values of 1,157 missing-city rows inside §12.3 after 334 منوف rows are excluded, plus 24 values of 4 non-monotone Sallum rows dropped by x1) | §12.11, D-019 |
 | Model limits (2025-01→2026-12) | Baseline 85.88 % exact / 99.93 % ±1; national seasonal angle term reaches 90.42 % / 99.98 %; free horizon 0.844° → ≤0.2 m elevation; TWO test vacuous | §12.10, D-017, D-018 |
-| Row self-consistency scan | 146,669 rows; 31 (0.021 %) fail any check (25 NOON, 7 TWILIGHT, 4 ORDER); by year 26 in 2023 and 5 in 2024; 18 on 2023-06-06 one-column Maghrib band; 13 other failing rows | §12.12, D-020 |
+| Row self-consistency scan | **ARENA-012's fixed 144,953-row snapshot**, available when the card was run; 31 failing rows (0.021 %) with 36 violations (25 NOON, 7 TWILIGHT, 4 ORDER); 26 failures in 2023 and 5 in 2024; 18 on the 2023-06-06 one-column Maghrib band and 13 other failing rows. **Not rerun** on the later 146,669-row archive. | §12.12, D-020 |
 | Dhuhr midpoint and Jumu'ah | **2027 only — 2022–2026 are untested for this identity.** All 28,470 rows of 2027: `Dhuhr − (Sunrise+Maghrib)/2` mean 0.0, median 0.0, stdev 0.39 min, range ±1.0 (rounding); all 78 city medians 0.0; Friday n=4,134 mean 0.004 vs non-Friday n=24,336 mean 0.0 → Dhuhr = solar noon +0, **no Jumu'ah adjustment** | QWEN-007, §17.7, D-022 |
 | Per-city fit, clean era | 81.20 % exact, 99.778 % ±1 (79 cities) | §12.3, §19.7 |
 | Leak vs Authority, direct | **157,314 / 157,320 identical** | §19.3–§19.4 |
@@ -81,24 +81,33 @@ number, so nothing is left standing against the record.
 Two harvest runs landed after this table was last rebuilt — run 5 on 2026-12-16
 (365 dates, 28,470 rows, `from=2027-01 to=2027-12`) and run 6 on 2026-12-17
 (22 dates, 1,716 rows). The archive therefore holds **146,669 rows over 2,191
-dates**, up from 144,953 / 2,169, and every denominator in this file written
-against the older figure has been re-derived from the export rather than edited
-by hand.
+dates**, up from 144,953 / 2,169, and archive-wide counts in this file were checked against the expanded export.
+The ARENA-012 invariant scan is an exception: its 144,953-row denominator is the
+fixed input snapshot used for that card, not an archive-wide count to be rebased.
 
-Three rows changed in substance, not just in arithmetic. The invariant scan now
-reports 31 failures out of 146,669: the rate is unchanged at 0.021 %, the count
-is not. The Dhuhr identity is now labelled **2027 only**, because that is the
-only year anyone has tested it on, and calling it an archive-wide property was
-an overclaim. And the Hijri row's "708 computed dates (343 in 2026 + 365 in
-2027)" was simply wrong — both 2026 and 2027 carry a full year of computed
-labels, 730 dates in all against 1,461 frozen ones, so the regime boundary is
-the calendar year line and nothing else.
+Three rows changed in substance, not just in arithmetic. The Dhuhr identity is
+labelled **2027 only**, because that is the only year tested, and calling it an
+archive-wide property was an overclaim. The Hijri row was corrected to 730
+computed dates across 2026 and 2027, one full year in each. The invariant scan
+was not rerun when the archive grew: ARENA-012 still reports its original
+31 failures from the 144,953-row snapshot it scanned. Its denominator must not
+be replaced with the later archive total of 146,669.
 
 The canonical model row was also moved above the v1 row. They had been printed
 in the opposite order, which let a reader meet 80.24 % before 89.25 % and take
 the superseded number for the current one. v1 keeps its row and its label: it is
 a documented contrast, not a retraction (D-025), and every decision resting on
 it still stands.
+
+## Status correction, 2026-12-29
+
+A later summary line had incorrectly restated the ARENA-012 invariant scan as
+31 failures out of the full 146,669-row archive. That denominator was not
+measured by Arena. The card's actual scan covered 144,953 rows, before the final
+1,716 rows were added by harvest run 6. The canonical scan row above has been
+restored to that historical sample and explicitly says it was not rerun. The
+31 failing rows, 36 violations, category counts, and affected dates remain the
+ARENA-012 result. The claim card and D-020 are unchanged.
 
 ## What changed, 2026-12-24
 
