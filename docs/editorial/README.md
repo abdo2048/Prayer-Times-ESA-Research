@@ -22,8 +22,8 @@ The review applies the Human-Output Framework core and the ESA project layer sup
 | Priority | Files | Editorial work | Guardrails |
 |---|---|---|---|
 | **P0, completed in this branch** | `README.md`, `README.ar.md` | Rebuild the English repository front page around the recovered method and exact headline scores, then provide a meaning-first Arabic version using the site's terminology. Include evidence limits, reading links, and reproducible commands. | Keep the English and Arabic versions aligned. Preserve the v2.1 results and explain the difference between the scoring sample and the full archive. |
-| **P1** | `RESUME.md` | Make the opening handoff useful on its own. Put current model status, exact scores, archive scope, open questions, and next actions first. Move long historical detail behind clearly named sections. | Preserve dated decisions and superseded results. Do not turn the handoff into a replacement for `FINDINGS.md`. |
-| **P1** | `PLAN.md` | Correct the misleading `active` status. Identify it as the original project plan and point readers to `RESUME.md` for the current state. | Keep the original goals and completed phases as project history. Do not maintain a second live plan. |
+| **P1, completed in this branch** | `RESUME.md` | Refresh the handoff with the current v2.1 scores, separate scoring sample and full archive, correct the website and collaboration status, list the live open questions, and replace obsolete next steps. | Keep the dated evidence trail. Do not make this file a replacement for `FINDINGS.md`. |
+| **P1, completed in this branch** | `PLAN.md` | Mark the 2026-12-07 plan as superseded and direct readers to `RESUME.md` for current state. | Preserve the original goals, phases, and success criteria as a historical record. |
 | **P1** | `AGENTS.md`, `collab/PROTOCOL.md` | Make roles, write permissions, reading order, and the claim-card process easy to follow. Clarify how the general agent rule relates to the role-specific permissions in the protocol. | Preserve separation of duties, independent review, and the rule that claimants write only in their own folders. |
 | **P1** | `collab/STATE.md`, `collab/TASKS.md` | Separate open tasks from completed work. Make the last-updated date and current status easy to find. Reduce repeated explanations in the task board. | Keep each claim, score, correction, and decision traceable to its original card. Do not rewrite claimant findings as if they were written by the judge. |
 | **P2** | `scripts/README.md` | Improve the script map and make the core run path obvious. Check command examples, runtime versions, and references to the canonical v2.1 model. Remove section-symbol shorthand from prose. | Preserve every cited script path, tier assignment, and technical distinction. Do not reorganize or rename scripts as part of an editorial pass. |
@@ -51,10 +51,9 @@ A factual correction to one of these records is a research change, not a style e
 
 ## Order of work
 
-1. Complete the repository README and keep this review queue beside it.
-2. Review `RESUME.md` and `PLAN.md` so the current state has one clear home.
-3. Clarify the agent instructions and collaboration workflow.
-4. Review script, cloud, data, source, and archive guides. Check commands and claims while editing.
-5. Review the reader-facing reports and the website as one English-language set.
-6. Update the Arabic pages from the finished English text. Recheck the master glossary, tooltips, navigation, and RTL layout.
-7. Run repository verification and check links and page rendering before merging each group of changes.
+1. Complete the bilingual repository README and maintain this review queue beside it.
+2. Clarify agent responsibilities and write permissions in `AGENTS.md` and `collab/PROTOCOL.md`.
+3. Review `collab/STATE.md` and `collab/TASKS.md` so current assignments and completed claims are easy to distinguish.
+4. Review the script, cloud, data, source, and archive guides. Check commands and technical claims while editing.
+5. Review the reader-facing reports as one English set, then check Arabic terminology and summaries against the master glossary.
+6. Run repository verification and check links and page rendering before merging each group of changes.
