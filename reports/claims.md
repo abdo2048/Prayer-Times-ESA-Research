@@ -41,7 +41,7 @@ Methods parameter set (section 20.6). This is the least contested claim in the r
 | **Status** | Established, **for the two tier values quoted** |
 | **Number** | v2.1 fitted tier: **89.249% exact / 99.821% within ±1 min** on 116,149 rows (696,894 values). v1, the original model, stands at **80.240% / 99.667%**. |
 | **Evidence** | `reports/reverse-engineering.md` section 12.19, `FINDINGS.md` section 12.19, section 13.3 |
-| **Falsifier** | Re-running `scripts/rebuild_db.mjs --verify` and the scorer on the tracked export and getting a different figure. The export round-trips byte-identical, so this is checkable by anyone. |
+| **Falsifier** | Rebuilding from the tracked export, verifying the observations digest, and re-running the scorer to obtain a different figure. The digest covers date, city key, and six prayer-time columns, not the entire SQLite file or its metadata. |
 
 Two numbers, not one, because there are two models. **Quote v2.1 when the
 question is what the method achieves, quote v1 when the question is what a
@@ -108,13 +108,14 @@ is verified against the live site rather than inferred from residuals.
 | | |
 |---|---|
 | **Status** | Established |
-| **Number** | **31 rows / 0.021 %**, `{'NOON': 25, 'TWILIGHT': 7, 'ORDER': 4}`, 23 cities affected, **18 of the 25** NOON failures fall on **2023-06-06** |
+| **Number** | **31 failing rows / 0.021 % of the 144,953-row snapshot scanned by ARENA-012**, `{'NOON': 25, 'TWILIGHT': 7, 'ORDER': 4}`, 23 cities affected, **18 of the 25** NOON failures fall on **2023-06-06**. The scan was not rerun on the later 146,669-row export. |
 | **Evidence** | `reports/qc.md` section 7, `FINDINGS.md` section 12 |
-| **Falsifier** | Re-running the invariant scan and getting a different set. The scan is a committed command. |
+| **Falsifier** | Re-running the invariant scan on the same 144,953-row input snapshot and obtaining a different set. A scan of the expanded archive would be a new measurement with a new denominator. |
 
 **Do not restate this as "4 failures."** That is the number a cruder
 three-predicate scan produces, and it misses most of the noon defects. The
-31-row figure is the one to quote.
+31-row figure is the result of ARENA-012's 144,953-row snapshot. Do not attach
+the later 146,669-row archive denominator to it.
 
 ---
 
