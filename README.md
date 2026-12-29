@@ -19,6 +19,8 @@ The historical results use two parameter sets. The fitted tier uses a horizon of
 | 2027 forward validation, 75-city clean subset | 96.926% (159,201 / 164,250) | 99.998% | 164,250 values |
 | 2027 forward validation, all 78 cities | 93.244% | 96.613% | 170,820 values |
 
+The fitted model matches the published minute exactly for 621,974 of the 696,894 historical values. That means about one value in nine differs from the published minute. Only 1,246 values fall outside the one-minute window. On the clean 2027 subset, 99.998% within one minute means roughly one value in 50,000 falls outside that range.
+
 The fitted tier is the canonical v2.1 model. The earlier v1 model, which evaluates the Sun at noon, remains in the repository as a comparison. It scores 80.240% exact and 99.667% within one minute on the same historical sample.
 
 ## Other findings
