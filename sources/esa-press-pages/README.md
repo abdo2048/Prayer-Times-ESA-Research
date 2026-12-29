@@ -18,7 +18,7 @@ parameters on a public page — and it was **closed as false** on 2026-12-14. Al
 three pages are content of the **presses sector** (قطاع المطابع): machine
 inventories, printing history, directorate remit. **Zero prayer-time material.**
 
-The by-product is a real finding (FINDINGS FINDINGS.md Section 13.4.1): printing is executed by a
+The by-product is a real finding (FINDINGS.md §13.4.1): printing is executed by a
 separate sector from the geodesy/calendar directorate that computes the times.
 That is *why* the printed and web calendars agree to the minute — same upstream
 numbers, two downstream channels.
@@ -36,5 +36,5 @@ should not have to re-fetch a page whose ASP.NET state may no longer resolve.
 
 These are 1.8–3.4 MB HTML captures and are marked `linguist-generated` in
 `.gitattributes` only if under `data/scan/**` — they are not, so they do appear in
-language statistics. Read `FINDINGS.md` FINDINGS.md Section 13.4.1 for the extracted text rather than
+language statistics. Read `FINDINGS.md` §13.4.1 for the extracted text rather than
 parsing the HTML again.
