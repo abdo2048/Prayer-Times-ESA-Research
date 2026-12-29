@@ -54,7 +54,7 @@ The project does not claim to have identified the exact software ESA runs. It sh
 
 The archive is a faithful record of what ESA served. That does not mean every published value is astronomically correct.
 
-- **31 rows out of 146,669** contain physically impossible times. They affect 23 cities.
+- **ARENA-012 found 31 physically impossible rows in a 144,953-row snapshot** of the then-tracked export, with 36 rule violations across 23 cities. The scan was not rerun on the later 146,669-row archive.
 - **In part of 2023, the published times for 18 cities imply incorrect effective coordinates.** The resulting times differ by up to 16 minutes.
 - Dar al-Ifta republishes ESA's values. Twenty archived snapshots match exactly, so it is not an independent calculation.
 - A comparison with salatcalendar.com remains incomplete because ten of the 24 city locations were not resolved by that service.
@@ -96,6 +96,7 @@ The tracked archive contains 2,191 dates from 1 January 2022 to 31 December 2027
 The CSV export is the source for the working database and the six annual workbooks. Anyone can check the database rebuild with:
 
 ```sh
+node scripts/rebuild_db.mjs --force
 node scripts/rebuild_db.mjs --verify
 ```
 
