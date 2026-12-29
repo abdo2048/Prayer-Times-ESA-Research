@@ -13,7 +13,7 @@ translation_status: translated
 
 This project reconstructs the prayer-time method used by the Egyptian General Authority of Survey (ESA). It works from the times ESA publishes, rather than from access to the Authority's calculation software or internal database.
 
-The main result is clear: the method can be recovered from the published minutes. The reconstructed method follows the standard Egyptian convention and reproduces 89.249% of the historical scoring sample exactly. It comes within one minute for 99.821% of the values.
+The main result is clear: the method can be recovered from the published minutes. The reconstructed method follows the standard Egyptian convention and reproduces 89.249% of the {% include glossary-term.html key="historical-scoring-sample" label="historical scoring sample" id="historical-scoring-sample-intro" %} exactly. It comes within one minute for 99.821% of the values.
 
 ## The archive
 
@@ -24,7 +24,7 @@ The archive was checked against several independent records:
 - A live re-fetch of 1,944 rows found no differing cells.
 - All 174 values read from an ESA printed Ramadan sheet match the archive.
 - Twenty archived Dar al-Ifta snapshots match ESA's values.
-- Rebuilding from the tracked CSV export reproduces the observations digest: date, city key and all six prayer-time columns match. The digest does not cover every SQLite table or harvesting metadata.
+- Rebuilding from the tracked CSV export reproduces the {% include glossary-term.html key="observations-digest" label="observations digest" id="observations-digest-archive" %}: the date, city key and all six prayer-time columns match. It does not cover the other SQLite tables or harvesting metadata.
 
 The archive also has limits. ESA omitted three city-days. The roster of cities changed over time. The 334 rows served for Menouf from February to December 2022 cannot be used as a national sample. The archive's Hijri column is not a reliable date key.
 
@@ -48,12 +48,12 @@ The standard Shafi'i Asr rule fits the data. The project does not find evidence 
 
 ## How well does the reconstruction perform?
 
-The historical scoring sample contains **116,149 rows and 696,894 values**. It is frozen at 9 December 2026 and excludes 334 Menouf-only rows that cannot be assigned a national time zone.
+The sample contains **116,149 rows and 696,894 values**. It is frozen at 9 December 2026 and excludes 334 Menouf-only rows that cannot be assigned a national time zone.
 
 | Test set | Tier | Values | Exact match | Within ±1 minute |
 |---|---|---:|---:|---:|
-| Historical sample | v2.1 fitted | 696,894 | **89.249%** | **99.821%** |
-| Historical sample | v2.1 physical | 696,894 | **87.880%** | **99.801%** |
+| Historical sample | {% include glossary-term.html key="fitted-tier" label="v2.1 fitted tier" id="fitted-tier-historical" %} | 696,894 | **89.249%** | **99.821%** |
+| Historical sample | {% include glossary-term.html key="physical-tier" label="v2.1 physical tier" id="physical-tier-historical" %} | 696,894 | **87.880%** | **99.801%** |
 | 2027 clean 75-city subset | {% include glossary-term.html key="forward-validation" label="Forward validation" %} | 164,250 | **96.926%** | **99.998%** |
 | 2027 all 78 cities | Forward validation | 170,820 | **93.244%** | **96.613%** |
 
