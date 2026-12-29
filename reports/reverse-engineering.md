@@ -640,7 +640,7 @@ The same sweep shows why the residual looked seasonal in an earlier reading: eva
 
 ### 12.8 ESA's own output is not always self-consistent
 
-A scan of all **146,669 rows** for physically impossible values, a "noon" at or before sunrise, twilight inverted, times out of order, finds:
+ARENA-012 scanned the then-tracked export snapshot of **144,953 rows** for physically impossible values: a "noon" at or before sunrise, twilight inverted, or times out of order. The scan was not rerun after the tracked export expanded to 146,669 rows.
 
 | violation | count |
 |---|---:|
@@ -659,7 +659,7 @@ Named cases, each verified against the raw served page:
 - **Abu Zenima Dhuhr**, `720` on 2024-06-17.
 - **Siwa**, Fajr → Sunrise span of 42 minutes on 2023-05-30 and 05-31, against a normal ~70.
 
-These rows are in the archive as published. They are ESA's defects, not the reconstruction's, and no model can reproduce them, which is why the ±1-minute bound, not exactness, is the honest quality claim.
+These rows were present in the 144,953-row snapshot scanned by ARENA-012. They are ESA's published values, not reconstruction defects. The scan was not rerun on the expanded export, so the 31-row count must not be presented as a full-archive count.
 
 ### 12.9 Reconciling the sample with the tracked export
 
@@ -835,7 +835,7 @@ Three Python checks back the later sections and read the tracked CSV export dire
 
 ```powershell
 $env:PYTHONUTF8="1"
-python -X utf8 ..\collab\arena\scripts\x2_invariants.py       # §12.8: 31 failing rows
+python -X utf8 ..\collab\arena\scripts\x2_invariants.py       # ARENA-012: 31 failing rows in the 144,953-row snapshot
 python -X utf8 ..\collab\qwen\scripts\x2_dhuhr_midpoint.py    # §12.10: mean −0.0 min
 python -X utf8 ..\collab\qwen\scripts\q7_margin.py            # printed-sheet ±5 margin: 174/174
 ```
