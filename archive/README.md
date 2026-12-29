@@ -18,7 +18,7 @@ partly wrong in ways that matter:
 - One asserts an ESA high-latitude rule that does not exist and has never been
   tested for (Egypt's northernmost point is 31.6°N — ESA has no high-latitude case).
 - One invents a repository layout (`src/ lib/ tests/`) that this repo has never had.
-- One proposes "100 % exact is only iterative work away", which §12 refutes: the
+- One proposes "100 % exact is only iterative work away", which FINDINGS.md Section 12 refutes: the
   Authority publishes whole minutes, so an instant near the half-minute boundary
   flips the printed digit. 100 % is impossible for a *separate* reason.
 - At least one resolves its citations to `https://www.esa.int/` — the European
