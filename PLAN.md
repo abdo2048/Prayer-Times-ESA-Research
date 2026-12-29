@@ -1,6 +1,6 @@
 # PLAN — harvest, compare, reverse-engineer
 
-Status: **active**. Created 2026-12-07. See `FINDINGS.md` for the evidence behind every claim here, `RESUME.md` for state.
+**Status: superseded (2026-12-29).** This is the original plan created on 2026-12-07. The archive harvest, Dar al-Ifta comparison, and canonical reconstruction work described below have been completed. The phases and success criteria are retained as a record of the original plan, not as current instructions. Use `RESUME.md` for the current project state and `docs/editorial/README.md` for the current documentation review order.
 
 ## Goal
 
