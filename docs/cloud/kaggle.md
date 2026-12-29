@@ -125,7 +125,9 @@ notebook output bundle:
 set -euo pipefail
 cd /kaggle/working
 rm -f esa/data/esa.sqlite esa/data/esa.sqlite-wal esa/data/esa.sqlite-shm
-ls -lh eras-v2.txt eras-v1.txt HEAD.txt esa-db-verify.txt
+for f in eras-v2.txt eras-v1.txt HEAD.txt esa-db-verify.txt; do
+  if [ -f "$f" ]; then ls -lh "$f"; fi
+done
 ```
 
 Only remove the working database after all commands that need it have
