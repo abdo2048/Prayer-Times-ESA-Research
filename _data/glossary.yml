@@ -15,7 +15,7 @@ clean-subset:
   term_ar: "المجموعة الفرعية السليمة"
   arabic_proposal: "المجموعة الفرعية السليمة"
   definition: "The 75-city portion of the 2027 calendar retained for the headline comparison after three city blocks with incorrect labels were excluded."
-  definition_ar: "الجزء الذي يضم 75 مدينة من تقويم 2027، بعد استبعاد كتل المدن الثلاث التي ظهرت بتسميات غير صحيحة. ويُستخدم هذا الجزء في المقارنة الرئيسية."
+  definition_ar: "الجزء الذي يضم 75 مدينة من تقويم 2027، بعد استبعاد مجموعات السجلات الخاصة بثلاث مدن ظهرت بتسميات غير صحيحة. ويُستخدم هذا الجزء في المقارنة الرئيسية."
 published-value:
   term: Published value
   term_ar: "القيمة المنشورة"
