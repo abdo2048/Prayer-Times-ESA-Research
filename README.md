@@ -1,5 +1,7 @@
 # Reconstructing Egypt's official prayer times
 
+[Read this page in Arabic](README.ar.md).
+
 This project investigates how the Egyptian General Authority of Survey (ESA) calculates the prayer times it publishes.
 
 We recovered a method that closely reproduces those published times. It follows the standard Egyptian convention: Fajr at 19.5°, Isha at 17.5°, Shafi'i Asr, a flat horizon, solar noon for Dhuhr, and rounding to the nearest minute. The model evaluates the Sun's declination and the equation of time at each prayer's own instant. For Asr, it uses the noon declination to set the shadow target.
