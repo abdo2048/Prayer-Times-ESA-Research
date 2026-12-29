@@ -8,14 +8,14 @@ forward-validation:
   term: Forward validation
   term_ar: "التحقق المستقبلي"
   arabic_proposal: "التحقق المستقبلي"
-  definition: "A check against a later data set that was not used to fit the model parameters. It tests whether the method continues to perform well beyond the period used for fitting."
-  definition_ar: "اختبار الطريقة على بيانات لاحقة لم تُستخدم في تقدير معلمات النموذج. يبيّن هذا الاختبار ما إذا كانت الطريقة تحتفظ بأدائها الجيد بعد فترة تقدير المعلمات."
+  definition: "A comparison with a later data set. The 2027 calendar was excluded from numerical parameter fitting, but D-030 consulted it once to select the Asr convention. The result is forward validation, not an untouched or fully blind test."
+  definition_ar: "مقارنة الطريقة ببيانات لاحقة. استُبعد تقويم 2027 من تقدير المعلمات العددية، لكن القرار D-030 رجع إليه مرة واحدة لاختيار قاعدة العصر. لذلك تُعد النتيجة تحققًا مستقبليًا، لا اختبارًا أعمى أو مجموعة بيانات لم تُستخدم مطلقًا."
 clean-subset:
   term: Clean subset
   term_ar: "المجموعة الفرعية السليمة"
   arabic_proposal: "المجموعة الفرعية السليمة"
   definition: "The 75-city portion of the 2027 calendar retained for the headline comparison after three city blocks with incorrect labels were excluded."
-  definition_ar: "الجزء الذي يضم 75 مدينة من تقويم 2027، بعد استبعاد سجلات ثلاث مدن ظهرت بأسماء غير صحيحة. ويُستخدم هذا الجزء في المقارنة الرئيسية."
+  definition_ar: "الجزء الذي يضم 75 مدينة من تقويم 2027، بعد استبعاد كتل المدن الثلاث التي ظهرت بتسميات غير صحيحة. ويُستخدم هذا الجزء في المقارنة الرئيسية."
 published-value:
   term: Published value
   term_ar: "القيمة المنشورة"
@@ -52,3 +52,31 @@ coordinate-era:
   arabic_proposal: "فترة الإحداثيات"
   definition: "A period during which the effective coordinates inferred from one city's published prayer times remain stable. These periods are inferred from ESA's output, not read from its internal database."
   definition_ar: "فترة تظل فيها الإحداثيات الفعلية المستنتجة من مواقيت مدينة معينة مستقرة. وقد استنتجت الدراسة هذه الفترات من القيم المنشورة، ولم تحصل عليها من قاعدة بيانات الهيئة الداخلية."
+
+historical-scoring-sample:
+  term: Historical scoring sample
+  term_ar: "عينة التقييم التاريخية"
+  arabic_proposal: "عينة التقييم التاريخية"
+  definition: "The frozen comparison set from 2022-01-01 through 2026-12-09: 116,149 city-day rows and 696,894 prayer-time values. It excludes 334 Menouf-only rows from 2022 and is smaller than the complete tracked archive."
+  definition_ar: "مجموعة المقارنة المجمدة من 1 يناير 2022 إلى 9 ديسمبر 2026، وتضم 116,149 سجلًا من نوع يوم-مدينة و696,894 قيمة لمواقيت الصلاة. واستُبعدت منها 334 سجلًا تخص منوف وحدها في 2022؛ لذلك فهي أصغر من الأرشيف المتتبَّع الكامل."
+
+fitted-tier:
+  term: Fitted tier
+  term_ar: "المستوى الملائم"
+  arabic_proposal: "المستوى الملائم"
+  definition: "The v2.1 comparison variant with a fitted horizon of −0.845° and a global latitude correction of +0.020°. It is the empirical fit to the historical scoring sample, not evidence that ESA uses these literal settings."
+  definition_ar: "نسخة المقارنة في v2.1 التي تستخدم أفقًا ملائمًا مقداره −0.845 درجة، مع تصحيح عام لخط العرض مقداره +0.020 درجة. وهي مواءمة تجريبية مع عينة التقييم التاريخية، وليست دليلًا على أن الهيئة تستخدم هاتين القيمتين حرفيًا."
+
+physical-tier:
+  term: Physical tier
+  term_ar: "المستوى الفيزيائي"
+  arabic_proposal: "المستوى الفيزيائي"
+  definition: "The v2.1 comparison variant that uses the conventional flat-horizon value of −0.833° and no fitted global latitude correction. It is reported alongside the fitted tier as a physically conventional comparison."
+  definition_ar: "نسخة المقارنة في v2.1 التي تستخدم قيمة الأفق المستوي القياسية −0.833 درجة، من دون تصحيح عام ملائم لخط العرض. وتُعرض إلى جانب المستوى الملائم بوصفها مقارنة تستند إلى القيمة الفيزيائية المعتادة."
+
+observations-digest:
+  term: Observations digest
+  term_ar: "بصمة بيانات المواقيت"
+  arabic_proposal: "بصمة بيانات المواقيت"
+  definition: "The SHA-256 check derived from the date, city key and six prayer-time columns for every observations row. It does not hash the complete SQLite database, its other tables or harvesting metadata."
+  definition_ar: "بصمة تحقق SHA-256 تُشتق من التاريخ ومفتاح المدينة وأعمدة مواقيت الصلاة الستة في كل سجل من سجلات المشاهدات. ولا تحسب بصمة ملف SQLite كاملًا أو بقية جداوله أو بيانات الجمع الوصفية."
