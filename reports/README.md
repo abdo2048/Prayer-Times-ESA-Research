@@ -48,7 +48,7 @@ A report may contain claims with different labels. The label belongs to the clai
 
 ## Where this could be wrong
 
-The reports do not identify ESA's exact software. They do not recover the original survey-station coordinates to survey precision. They make no continuous claim about years before 2022.
+The reports do not identify ESA's exact software. They do not recover the original survey-station coordinates to survey precision. The tracked archive begins in 2022, so the reports do not establish how the method performed in earlier years.
 
 The 2027 result is labelled forward validation. The calendar was excluded from numerical parameter fitting but consulted once during Asr method selection. It is not an untouched test set. The next genuinely untouched calendar is 2028.
 
