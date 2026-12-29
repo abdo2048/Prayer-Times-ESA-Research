@@ -27,25 +27,24 @@ A claim like that decays silently. Someone edits `scripts/lib/sun.mjs` to "clean
 it up", the number becomes 87.1, and the README is now a lie that nobody
 notices. The `verify` job makes that edit fail before it merges.
 
-It checks four things, in order, and each has a different failure meaning:
+It checks the archive and its outputs in a fixed sequence. Each check has a different failure meaning:
 
 1. **The working database is built and `rebuild_db.mjs --verify` prints
    `IDENTICAL`.** The engine opens `data/esa.sqlite`, which is not tracked, so
-   the job first materialises it with `rebuild_db.mjs --force`, then verifies
-   that this just-built database reproduces the committed export byte-for-byte
-   (a throwaway rebuild is compared against the live database and the committed
-   `data/export/observations.sha256`). Failure here means the exported CSVs and
-   the recorded digest have diverged, usually because someone harvested and
-   committed without running `sync_db_export.mjs`.
-2. **`eras_v2.mjs` prints the recorded numbers** (including the Asr noon-shadow
-   line, D-030) — the method is unchanged. Failure here means the physics moved,
-   which is a finding, not a build hiccup.
-3. **`eras.mjs` still prints 80.24%** — the v1 baseline has not moved.
-4. **`probe_spa_selfcheck.mjs --check` passes and the working tree is clean
-   after the run** — the SPA port still matches the NREL reference tables, and
-   the scripts are deterministic readers that must not write (the built
-   `data/esa.sqlite` is gitignored, so a clean checkout stays clean). Failure
-   here means a numerical regression or a script gained a side effect.
+   the job materialises it from the export with `--force`. Verification then
+   rebuilds a temporary copy and compares the digest of date, city key, and six
+   prayer-time columns against the working database and committed digest. This
+   is an observations-input check, not a byte-for-byte comparison of the whole
+   SQLite file. Failure means the exported observation inputs and digest differ.
+2. **The annual workbooks rebuild from the archive.** The guard compares every
+   uncompressed workbook part and reports changed cells if content differs.
+3. **`eras_v2.mjs` prints the recorded v2.1 numbers**, including the 2027
+   forward-validation row and the Asr noon-shadow convention (D-030).
+4. **`eras.mjs` still prints the v1 baseline of 80.24%.**
+5. **`probe_spa_selfcheck.mjs --check` passes.** The independent SPA port still
+   matches the NREL reference tables.
+6. **The public Jekyll site builds and the scoring scripts leave the working
+   tree clean.** This catches Liquid/Sass errors and unexpected write side effects.
 
 ---
 
