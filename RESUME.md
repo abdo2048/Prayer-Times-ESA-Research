@@ -1,21 +1,48 @@
-# RESUME — read this first
+# RESUME: current project handoff
 
-Handoff note so a new session (or another model) can continue without re-doing the investigation.
-**`FINDINGS.md` is the full report; this file is the "where we are".**
+This file records the current state and the practical next steps. `FINDINGS.md` is the full, dated evidence record. The public reports in `reports/` explain the results for readers who do not need the full research trail.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
----
+## Current status
 
-## 0. TL;DR of the whole project
+The canonical calculation is **v2.1** in `scripts/eras_v2.mjs`. It uses Fajr at 19.5°, Isha at 17.5°, Shafi'i Asr, and a flat horizon. Declination and the equation of time are evaluated at each prayer's own instant. The Asr shadow target uses the noon declination.
 
-ESA's official prayer times are **not a secret method**. They are the textbook Egyptian calculation (Fajr 19.5°, Isha 17.5°, Shafi Asr, real per-city coordinates, solar noon for Dhuhr, minute rounding), with the sun's declination **and equation of time evaluated at each prayer's own instant** rather than once at noon (and the Asr shadow target fixed at noon) — reproducible with a good ephemeris to **99.82 % within ±1 minute** and **89.25 % exactly** over 696,894 archived values at the fitted horizon, and to **96.93 % exactly / 99.998 % within ±1 minute** on the clean 75-city subset of the Authority's 2027 forward-validation calendar (**93.24 % / 96.61 %** over all 78 cities, 170,820 values; 2027 was excluded from numerical parameter fitting but consulted once for D-030 Asr method selection, §12.19).
+| Test | Exact agreement | Within ±1 minute | Values |
+|---|---:|---:|---:|
+| Historical sample, fitted tier | **89.249%** (621,974 / 696,894) | **99.821%** (695,648 / 696,894) | 696,894 |
+| Historical sample, physical tier | **87.880%** (612,430 / 696,894) | **99.801%** (695,506 / 696,894) | 696,894 |
+| 2027 clean 75-city subset | **96.926%** (159,201 / 164,250) | **99.998%** | 164,250 |
+| 2027, all 78 cities | **93.244%** | **96.613%** | 170,820 |
 
-The last minute is closed in public, not in secret: the open-source **Mihrab Methods** engine reports ESA **99.373 % exact "by the method alone"** plus **1,056 correction entries** to reach 100 % for **2026 only**. That correction list *is* the "100 % match" people brag about.
+The fitted tier uses a horizon of −0.845° and a global latitude correction of +0.020°. The physical tier uses the standard −0.833° horizon and no latitude correction. Both infer city coordinates from ESA's published times.
 
-We tested that engine against our own archive (it never had it): **100.000 % on the certified 2026 span**, but only **88.6 % exact / 99.82 % within ±1 min** for 2024–2025, and **82.1 %** for 2022–2025 (the 2023 coordinate incident). So the corrections are date-specific polish, not a generalisable model — and that answers the 2027 question.
+**The 2027 figures are forward validation, not a blind test.** The numerical parameters were fitted without 2027, but the 2027 calendar was consulted once during D-030 to choose the Asr convention. The next untouched calendar is 2028.
 
-**As of 2026-12-17 that is no longer the ceiling.** ESA opened all of 2027 through the `praytimes.aspx` postback, the 2027 table was matched to it directly at **170,820 / 170,820 values identical**, and an independent **Mihrab Methods v1** now scores **93.65 % exact / 96.56 % within a minute** over 77 places against it (**98.22 %** on Cairo, beating our 84.16 % generator) — but scores **0 / 2,190 on طابا**, which is the Authority's own longitude error showing up in a third party's output. See §19.11 and §20.8.
+The tracked archive contains **146,669 city-day rows**, **2,191 dates**, **82 cities**, and **880,014 prayer-time values**, from 2022-01-01 to 2027-12-31. It preserves what ESA published, including known defects. The separate historical scoring sample contains 696,894 values from 116,149 rows. It uses the 1,470 dates present for Cairo and excludes the 334 Menouf-only rows outside that date set.
+
+Other established results include:
+
+- The 2027 annual table matches ESA's live calendar on **157,314 of 157,320 values**. All 157,320 values are within one minute.
+- Dar al-Ifta matched ESA in **20 of 20** archived Wayback snapshots tested.
+- The 2023 wrong-coordinate incident affects 18 cities. A live re-fetch of 1,944 rows found no differences from the archive.
+- The archive scan found 31 rows with 36 physical-invariant violations across 23 cities.
+
+The public website is live at [the English homepage](https://abdo2048.github.io/Prayer-Times-ESA-Research/) and [the Arabic homepage](https://abdo2048.github.io/Prayer-Times-ESA-Research/ar/). The Arabic homepage, executive summary, report guide, glossary, downloads, claims register, Dar al-Ifta report, and sources registry are translated. The longer technical reports and evidence journal have Arabic summaries, clearly labelled as summaries rather than full translations.
+
+The site tooltip fix and Arabic content were merged in PR #5 as `9e1c8f2`. The bilingual GitHub README and the editorial roadmap were merged in PR #6 as `2b5146c`. The current editorial queue is `docs/editorial/README.md`.
+
+## Current work
+
+The scientific reconstruction is not being changed as part of the editorial pass. The next documentation priorities are:
+
+1. Clarify the role and write-permission rules in `AGENTS.md` and `collab/PROTOCOL.md`.
+2. Make the open task board and canonical collaboration state easier to scan in `collab/TASKS.md` and `collab/STATE.md`.
+3. Correct and simplify the technical guides, especially `docs/cloud/README.md`, `data/README.md`, and `scripts/README.md`.
+4. Review the public reports as one English-language set, then check their Arabic counterparts against the shared glossary.
+5. Keep historical research records, claim cards, source files, datasets, and model code out of style-only rewrites.
+
+The original project plan is retained in `PLAN.md), but it is superseded. Use this file for current status and the editorial roadmap for the order of work.
 
 ## Workbook display decision — D-036 Part B superseded
 
@@ -56,12 +83,12 @@ the verification source of truth.
 | **Source review (§20)** | **DONE (2026-12-14)** — astronomycenter.net / IAC (Odeh) **independently names Egypt's 19.5°/17.5°** while arguing no study justifies anything but 18°; praytimes.org `Egypt 19.5/17.5`, no coordinates/rounding/accuracy claim; `mohamoud_2017.pdf` Table 1.0 is the **same convention census**, not an independent witness; **salatcalendar.com** (IAC's own calculator) **reaches only 54–64 % exact vs ESA**, and a forward model with IAC's coordinates + a **0.644° elevation dip** reaches **100 % ±1** — so the residual is elevation + city point, not the angle. Wrote `FINDINGS.md` §20, `reports/salatcalendar-vs-esa.md`, `scripts/salatcalendar_harvest.mjs` |
 | **2027 annual table (`685.pdf`)** | **SETTLED — IT *IS* THE AUTHORITY'S 2027 CALENDAR (2026-12-17)** — direct comparison against ESA's own published 2027 rows, **no model in between**: **157,314 / 157,320 values identical = 100.00 % exact**, 157,320 / 157,320 = 100.00 % within ±1 min, **73 whole-city blocks × 365 days**, every prayer at 100.00 %. The only 6 differences are all **2027-01-01** in the column labelled `رى` (one foreign row contaminating the head of the شلاتين column). 2 further blocks are OCR page-debris, not cities (`سيدي بر ي` 3 rows → سيدى برانى 18/18; `شالتيى` 1 row → شلاتين 6/6). Comparator: `scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt` (FINDINGS §19.3–§19.5). **The 84.91 % model figure is now a statement about *our reconstruction*, not about the leak's quality.** **Custody (unchanged)** — the Authority's working spreadsheet handed to a reporter (Excel 2019 → iLovePDF, author `shimaa`, no letterhead, created 6 min before the article). Contents: daily grid pp. 1–730, **imsakiyya pp. 731–811**, **Eid pp. 812–814**. **Clone check (`data/_check_clones.txt`):** the three clerical defects are in the Authority's own 2027 output — الحمام = الفيوم in **2,190/2,190 values for 2027** (all other years <8 %), طابا/بلطيم not clones (50.50 % / 46.48 %) |
 | **2027 Cairo rebuild (§19.7)** | **DONE (2026-12-16)** — `scripts/gen_2027_cairo.mjs` → `data/esa_2027_cairo.{xlsx,sql,json}`; **84.16 % exact / 100.00 % within ±1 min**, 129 perfect days, max difference 1 min. Imsakiyya block **80.46 % / 100.00 %**; −20/−120 margins exact on all 2,262 rows (RESUME §4d) |
-| **Git repository** | **RENAMED (2026-12-28)** — current repository: **https://github.com/abdo2048/Prayer-Times-ESA-Research** (public, `main`). Originally published on 2026-12-17 as `testing1`; the GitHub rename preserves the repository and its history. **291 tracked files, 76 MB of working tree (61 MB packed in `.git`).** Excluded: `data/esa.sqlite` (58 MB binary), `data/raw/` (37 MB re-fetchable cache), `1447/` (224 MB originals), `scripts/node_modules/`. The archive git holds is `data/export/*.csv.gz` (2.8 MB), and `scripts/rebuild_db.mjs --verify` rebuilds the database and prints **IDENTICAL** (SHA-256 of all 144,953 rows). The photographed sheets are committed as greyscale half-resolution reading copies, `data/scan/1447/`, 29.3 MB. See RESUME §2b |
-| **Agent collaboration (2026-12-19)** | **ACTIVE** — **ARENA-008 promoted with corrections, 11/12:** Q4 كاترين ≡ الطور copy boundary/scope/mechanism; 15,330 pair-years, 36 runs ≥5 d = 4 copies + 31 collisions + 1 close-pair (557 city-days), adds a 9-day run 2023-06-07 → 06-15; all six columns switch together; 0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries (not a table regeneration); mechanism undecided (per-row state / quarter-batch fill / seasonal fallback); generation undatable (731 fetch timestamps all 2026-12-07). **A8 closed.** **QWEN-003 promoted with corrections, 11/12:** `hijri` has two regimes (1,461 static dates 2022–2025 vs 708 computed dates 2026–2027 from 2026-01-01; 2026-09-12 coincidence). **Q4 closed.** **QWEN-004 promoted with corrections, 11/12:** one national angle confirmed formula-free (119 same-latitude pairs, interval std 0.74 min, no pair mean above 1 min, \|slope\| ≤ 0.129 min/100 d; within-latitude spread 0.47 median vs 0.408 rounding floor), coverage limited to 53 of 82 cities, and its tail named a third defect class — single-cell displacement (§12.9). **Q5 closed; Q6 closed** (judge's direct read of the 1975 scan, D-014); **ARENA-009 promoted with corrections, 11/12:** Internet Archive sweep of `praytimes.aspx` — 52 exact-URL captures (53rd `utm_source`), 50 usable, **6/6** in-window captures digit-identical for كاترين ≡ الطور vs **0/44** outside; **service brackets** 2023 onset 146 d (2023-07-13 → 2023-12-06), 2024 onset **11 d** (2024-09-26 → 10-07), stop **23 d** (2024-12-16 → 2025-01-08); 44/44 comparable captures agree with export; dates service, not authorship; §19.12 updated, D-016 (archived 2024–2025 pages show computed Hijri). ARENA-008 E1 corrections accepted. **Q3 closed by scope (D-015, 2026-12-19): imsak/suhoor not pursued.** **ARENA-010 promoted with corrections, 11/12:** A4 model limits (earlier model, D-017) — national seasonal angle drift raised the then-held-out exact rate from 85.88 % to 90.42 % (99.98 % ±1), free horizon 0.844° implies ≤0.2 m elevation; TWO split vacuous (`split=0`) and untraceable/wrong 6اكتوبر paragraph (D-017/D-018, §12.10). **ARENA-011 promoted with corrections, 11/12:** independent headline 81.42 % exact / 98.32 % ±1 over 79 FIT cities (689,928 values), reproducing §12.3 exact within +1.18 pts; false independence wording, 6,966-value decomposition, column comparison corrected (D-019, §12.11, §12.3). **ARENA-012 promoted with corrections, 11/12:** 144,953-row self-consistency scan, 31 failing rows (25 NOON, 7 TWILIGHT, 4 ORDER), 18 on one-column 2023-06-06 Maghrib band; threshold/sample mix, Sallum/Taba details corrected (D-020, §12.12). **Q7** remains open. |
+| **Git repository** | **RENAMED (2026-12-28)** — current public repository: https://github.com/abdo2048/Prayer-Times-ESA-Research. The tracked archive is in `data/export/*.csv.gz`; `data/esa.sqlite`, raw HTML, and the original photographs are excluded. The reading copies are in `data/scan/1447/`. The committed observations digest covers the date, city key, and six prayer-time columns for all observation rows. It is not a checksum of the full SQLite database or its metadata. |
+| **Agent collaboration** | **PROCESS ESTABLISHED.** The Arena and Qwen claim-card process is documented in `collab/`. The Qwen Q7 question about the historical five-minute margin was closed by D-021 after the Cairo 1447 imsakiyya and ESA Facebook card checks. The latest collaboration state is dated 2026-12-25. Remaining claimant work is listed in `collab/TASKS.md`. |
 | **Archive sync note (2026-12-18)** | `data/esa.sqlite` now has **146,669 rows / 2,191 dates** because harvest run 6 (2026-12-17 22:31–22:37, 22 dates, 1,716 rows) filled **2026-12-10 → 2026-12-31**; `data/export/observations.csv.gz` is still **144,953 rows / 2,169 dates** and has not been re-synced. The 2027 rows are in both (**28,470 rows, 78 cities, 365 dates, 2027-01-01 → 2027-12-31**). **Superseded 2026-12-22 — the export has since been re-synced; see the next row.** |
 | **Archive sync note (2026-12-22)** | **The export caught up.** `data/export/observations.csv.gz` now decompresses to **146,669 rows / 2,191 dates** and `days.csv.gz` to **2,191** — the same data as `data/esa.sqlite`, so `node scripts/rebuild_db.mjs --verify` prints **IDENTICAL**. This supersedes the 2026-12-18 row above, which was correct as of that date. |
 | **Collaboration layer** | **DONE (2026-12-17)** — `AGENTS.md`, `collab/PROTOCOL.md`, `collab/TASKS.md`, `collab/STATE.md`, `collab/judge/{SCORECARD,DECISIONS}.md`, `collab/arena/BRIEF.md`, `collab/qwen/BRIEF.md`. `.github/CODEOWNERS` was written and then **deleted**: it cannot restrict writes, only require review on a PR, and Arena and Qwen have no GitHub accounts (`Qwen` and `Arena` are already taken by unrelated users). Enforcement is the owner being the only committer — see `collab/PROTOCOL.md` §6 |
-| **Public website** | **LIVE (2026-12-25)** — **https://abdo2048.github.io/Prayer-Times-ESA-Research/** built with Just the Docs, self-hosted Inter/Vazirmatn fonts, and matching English/Arabic routes. PR #1 `Improve research site design and prepare Arabic layout` was squash-merged as **`72814b7`**; post-merge `verify` run 51783712383 passed and gated Pages deployment run 51784625162 succeeded. Arabic `/ar/...` pages are **pending-translation placeholders**; the next publication task is editorial translation of the homepage and executive summary, followed by another RTL browser pass. Site release details are recorded in `collab/STATE.md` and the dated 2026-12-25 entries in `reports/qc.md` |
+| **Public website** | **LIVE.** The site uses Just the Docs and self-hosted Inter and Vazirmatn fonts. PR #5 added the translated Arabic pages and glossary content, fixed the glossary tooltip gap, and deployed successfully. The longer technical reports and evidence journal have labelled Arabic summaries, not full translations. PR #6 updated the bilingual repository README. Current site: https://abdo2048.github.io/Prayer-Times-ESA-Research/ |
 
 ---
 
@@ -69,7 +96,9 @@ the verification source of truth.
 
 | File | What it is |
 |---|---|
-| `FINDINGS.md` | Full living report (§0–§20 + changelog). **Primary deliverable.** |
+| `FINDINGS.md` | Full living report and dated changelog. **Primary evidence record.** |
+| `README.md`, `README.ar.md` | Bilingual repository overview and project entry point. |
+| `docs/editorial/README.md` | Prioritized queue for the documentation review. |
 | `reports/qc.md` | Data-quality report: coverage, gaps, duplicates, anomalies, integrity checks. Self-contained. |
 | `reports/reverse-engineering.md` | The method report: inversion, recovered parameters, accuracy, residual physics, the Asr answer, all 79 cities. Self-contained. |
 | `reports/salatcalendar-vs-esa.md` | Third-party comparison. **Partially void** (D-033): 10 of 24 cities had no IAC id and were compared against a fallback location — read the banner before trusting any number in it. |
@@ -78,10 +107,10 @@ the verification source of truth.
 | `reports/sources-registry.md` | **Sources registry** — material known of and deliberately not incorporated, with provenance and restrictions. |
 | `reports/executive-summary.md` | **The one-page result** for a reader who wants the answer rather than the method. |
 | `reports/dar-alifta.md` | The mirror verdict with dates. Self-contained. |
-| `index.md`, `downloads.md`, `ar/` | **Public site pages** — homepage, annual workbook downloads with provenance/checksums, and pending-translation Arabic route shells. |
+| `index.md`, `downloads.md`, `ar/` | **Public site pages** — translated English and Arabic entry pages, annual workbook downloads, glossary, report pages, and labelled Arabic summaries for longer technical material. |
 | `data/workbooks/2022.xlsx`–`2027.xlsx` | **Annual prayer-time workbooks** generated from the archive by `scripts/make_workbooks.py`, guarded in CI by `scripts/check_workbooks.py`; times stay real Excel values with `h:mm AM/PM`. |
-| `RESUME.md` | This handoff. |
-| `PLAN.md` | Original phase plan (partly superseded by this file). |
+| `RESUME.md` | Current project handoff, headline results, open questions, and resume instructions. |
+| `PLAN.md` | Original phase plan, now explicitly marked as superseded by this handoff. |
 | `ai_report_gemini.md` | Gemini conversation; claims scored in `FINDINGS.md` §13.2. |
 | `prayer conversation ai.md` | Older chat with another AI (motivation; several claims disproved). |
 | `data/esa.sqlite` | **NOT TRACKED** — the working archive, 146,669 rows, 59 MB. Rebuild with `node scripts/rebuild_db.mjs`. Tables: `days`, `observations`, `runs`. |
@@ -124,47 +153,31 @@ the verification source of truth.
 
 ## 2b. What is in git, and what is not
 
-The repository is real and committed (**291 files, 76 MB worktree, 61 MB git object store**), but three large things
-are deliberately left out. Each exclusion is a decision with a reason, not an oversight.
+The repository keeps the source material needed to rebuild the analysis while leaving large generated or re-fetchable files out of Git.
 
-| Excluded | Size | Why, and what replaces it |
-|---|---:|---|
-| `data/esa.sqlite` | 59.0 MB | A binary database does not diff. Re-expressed as `data/export/*.csv.gz` (2.9 MB), which is text, greppable, and round-trips **exactly** — see below. |
-| `data/raw/esa/*.html.gz` | 37.1 MB | 2,191 raw pages, a re-fetchable cache. `harvest_esa.mjs` regenerates any of them. |
-| `1447/` | 223.7 MB | The original 2550×3579 colour photographs. Too large for git; the reading copies are committed instead. |
+| Excluded | Why, and what replaces it |
+|---|---|
+| `data/esa.sqlite` | The working SQLite database is generated from the tracked CSV export. It can be rebuilt locally. |
+| `data/raw/esa/*.html.gz` | Raw daily pages are a re-fetchable cache. The parsed published values are preserved in the tracked export. |
+| `/1447/` | Original colour photographs are large. The repository contains greyscale reading copies in `data/scan/1447/`. |
 
-**The archive as git holds it.** `data/export/observations.csv.gz`, `days.csv.gz`,
-`runs.csv.gz` plus `data/schema.sql` (the exact DDL, hand-cleaned to drop
-`sqlite_sequence`). Three commands:
+The tracked archive consists of `data/export/observations.csv.gz`, `days.csv.gz`, `runs.csv.gz`, `observations.sha256`, and `data/schema.sql`.
 
-```
-node scripts/rebuild_db.mjs      # CSV -> data/esa.sqlite
-node scripts/sync_db_export.mjs  # SQLite -> CSV (after new harvests)
-node scripts/rebuild_db.mjs --verify   # rebuild to a throwaway file, compare
+From the repository root, build and verify the working database:
+
+```sh
+node scripts/rebuild_db.mjs --force
+node scripts/rebuild_db.mjs --verify
 ```
 
-`--verify` rebuilds into `data/.esa.verify.sqlite` and compares a SHA-256 over
-`(date, city_key, fajr, sunrise, dhuhr, asr, maghrib, isha)` for all 146,669 rows.
-It prints **`IDENTICAL`** or **`MISMATCH — the export is stale`** and exits non-zero.
-Current state: **IDENTICAL**. That is the whole proof — the 59 MB database and the
-2.9 MB export are the same data, and anyone cloning the repo can check it in 15 seconds.
+The second command must print `IDENTICAL`. It rebuilds the observations from the CSV export and compares a SHA-256 digest of `date`, `city_key`, and the six prayer-time columns across all **146,669 observation rows**. When a live database exists, the rebuilt digest is compared with it. On a fresh clone, the digest is compared with `data/export/observations.sha256`.
 
-**The photographed Ramadan 1447 sheets.** `data/scan/1447/` holds 81 greyscale
-half-resolution copies, **29.3 MB, 13 % of the originals**, plus `manifest.json`
-recording for each file the source name, the derivative name, both byte sizes and both
-pixel dimensions. Legibility was checked by opening the derivatives, not assumed.
+**The digest is not a checksum of the entire SQLite database.** It does not cover the `days` and `runs` tables or harvesting metadata. It verifies the observation inputs used by the calculation model.
 
-> **Rule:** the derivatives are *reading copies*. Any figure quoted from them must be
-> traced back to the original photograph before it goes into FINDINGS or a report.
+After a new harvest, run `node scripts/sync_db_export.mjs` to refresh the tracked CSV files, then rebuild and verify the database. If the annual workbooks are affected, regenerate them with `python scripts/make_workbooks.py --all` and let the workbook CI guard compare their contents.
 
-**Also worth knowing.** `.gitignore` anchors every exclusion with a leading slash
-(`/1447/`, not `1447/`) — the unanchored pattern matched at *any* depth and silently
-swallowed `data/scan/1447/`. `.gitattributes` sets `* text=auto eol=lf` so Windows
-CRLF never reaches a diff, and marks the JPEGs binary so no normalisation touches them;
-the 81 stored blobs were compared byte-for-byte against the working tree at the git
-object level to confirm it.
+The photographed Ramadan 1447 sheets have 81 greyscale reading copies in `data/scan/1447/`. Their manifest records each original and derivative filename, byte size, and pixel dimensions. The copies are for reading. Any figure used in the canonical evidence record must be checked against the original photograph first.
 
----
 
 ## 3. Established facts — do not re-derive
 
@@ -201,45 +214,41 @@ object level to confirm it.
 
 ---
 
-## 4. Current accuracy (the headline table)
+## 4. Current accuracy
 
-Reconstruction over 696,894 values, 2022–2026, Meeus ephemeris, era-specific coordinates
-(116,149 rows on the 1,470 dates present for القاهرة; the full 2022–2026 export has
-116,483 raw rows / 698,898 values, or 116,479 strict-monotone rows / 698,874 values;
-334 single-city `منوف` rows / 2,004 values outside Cairo's date set are excluded, while
-the four non-monotone Sallum 2023-06-12..15 rows are included — FINDINGS §12.3, D-017):
+The canonical model is v2.1 in `scripts/eras_v2.mjs`. The historical comparison uses 696,894 values from 116,149 rows on Cairo's 1,470 dates. The full archive is larger and is not the denominator for this score.
 
-**v1 — declination evaluated once, at local noon** (`scripts/eras.mjs`):
+**v1: declination evaluated once at local noon** (`scripts/eras.mjs`):
 
-| Prayer | Exact | Within ±1 min |
-|---|---|---|
-| Fajr | 75.2 % | 99.31 % |
-| Sunrise | 79.6 % | 99.83 % |
-| Dhuhr | 94.7 % | 99.92 % |
-| Asr | 85.4 % | 99.86 % |
-| Maghrib | 75.6 % | 99.73 % |
-| Isha | 71.0 % | 99.35 % |
-| **All** | **80.24 %** | **99.667 %** |
+| Prayer | Exact | Within ±1 minute |
+|---|---:|---:|
+| Fajr | 75.2% | 99.31% |
+| Sunrise | 79.6% | 99.83% |
+| Dhuhr | 94.7% | 99.92% |
+| Asr | 85.4% | 99.86% |
+| Maghrib | 75.6% | 99.73% |
+| Isha | 71.0% | 99.35% |
+| **All** | **80.240%** | **99.667%** |
 
-**v2.1 — declination and equation of time at each prayer's own instant, Asr shadow target at noon** (`scripts/eras_v2.mjs`,
-fitted tier: horizon −0.845°, one global latitude bias +0.020°):
+**v2.1: declination and equation of time at each prayer's own instant, with the Asr shadow target at noon** (`scripts/eras_v2.mjs`, fitted tier, horizon −0.845°, global latitude correction +0.020°):
 
-| Prayer | Exact | Within ±1 min | 2027 forward validation, exact |
-|---|---|---|---|
-| Fajr | 86.6 % | 99.74 % | 96.88 % |
-| Sunrise | 88.7 % | 99.91 % | 96.89 % |
-| Dhuhr | **94.7 %** | 99.92 % | 97.66 % |
-| Asr | 92.0 % | 99.84 % | 96.58 % |
-| Maghrib | 87.6 % | 99.80 % | 96.83 % |
-| Isha | 85.9 % | 99.71 % | 96.71 % |
-| **All** | **89.25 %** | **99.82 %** | **96.93 %** (164,250 values) |
+| Prayer | Exact | Within ±1 minute | 2027 forward validation, exact |
+|---|---:|---:|---:|
+| Fajr | 86.6% | 99.74% | 96.88% |
+| Sunrise | 88.7% | 99.91% | 96.89% |
+| Dhuhr | **94.7%** | 99.92% | 97.66% |
+| Asr | **92.049%** | **99.841%** | **96.584%** |
+| Maghrib | 87.6% | 99.80% | 96.83% |
+| Isha | 85.9% | 99.71% | 96.71% |
+| **All** | **89.249%** | **99.821%** | **96.926%** (164,250 values) |
 
-The physical tier — horizon −0.833°, latitude bias 0, no free parameters — scores
-**87.88 % / 99.80 %** on the same sample and **94.65 % / 99.998 %** on 2027 forward-validation data.
+The physical tier uses horizon −0.833° and no global latitude correction. It scores **87.880% exact / 99.801% within ±1 minute** on the historical sample. On 2027 it scores **94.645% / 99.998%** on the clean 75-city subset and **91.047% / 96.602%** across all 78 cities.
 
-Interpretation: exact-minute reproduction is still capped by minute quantisation, so **judge any claim on "within ±1 min", not "exact"** — but the v1 exact rate was never a ceiling. It was the score of a model that read the sun's declination too early in the day (§4a).
+Exact-minute agreement is sensitive to rounding boundaries. The within-one-minute rate is less sensitive to those boundaries. Report both rates with their denominator. Do not treat the v1 exact score as a limit: the corrected evaluation instant raises the historical exact rate from 80.240% to 89.249%.
 
-**Per-city fit, clean era (2024-01-01 → 2026-12-09), all 79 cities** (`scripts/city_fit.mjs`): **81.20 % exact / 99.778 % within ±1 min**. Use its per-city *coordinates* as an independent reference; do **not** use its per-city *angles* (19.52° / 17.53°) as recovered parameters — they are inflated about 0.02° to absorb the noon approximation, and under the corrected model the nominal 19.5° / 17.5° scores better with 158 fewer parameters.
+**The 2027 result is forward validation, not a blind test.** The numerical parameters were fitted without 2027, but D-030 consulted the 2027 calendar once to choose the Asr convention. The next untouched annual calendar is 2028.
+
+**Per-city fit, clean era (2024-01-01 to 2026-12-09), all 79 cities** (`scripts/city_fit.mjs`): **81.20% exact / 99.778% within ±1 minute**. Use its per-city coordinates as an independent reference. Do not use its per-city angles (19.52° / 17.53°) as recovered parameters. They absorb the noon approximation. Under v2.1, the nominal 19.5° / 17.5° angles score better with 158 fewer parameters.
 
 ### 4a. Residual physics — the evaluation instant, not the rounding boundary
 
@@ -344,11 +353,14 @@ Deliverables: `data/esa_2027_cairo.xlsx` (6 sheets incl. colour-coded comparison
 
 ## 6. Next tasks, in order
 
-**Current next steps (2026-12-25):**
-1. **Editorial Arabic translation** — translate the homepage and executive summary first, replacing the `/ar/...` pending-translation placeholders with proper Arabic prose; do not mechanically translate the full technical reports.
-2. **Repeat browser visual QA after translation** — check real Arabic tables, formulas and mixed Arabic-English content in RTL at desktop, tablet, mobile and 200 % zoom; the current browser checks only validated the shell and placeholder pages.
-3. **Keep research scope separate** — salatcalendar.com comparison remains deferred pending the owner's export and declared site settings; the 2028 calendar is the next genuinely untouched validation opportunity. Do not reopen v2.1 merely because the website release completed.
-4. **Workbook maintenance** — if a harvest refreshes the archive, regenerate all six workbooks with `python scripts/make_workbooks.py --all`, update the SHA-256 block on `downloads.md`, and let the CI part-level guard verify them.
+**Current next steps (2026-12-29):**
+
+1. **Agent instructions and protocol.** Review `AGENTS.md` and `collab/PROTOCOL.md` for a clear explanation of roles, permitted write paths, and the claim-card workflow. Preserve the separation of duties.
+2. **Collaboration status.** Review `collab/STATE.md` and `collab/TASKS.md`. Make completed work, open claimant tasks, and the last update date easy to distinguish. Preserve original claim cards and adjudications.
+3. **Technical guides.** Review `scripts/README.md`, `docs/cloud/README.md`, and `data/README.md`. In particular, keep the scope of `observations.sha256` precise. It verifies observation inputs, not the full SQLite database.
+4. **Reader-facing reports.** Check the reports as one English set for consistent figures, terminology, caveats, and navigation. Then check the Arabic pages against the shared glossary. Long technical reports and the evidence journal must remain clearly labelled as summaries where they are not fully translated.
+5. **Research scope.** Do not reopen v2.1 without new evidence and a falsifiable test. The 2028 calendar is the next untouched annual validation opportunity.
+6. **Workbook maintenance.** If a new harvest changes the archive, regenerate all six annual workbooks with `python scripts/make_workbooks.py --all`, update the SHA-256 block on `downloads.md`, and let the CI part-level guard verify them.
 
 Historical task list (completed items retained for the record):
 1. ~~QC refetch of the 2023 incident~~ **DONE 2026-12-13** — passed, zero cell differences; the incident is publishable.
@@ -360,8 +372,8 @@ Historical task list (completed items retained for the record):
 7. ~~**Optional, high value:** extract the remaining ~80 city Ramadan 1447 insakiyyas in `1447/`~~ **OUT OF SCOPE 2026-12-19 (D-015)** — owner ruled imsak/suhoor are not needed; Cairo extraction (§14) remains, do not pursue.
 8. **Optional:** mine the 1975 Al-Azhar article's Riyadh worked example as a third independent numeric cross-check.
 9. ~~Make the repository publishable~~ **DONE 2026-12-17** — `git init`, first commit, 291 files / 76 MB. The archive travels as `data/export/*.csv.gz` and rebuilds to an identical database (`--verify` → `IDENTICAL`); the photographed sheets travel as `data/scan/1447/`. See §2b.
-10. ~~Push the repository~~ **DONE 2026-12-17** — live at **https://github.com/abdo2048/testing1**, public, `main`, 291 files. `.github/CODEOWNERS` was **deleted before the push** (see §6 of `collab/PROTOCOL.md`): it does not restrict who may push, only who must review a pull request, and Arena and Qwen have no GitHub accounts — every review would have been the owner approving himself. R1 is enforced instead by the owner being the only committer.
-11. **Invite Arena and Qwen.** They do not need GitHub accounts. Give each a checkout of the same working directory and tell it which folder is writable. Their writes land in `collab/arena/` and `collab/qwen/`; the owner reviews the diff and commits with an agent-prefixed message (`arena: ARENA-004 …`). No branches, no pull requests.
+10. ~~Push the repository~~ **DONE 2026-12-17** — live at **https://github.com/abdo2048/Prayer-Times-ESA-Research**, public, `main`. The repository was renamed from `testing1` on 2026-12-28. `.github/CODEOWNERS` was **deleted before the push** (see §6 of `collab/PROTOCOL.md`): it does not restrict who may push, only who must review a pull request, and Arena and Qwen have no GitHub accounts — every review would have been the owner approving himself. R1 is enforced instead by the owner being the only committer.
+11. **Agent workflow.** The claimant folders, briefs, and claim-card rules are in place. Use `collab/TASKS.md` to assign new work only when an Arena or Qwen session is actually available. Do not treat the old invitation note as an active task.
 
 **Done:** `mihrab-methods` vs our archive — 100.000 % (2026 certified) / 88.648 % exact, 99.82 % ±1 (2024–2025). Script: `scripts/compare_mihrab.mjs`. **Source review (§20)** — the four public "how does Egypt compute it" sources read and scored: praytimes.org, astronomycenter.net (IAC), `mohamoud_2017.pdf`, salatcalendar.com.
 
@@ -370,22 +382,23 @@ Historical task list (completed items retained for the record):
 ## 7. How to resume
 
 ```
-Read RESUME.md and FINDINGS.md in E:\egyptian general authority of survey prayer time,
-then continue with collab/STATE.md open questions and collab/TASKS.md
-(A4 closed by ARENA-010; X1 closed by ARENA-011; X2 closed by ARENA-012; Qwen Q7 closed by QWEN-006/QWEN-008;
-imsak/suhoor extraction is out of scope, D-015).
-The reports in reports/ are complete and self-contained; `reports/README.md` indexes
-the four reports plus the `claims.md` and `sources-registry.md` lookup files — read that
-first, or `reports/executive-summary.md` for the one-page result. `FINDINGS.md` has the
-full evidence trail. The public site is https://abdo2048.github.io/testing1/ (PR #1,
-merge `72814b7`); Arabic pages are placeholders awaiting editorial translation.
+Read `RESUME.md` for the current handoff, then check `collab/STATE.md` and
+`collab/TASKS.md` before assigning research work. Read `reports/README.md` for
+the reader-facing reports, or `reports/executive-summary.md` for the concise result.
+Use `FINDINGS.md` when a claim needs its dated evidence and decision history.
+The repository is https://github.com/abdo2048/Prayer-Times-ESA-Research/.
+The public site is https://abdo2048.github.io/Prayer-Times-ESA-Research/.
+The Arabic edition is live at https://abdo2048.github.io/Prayer-Times-ESA-Research/ar/.
+See `docs/editorial/README.md` for the current documentation review order.
 ```
+
 
 Environment: Windows, Node **v26.13.1** (built-in `node:sqlite`, no native deps), ESM `.mjs`, working dir `scripts/`, DB at `../data/esa.sqlite`.
 
-**First thing after a fresh clone:** `data/esa.sqlite` is not in the repository. Run
-`node scripts/rebuild_db.mjs` before any script that reads the database. It takes about
-15 s and prints a row count; anything less means the export did not load.
+**First thing after a fresh clone:** `data/esa.sqlite` is not tracked. From the repository root, run
+`node scripts/rebuild_db.mjs --force`, then `node scripts/rebuild_db.mjs --verify`.
+The first command builds the working database. The second must print `IDENTICAL`.
+Run `node scripts/eras_v2.mjs` to reproduce the canonical model results.
 
 ---
 
@@ -405,6 +418,10 @@ Environment: Windows, Node **v26.13.1** (built-in `node:sqlite`, no native deps)
 - **2026-12-17 (repository)** — Turned the working directory into a git repository without putting 337 MB of binaries into it. **`data/esa.sqlite` (58.3 MB) is not tracked**; it is re-expressed as `data/export/{observations,days,runs}.csv.gz` + `data/schema.sql` (2.8 MB, text, greppable), and `scripts/rebuild_db.mjs --verify` rebuilds the database from those files and compares a SHA-256 over all 144,953 rows — **IDENTICAL**. The approach was proven in Python before any Node tooling was written. Two bugs in my own CSV reader were caught by the verify step and fixed: chunk-boundary UTF-8 splitting (`chunk.toString('utf8')` per chunk mangled 512 Arabic `city_key` values — fixed with `StringDecoder`) and unstripped `\r` on CRLF exports. `data/raw/` (36.7 MB) is left out as a re-fetchable cache; `1447/` (223.7 MB of photos) is left out in favour of `data/scan/1447/` — 81 greyscale half-resolution reading copies at **29.3 MB (13 %)**, legibility confirmed by opening the derivatives rather than assuming, with `scripts/compress_1447.py` and a manifest recording both sizes and both pixel dimensions. `.gitignore` first draft used `1447/`, which matched at any depth and silently swallowed `data/scan/1447/`; caught with `git check-ignore -v` and fixed by anchoring to `/1447/`. `.gitattributes` (`eol=lf`, binary marks) was verified at the blob level, not the worktree: all 81 JPEG blobs matched the working tree byte-for-byte. Also written: `README.md` (stranger-facing), `data/README.md` (the round-trip proof and rebuild instructions), `data/scan/1447/README.md`, and a §7 addition to `collab/PROTOCOL.md` requiring any card whose script reads the database to state that it ran after `rebuild_db.mjs`. First commit `59c97e1`: **291 files, 76 MB of working tree**, 61 MB once packed. Next: owner supplies the three GitHub usernames, then `CODEOWNERS` and push.
 
 ---
+
+- **2026-12-25 (website release)** — PR #5 translated the Arabic homepage, executive summary, report guide, glossary, downloads, claims register, Dar al-Ifta report, and sources registry. The longer technical reports and evidence journal received substantive Arabic summaries, labelled as summaries rather than full translations. The glossary tooltip was fixed so it remains open while the pointer is over either the term or the popup. The merged commit is `9e1c8f2`. Main verification and the gated Pages deployment passed. Browser checks covered 24 built pages and 1,105 internal links with no broken targets or fragments; responsive and tooltip checks passed.
+- **2026-12-28 (repository rename and site copy)** — The repository was renamed to `Prayer-Times-ESA-Research`. PR #2 updated the Pages URL and repository setup links. PR #3 rewrote the English research pages, and PR #4 corrected relative links found by crawling the built site.
+- **2026-12-29 (repository documentation)** — PR #6 rewrote the bilingual GitHub README and added `docs/editorial/README.md`, a prioritized review plan based on the supplied Human-Output Framework guides. It merged as `2b5146c`. The work changed documentation only. It did not change the archive, calculations, parameters, or research conclusions.
 
 ## 9. Scripts added for the 2027 validation and the source review
 
@@ -477,4 +494,4 @@ All read `data/pdf685.json` + `data/city_fit.json`; none touch sqlite, so they r
 - **2026-12-20 (D-030)** — **Asr noon-shadow convention adopted as v2.1 canonical model.** The Shafi'i Asr target uses the noon shadow; its declination term is dNoon, while the hour angle is solved at the event's own declination. Implemented in `scripts/eras_v2.mjs` (lines 220-228); `scripts/eras.mjs` untouched at 80.240/99.667. CI strings updated to v2.1: `612430/696894 = 87.880%`, `695506/696894 = 99.801%`, `621974/696894 = 89.249%`, `695648/696894 = 99.821%`, `159201/164250 = 96.926%`. FINDINGS §12.19 + Changelog entry added; DECISIONS D-030 appended; README, RESUME, reports/reverse-engineering.md, PLAN.md, scripts/README.md updated to v2.1 numbers with clean/all-78 distinction. New probes: `probe_asr_convention.mjs` (`data/asr_convention.md`) and `probe_spa_selfcheck.mjs` (`data/spa_selfcheck.md`); SPA self-check A4.1 16/16 exact, A5.1 19/19 within tolerance, A2.1 sub-second. v2.1 fitted: def 89.25%/99.82%, 2027 clean 96.93%/99.998%, all 93.24%/96.61%; physical: def 87.88%/99.80%, clean 94.65%/99.998%, all 91.05%/96.60%.
 
 - **2026-12-20 (D-031)** — **v2.1 release hardening after ChatGPT and GLM reviews of D-030. No model change.** Fixed the four stale spots both reviews found: RESUME §4 Asr row (92.0 / 99.84 / 96.58), `collab/STATE.md` canonical row (v2.1/D-030), `docs/cloud/` kit and both notebooks (v2.1 expected strings), and `reports/reverse-engineering.md` §8.5 tier mix-up (fitted Asr 88.278 → 92.049, physical 88.194 → 91.321, 2027 clean 91.75 → 96.58). Annotated FINDINGS TL;DR items 4–5 as v1-era/retracted, dated it 2026-12-20, and updated the `eras_v2.mjs` header to v2.1. Qualified 2027 as forward validation (used once for method selection), not a blind final test. **CI was structurally broken, not quota-limited:** on a fresh checkout `rebuild_db --verify` has no live database and never printed IDENTICAL, so the workflow failed with "the committed export is stale"; fixed with a committed content digest `data/export/observations.sha256` (written by `sync_db_export.mjs`, refreshable with `rebuild_db.mjs --write-digest`) that `--verify` compares against when the live database is absent, and verified both paths locally (IDENTICAL a66857e…). `probe_spa_selfcheck.mjs` now hard-asserts (A4.1 16/16, A5.1 19/19, events ≤1 s, A2.1 ≤1 s), exits nonzero on failure, and `--check` (no writes) is registered in `verify.yml` together with an Asr per-prayer grep. All-city Asr transit check: mean 0.004 min, max 0.028 min, 131/29,930 (0.44 %) rounded-minute changes → the 12:00 noon shadow stays. Filed the NREL SPA report and its OCR text under `sources/literature/`.
-- **2026-12-20 (D-032)** — **CI database provisioning fixed; the verify pipeline now passes on a fresh checkout. No model change.** ChatGPT's review of D-031 found the verify job still failed on a fresh clone: `eras_v2.mjs` opens `data/esa.sqlite` (gitignored, absent from a fresh checkout) but `rebuild_db.mjs --verify` only built a throwaway `data/.esa.verify.sqlite`, so verification "succeeded" while the engine that followed failed — six "expected output missing" annotations. Fixed by building the working database first: the verify job now runs `node scripts/rebuild_db.mjs --force` before `--verify` and before `eras_v2.mjs`, and `set -euo pipefail` was added to the `tee` steps so an engine failure cannot be masked. Also fixed a latent check bug: `eras.mjs` prints `80.24%` (two decimals) but the workflow grepped `80.240`, so the v1 baseline check could never pass; it now greps `80.24%`. Proven on a fresh clone (no `data/esa.sqlite`, committed digest present): `--force` built 146669/2191/6 rows, `--verify` printed IDENTICAL (a66857e…), all six `eras_v2.mjs` greps matched, `eras.mjs` printed 80.24%, the SPA self-check passed, and the tree stayed clean. README states plainly that 2027 is a forward validation set (used once for Asr method selection, D-030), with 2028 the next untouched calendar; `observations.sha256` is documented as an observations/model-input digest, not a full DB checksum. The Asr harmonic remains an open question — no second coefficient fitted.
+- **2026-12-20 (D-032)** — **CI database provisioning fixed; the verify pipeline now passes on a fresh checkout. No model change.** ChatGPT's review of D-031 found the verify job still failed on a fresh clone: `eras_v2.mjs` opens `data/esa.sqlite` (gitignored, absent from a fresh checkout) but `rebuild_db.mjs --verify` only built a throwaway `data/.esa.verify.sqlite`, so verification "succeeded" while the engine that followed failed — six "expected output missing" annotations. Fixed by building the working database first: the verify job now runs `node scripts/rebuild_db.mjs --force` before `--verify` and before `eras_v2.mjs`, and `set -euo pipefail` was added to the `tee` steps so an engine failure cannot be masked. Also fixed a latent check bug: `eras.mjs` prints `80.24%` (two decimals) but the workflow grepped `80.240`, so the v1 baseline check could never pass; it now greps `80.24%`. Proven on a fresh clone (no `data/esa.sqlite`, committed digest present): `--force` built 146669/2191/6 rows, `--verify` printed IDENTICAL (a66857e…), all six `eras_v2.mjs` greps matched, `eras.mjs` printed 80.24%, the SPA self-check passed, and the tree stayed clean. README states plainly that 2027 is forward validation (used once for Asr method selection, D-030), with 2028 the next untouched calendar. `observations.sha256` is an observation-input digest, not a full database checksum. The small annual Asr residual pattern remains an open mechanistic question. No second coefficient was fitted.
