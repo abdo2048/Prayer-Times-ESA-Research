@@ -12,12 +12,12 @@ before the archive harvest later reached its date.
 
 ## What it cannot support
 
-- **One card is one day.** FINDINGS.md Section 17 uses these to show the model generalises forward
+- **One card is one day.** FINDINGS.md §17 uses these to show the model generalises forward
   in time, not to fit anything. They are not in any scoring sample.
 - **The dates on the card are not dates of calculation.** The card is a
   page-timestamped artefact; its Hijri companion line prints *today's* Hijri
   rather than the row's, which is the same defect that makes the archive's
-  `hijri` column unusable (FINDINGS.md Section 17).
+  `hijri` column unusable (FINDINGS.md §17).
 - **Do not crop the source.** `scripts/fb_card_crop.py` writes crops to a temp
   folder for reading; the tracked JPEGs are the original captures.
 
