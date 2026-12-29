@@ -67,7 +67,7 @@ The earlier v1 model scored 80.240% exact and 99.667% within one minute on the h
 
 The reconstruction does not reproduce every published value. Some disagreements come from errors in ESA's own table.
 
-- **31 rows out of 146,669 are physically impossible.** They include noon values at or before sunrise, inverted twilight times and times in the wrong order. The 31 rows contain 36 rule violations across 23 cities.
+- **ARENA-012 found 31 physically impossible rows in a 144,953-row snapshot** of the then-tracked export (0.021%). They include noon values at or before sunrise, inverted twilight times and times in the wrong order. The scan recorded 36 rule violations across 23 cities. It was not rerun on the later 146,669-row export, so this is not a full-archive scan.
 - **During part of 2023, the published times for 18 cities imply incorrect effective coordinates.** Their prayer times differ by up to 16 minutes.
 - **Dar al-Ifta republishes ESA's times.** Twenty archived snapshots match exactly. This confirms the data was republished by a second host, but it does not independently confirm the calculation method.
 - **The salatcalendar.com comparison is incomplete.** Ten of the 24 locations could not be resolved by the service and were compared against a fallback location. Those ten results are void. The remaining fourteen cities show exact-match rates from 21% to 64%.
