@@ -91,11 +91,11 @@ A claimant who thinks a judge decision is wrong writes a card with kind: challen
 
 The current public repository is **https://github.com/abdo2048/Prayer-Times-ESA-Research**.
 
-**There is one committer: the repository owner.** Arena and Qwen do not have GitHub accounts for this project. They work in a scoped checkout or work area and return file changes; the owner reviews the full diff and makes the commit. This preserves a single accountable publisher without giving claimants direct repository credentials.
+**There is one accountable human publisher: the repository owner.** Arena and Qwen do not have GitHub accounts for this project. They work in a scoped checkout or work area and return file changes; the owner reviews the full diff and makes the commit. The one automated exception is the owner-configured GitHub Actions `harvest` job: when run manually or on schedule, the GitHub Actions bot may commit only the refreshed files under `data/export/` after the harvest and verification steps. This bot commit is a constrained archive-maintenance action, not an additional research agent or a claimant write path.
 
 - **Claimants do not create branches, pull requests, commits, or pushes.** They write only in their own folders. The owner checks every changed path and reviews the content before incorporating it.
 - **The owner may use branches and pull requests** for repository maintenance, documentation, model changes, or other owner-managed work. This does not change the claimant workflow or grant claimants additional write permissions.
-- CODEOWNERS was removed deliberately. It does not restrict who may push; it only requests review on a pull request. With one committer, every review would be the owner approving himself.
+- CODEOWNERS was removed deliberately. It does not restrict who may push; it only requests review on a pull request. With one accountable human publisher, every pull-request review would otherwise be the owner approving himself; the automated harvest bot does not provide independent review.
 - Do not commit data/esa.sqlite. It is a local working database rebuilt from the tracked export; see Section 7 and data/README.md.
 - Binary outputs go in collab/<agent>/out/. Keep them small; if a file would exceed a few MB, commit the script and a compact summary instead.
 
