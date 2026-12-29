@@ -56,8 +56,10 @@ serves its own forward calendar for 2027, and those 28,470 rows were harvested f
 predictions: but they are the one part of the archive covering dates still in the future, and a
 reader should treat them as ESA's current intention rather than as settled history (section 4).
 
-The committed SQLite file `data/esa.sqlite` holds the same rows as the export, the CSV export is
-authoritative, and `node scripts/rebuild_db.mjs --verify` must print `IDENTICAL`.
+The local SQLite file `data/esa.sqlite` is rebuilt from the tracked CSV export. The
+`--verify` command compares the model-input digest (date, city key, and six prayer-time
+columns) against the live database or the committed digest and must print `IDENTICAL`.
+It is not a byte-for-byte checksum of the entire SQLite file or its harvesting metadata.
 
 ---
 
@@ -312,8 +314,9 @@ No other date/place combination is missing anywhere in the archive.
 | 8 | **Row-invariant scan (ARENA-012)** | 144,953-row tracked-export snapshot tested for NOON/TWILIGHT/ORDER violations | **31 failing rows (36 violations), 23 cities**. The scan was not rerun after the export expanded to 146,669 rows. |
 | 9 | **Dhuhr = solar noon** | 28,470 Dhuhr values vs the midpoint of sunrise and sunset | mean **0.0 min**, median 0.0, max \|dev\| **1** min |
 
-Checks 5-8 are the important ones, because they test the archive against a **second, independent
-copy** of the same data rather than against itself:
+Checks 5-7 compare the archive with independent copies or republications of ESA's output.
+Check 8 asks a different question: whether the archived times are internally consistent with
+basic solar-time ordering rules.
 
 - **Check 5** exists because the archive records an eight-month period in which 16 cities carry
   coordinates that are wrong by up to 16 minutes. A suspicious reader is right to ask whether the
