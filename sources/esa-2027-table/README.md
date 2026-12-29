@@ -43,11 +43,16 @@ latitude correction. The next untouched calendar year is 2028.
 python scripts/pdf685_extract2.py
 ```
 
-The script writes `data/pdf685.json` and diagnostic text files. It reads the
-PDF text layer rather than running OCR. Its `SRC` points to a local
-pre-extracted page dump outside the repository. If that file is unavailable,
-recreate it from the tracked original PDF with:
+The script reads the PDF text layer rather than running OCR. It writes
+`data/pdf685.json`, but its `SRC` (input text dump) and `REP` (diagnostic report)
+are hard-coded Windows-local paths. They must be changed to paths that exist on
+your machine before running it. If the pre-extracted input dump is unavailable,
+create one from the tracked PDF:
 
 ```sh
-pdftotext -layout sources/esa-2027-table/685.pdf
+pdftotext -layout sources/esa-2027-table/685.pdf /path/to/685-text.txt
 ```
+
+Then set `SRC` in `scripts/pdf685_extract2.py` to `/path/to/685-text.txt` and
+set `REP` to a writable local report path. The script is a one-off extraction
+utility, not a portable no-configuration command.
