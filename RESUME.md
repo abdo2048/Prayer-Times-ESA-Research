@@ -26,7 +26,7 @@ Other established results include:
 - The 2027 annual table matches ESA's live calendar on **157,314 of 157,320 values**. All 157,320 values are within one minute.
 - Dar al-Ifta matched ESA in **20 of 20** archived Wayback snapshots tested.
 - The 2023 wrong-coordinate incident affects 18 cities. A live re-fetch of 1,944 rows found no differences from the archive.
-- The archive scan found 31 rows with 36 physical-invariant violations across 23 cities.
+- The invariant scan recorded in ARENA-012 covered the 144,953-row archive snapshot available at the time. It found 31 failing rows with 36 physical-invariant violations across 23 cities.
 
 The public website is live at [the English homepage](https://abdo2048.github.io/Prayer-Times-ESA-Research/) and [the Arabic homepage](https://abdo2048.github.io/Prayer-Times-ESA-Research/ar/). The Arabic homepage, executive summary, report guide, glossary, downloads, claims register, Dar al-Ifta report, and sources registry are translated. The longer technical reports and evidence journal have Arabic summaries, clearly labelled as summaries rather than full translations.
 
