@@ -35,7 +35,7 @@ latitude correction. The next untouched calendar year is 2028.
   earlier years is evidence against annual retuning, not proof of a separate
   2027 parameter set.
 - **Its Hijri companion column is not a reliable harvest date key.** See the
-  archive audit in FINDINGS.md Section 17.5.
+  archive audit in FINDINGS.md §17.5.
 
 ## Reproducing the extraction
 
