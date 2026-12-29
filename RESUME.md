@@ -42,7 +42,7 @@ The scientific reconstruction is not being changed as part of the editorial pass
 4. Review the public reports as one English-language set, then check their Arabic counterparts against the shared glossary.
 5. Keep historical research records, claim cards, source files, datasets, and model code out of style-only rewrites.
 
-The original project plan is retained in `PLAN.md), but it is superseded. Use this file for current status and the editorial roadmap for the order of work.
+The original project plan is retained in `PLAN.md`, but it is superseded. Use this file for current status and the editorial roadmap for the order of work.
 
 ## Workbook display decision — D-036 Part B superseded
 
