@@ -17,7 +17,7 @@ before the archive harvest later reached its date.
 - **The dates on the card are not dates of calculation.** The card is a
   page-timestamped artefact; its Hijri companion line prints *today's* Hijri
   rather than the row's, which is the same defect that makes the archive's
-  `hijri` column unusable (FINDINGS FINDINGS.md Section 17).
+  `hijri` column unusable (FINDINGS.md Section 17).
 - **Do not crop the source.** `scripts/fb_card_crop.py` writes crops to a temp
   folder for reading; the tracked JPEGs are the original captures.
 
