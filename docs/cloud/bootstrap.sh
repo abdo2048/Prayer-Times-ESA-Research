@@ -76,11 +76,12 @@ echo "=== 3/4  the database ==="
 # data/esa.sqlite is a 59 MB binary and is NOT in git. The tracked archive is
 # data/export/*.csv.gz + data/schema.sql, and rebuilding from it is ~15 s.
 if [ -f data/esa.sqlite ]; then
-  echo "  present, verifying"
-  node scripts/rebuild_db.mjs --verify | tail -n 3
+  echo "  present, verifying against the tracked export"
 else
-  node scripts/rebuild_db.mjs
+  echo "  missing, building from the tracked export"
+  node scripts/rebuild_db.mjs --force
 fi
+node scripts/rebuild_db.mjs --verify | tail -n 3
 
 echo "=== 4/4  ready ==="
 cat <<'EOF'
