@@ -1,6 +1,6 @@
 # `scripts/` — a map, not a folder hierarchy
 
-There are ~119 scripts here and they are **deliberately flat**. Moving them into
+There are 126 executable scripts here and they are **deliberately flat**. Moving them into
 `lib/`, `probes/`, `harvest/` would have broken the 54 script paths cited across
 `FINDINGS.md`, `RESUME.md`, `collab/`, and `reports/` — and a citation whose path
 404s is worse than an untidy directory. So the structure is *this file*: the
@@ -17,14 +17,17 @@ already happened.
 
 | Script | What it does | Run it as |
 |---|---|---|
-| **`eras_v2.mjs`** | **The model — canonical since D-025/D-030 (v2.1, Asr noon-shadow target).** Both tiers (physical / fitted), definitional + held-out 2027 scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
+| **`eras_v2.mjs`** | **The model — canonical since D-025/D-030 (v2.1, Asr noon-shadow target).** Both tiers (physical / fitted), definitional + 2027 forward-validation scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
 | **`eras.mjs`** | The v1 baseline (declination at noon). Prints 80.240 / 99.667. **Not canonical**; kept because it is the "before" in the before/after, and because the CI gate asserts its figure has not moved. | `node scripts/eras.mjs` |
-| **`rebuild_db.mjs`** | Rebuilds `data/esa.sqlite` from the committed gzip CSV. Deterministic. | `node scripts/rebuild_db.mjs --verify` must print `IDENTICAL` |
+| **`rebuild_db.mjs`** | Builds `data/esa.sqlite` from the committed gzip CSV and verifies the observations digest. | Fresh clone: `node scripts/rebuild_db.mjs --force`, then `node scripts/rebuild_db.mjs --verify`. Existing database: `--verify` only. |
 | **`harvest_esa.mjs`** | Fetches the Authority's calendar through its ASP.NET postback into `data/raw/` + `data/esa.sqlite`. Resume-safe. | `node scripts/harvest_esa.mjs --from=2024-01 --to=2024-12` (also `--workers=3 --delay=350`) |
 | **`reconstruct.mjs`** | The original reconstruction / worked example. Good for a single city and a single day. | `node scripts/reconstruct.mjs` |
 
-**If you are new and want to see it work:** `node scripts/rebuild_db.mjs --verify`
-then `node scripts/eras_v2.mjs`. That is the whole project in two commands.
+**Fresh-clone path:** run `node scripts/rebuild_db.mjs --force` to create the
+working database, then `node scripts/rebuild_db.mjs --verify`, then
+`node scripts/eras_v2.mjs`. If `data/esa.sqlite` already exists, do not overwrite
+it; start with `--verify`. Verification uses a temporary rebuild and does not
+create the persistent working database.
 
 ## Tier 2 — library
 
@@ -60,7 +63,7 @@ needed to run the model.** Grouped by subject:
 `probe_2022_rows.mjs`
 
 `probe_residual_structure.mjs` mirrors `eras_v2.score()` line for line, so its residual is
-the shipped model's residual and not an earlier engine's (`FINDINGS.md` §12.16, D-027): six
+the shipped model's residual and not an earlier engine's (`FINDINGS.md` FINDINGS.md Section 12.16, D-027): six
 per-prayer means, RMSE against the 1/√12 = 0.2887 min quantisation floor, tolerance shares,
 residual by month, by published clock hour and by DST status, and the tail decomposition.
 
@@ -79,7 +82,7 @@ The first two dump the raw published rows behind the 0.044 % tail (`data/tail_ro
 longitude by at least 0.25 min of time at an era boundary, and that the boundaries are not
 one-day events — 2024-01-01 is clean, 2023-01 rolls out over four days, and 2023-05 is
 spread over twenty-plus dates. `probe_seasonal_angles.mjs` is the transfer test for the
-§12.10 seasonal term, which does not survive it.
+FINDINGS.md Section 12.10 seasonal term, which does not survive it.
 
 **Out-of-sample tests: does anything actually generalise?**
 `probe_residual_forward.mjs` · `probe_tail_classify.mjs` · `probe_city_era_breakpoints.mjs`
@@ -90,7 +93,7 @@ computed on the same rows whose coordinates were fitted on them. It builds the t
 fit window and scores 2027 (nothing refitted) and 2026 (fit ending 2025-12-31), reporting
 per-prayer mean/median/RMSE, the RMSE split by era, by month, by published clock hour, by
 DST status and by city, and a first-annual-harmonic fit to the monthly means for both
-forward years (`FINDINGS.md` §12.17, D-028). Its in-sample column reproduces §12.16 and its
+forward years (`FINDINGS.md` FINDINGS.md Section 12.17, D-028). Its in-sample column reproduces FINDINGS.md Section 12.16 and its
 forward column reproduces the shipped 93.244 / 96.613, so it can be trusted to disagree
 with the model where they differ.
 
@@ -131,10 +134,10 @@ difference is ~1 s RMS, and the paired score change has mixed sign and is neglig
 **Numerical robustness of the solver itself**
 `probe_v21_checks.mjs` — Dhuhr at the true transit, a ΔT term in the ephemeris, and
 the `acos` domain / iteration cap, each re-scored rather than argued (`FINDINGS.md`
-§12.15, D-026). Answers "does this line move a published minute?"; the answer for all
+FINDINGS.md Section 12.15, D-026). Answers "does this line move a published minute?"; the answer for all
 three is no, at the rounding floor.
 
-**The 2027 held-out set**
+**The 2027 forward-validation calendar**
 `probe_2027_extent.mjs` · `probe_2027_labels.mjs` · `probe_2027_tail.mjs` ·
 `probe_jan2027.mjs`
 
@@ -146,9 +149,9 @@ is how the project shows its reconstruction is not overfitted.
 | Script | Compares against |
 |---|---|
 | `compare_mihrab.mjs` | Mihrab Methods engine — 100.000 % on 2026 via 1,056 corrections, 88.6 % on our archive |
-| `salatcalendar_vs_esa.mjs`, `salatcalendar_harvest.mjs`, `salcal_probe.py` | IAC's consumer calculator (§20.5) |
-| `compare.mjs`, `cities.mjs`, `offsets.mjs`, `rounding.mjs`, `seasonal.mjs`, `variants.mjs` | `adhan` library variants (§11) |
-| `at_reproduce.mjs`, `at_dip_probe.mjs` | Accurate Times 5.7 (§20.6) |
+| `salatcalendar_vs_esa.mjs`, `salatcalendar_harvest.mjs`, `salcal_probe.py` | IAC's consumer calculator (FINDINGS.md Section 20.5) |
+| `compare.mjs`, `cities.mjs`, `offsets.mjs`, `rounding.mjs`, `seasonal.mjs`, `variants.mjs` | `adhan` library variants (FINDINGS.md Section 11) |
+| `at_reproduce.mjs`, `at_dip_probe.mjs` | Accurate Times 5.7 (FINDINGS.md Section 20.6) |
 | `daralifta.mjs`, `dar_*.mjs` | Dar al-Ifta |
 | `misrquran_vs_esa.mjs`, `probe_misrquran*.mjs` | Misr Quran |
 | `aladhan_vs_esa.mjs`, `check_api_engine.mjs` | Public APIs |
@@ -174,9 +177,11 @@ and that is the history of the extraction.
 Two runtimes, no exotic packages.
 
 - **Node ≥ 22.5** — 48 of the scripts use `node:sqlite`, which landed in 22.5.
-- **Python 3.11** with `numpy` and `Pillow` only. No scipy, no astropy.
+- **Python 3.11**, with dependencies installed only for the task being run. The
+  workbook generator and guard use `openpyxl==3.1.5`; selected forensic scripts
+  use `numpy` or `Pillow`. The core Node model does not need Python.
 
-`scripts/package.json` declares two real npm dependencies, used by Tier 4 only:
+`scripts/package.json` declares two npm dependencies, used by Tier 4 comparisons only:
 `adhan` and `mihrab-methods`. Install with `npm install` **inside `scripts/`**;
 no Tier-1 script needs them.
 
