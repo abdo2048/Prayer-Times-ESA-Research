@@ -28,8 +28,8 @@ The historical sample covers 116,149 city-day rows and 696,894 individual prayer
 
 | Test set | Model tier | Values compared | Exact match | Within ±1 minute |
 |---|---|---:|---:|---:|
-| Historical sample | v2.1 fitted | 696,894 | **89.249%** | **99.821%** |
-| Historical sample | v2.1 physical | 696,894 | **87.880%** | **99.801%** |
+| {% include glossary-term.html key="historical-scoring-sample" label="Historical sample" id="historical-scoring-sample-home" %} | {% include glossary-term.html key="fitted-tier" label="v2.1 fitted tier" id="fitted-tier-home" %} | 696,894 | **89.249%** | **99.821%** |
+| Historical sample | {% include glossary-term.html key="physical-tier" label="v2.1 physical tier" id="physical-tier-home" %} | 696,894 | **87.880%** | **99.801%** |
 | 2027 {% include glossary-term.html key="clean-subset" label="clean 75-city subset" %} | {% include glossary-term.html key="forward-validation" label="Forward validation" %} | 164,250 | **96.926%** | **99.998%** |
 | 2027, all 78 cities | Forward validation | 170,820 | **93.244%** | **96.613%** |
 
