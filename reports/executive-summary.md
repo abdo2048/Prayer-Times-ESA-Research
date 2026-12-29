@@ -24,7 +24,7 @@ The archive was checked against several independent records:
 - A live re-fetch of 1,944 rows found no differing cells.
 - All 174 values read from an ESA printed Ramadan sheet match the archive.
 - Twenty archived Dar al-Ifta snapshots match ESA's values.
-- Rebuilding the database from the tracked CSV export produces an identical result.
+- Rebuilding from the tracked CSV export reproduces the observations digest: date, city key and all six prayer-time columns match. The digest does not cover every SQLite table or harvesting metadata.
 
 The archive also has limits. ESA omitted three city-days. The roster of cities changed over time. The 334 rows served for Menouf from February to December 2022 cannot be used as a national sample. The archive's Hijri column is not a reliable date key.
 
