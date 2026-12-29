@@ -63,7 +63,7 @@ needed to run the model.** Grouped by subject:
 `probe_2022_rows.mjs`
 
 `probe_residual_structure.mjs` mirrors `eras_v2.score()` line for line, so its residual is
-the shipped model's residual and not an earlier engine's (`FINDINGS.md` FINDINGS.md Section 12.16, D-027): six
+the shipped model's residual and not an earlier engine's (`FINDINGS.md` §12.16, D-027): six
 per-prayer means, RMSE against the 1/√12 = 0.2887 min quantisation floor, tolerance shares,
 residual by month, by published clock hour and by DST status, and the tail decomposition.
 
@@ -82,7 +82,7 @@ The first two dump the raw published rows behind the 0.044 % tail (`data/tail_ro
 longitude by at least 0.25 min of time at an era boundary, and that the boundaries are not
 one-day events — 2024-01-01 is clean, 2023-01 rolls out over four days, and 2023-05 is
 spread over twenty-plus dates. `probe_seasonal_angles.mjs` is the transfer test for the
-FINDINGS.md Section 12.10 seasonal term, which does not survive it.
+FINDINGS.md §12.10 seasonal term, which does not survive it.
 
 **Out-of-sample tests: does anything actually generalise?**
 `probe_residual_forward.mjs` · `probe_tail_classify.mjs` · `probe_city_era_breakpoints.mjs`
@@ -93,7 +93,7 @@ computed on the same rows whose coordinates were fitted on them. It builds the t
 fit window and scores 2027 (nothing refitted) and 2026 (fit ending 2025-12-31), reporting
 per-prayer mean/median/RMSE, the RMSE split by era, by month, by published clock hour, by
 DST status and by city, and a first-annual-harmonic fit to the monthly means for both
-forward years (`FINDINGS.md` FINDINGS.md Section 12.17, D-028). Its in-sample column reproduces FINDINGS.md Section 12.16 and its
+forward years (`FINDINGS.md` §12.17, D-028). Its in-sample column reproduces FINDINGS.md §12.16 and its
 forward column reproduces the shipped 93.244 / 96.613, so it can be trusted to disagree
 with the model where they differ.
 
@@ -134,7 +134,7 @@ difference is ~1 s RMS, and the paired score change has mixed sign and is neglig
 **Numerical robustness of the solver itself**
 `probe_v21_checks.mjs` — Dhuhr at the true transit, a ΔT term in the ephemeris, and
 the `acos` domain / iteration cap, each re-scored rather than argued (`FINDINGS.md`
-FINDINGS.md Section 12.15, D-026). Answers "does this line move a published minute?"; the answer for all
+FINDINGS.md §12.15, D-026). Answers "does this line move a published minute?"; the answer for all
 three is no, at the rounding floor.
 
 **The 2027 forward-validation calendar**
@@ -149,9 +149,9 @@ is how the project shows its reconstruction is not overfitted.
 | Script | Compares against |
 |---|---|
 | `compare_mihrab.mjs` | Mihrab Methods engine — 100.000 % on 2026 via 1,056 corrections, 88.6 % on our archive |
-| `salatcalendar_vs_esa.mjs`, `salatcalendar_harvest.mjs`, `salcal_probe.py` | IAC's consumer calculator (FINDINGS.md Section 20.5) |
-| `compare.mjs`, `cities.mjs`, `offsets.mjs`, `rounding.mjs`, `seasonal.mjs`, `variants.mjs` | `adhan` library variants (FINDINGS.md Section 11) |
-| `at_reproduce.mjs`, `at_dip_probe.mjs` | Accurate Times 5.7 (FINDINGS.md Section 20.6) |
+| `salatcalendar_vs_esa.mjs`, `salatcalendar_harvest.mjs`, `salcal_probe.py` | IAC's consumer calculator (FINDINGS.md §20.5) |
+| `compare.mjs`, `cities.mjs`, `offsets.mjs`, `rounding.mjs`, `seasonal.mjs`, `variants.mjs` | `adhan` library variants (FINDINGS.md §11) |
+| `at_reproduce.mjs`, `at_dip_probe.mjs` | Accurate Times 5.7 (FINDINGS.md §20.6) |
 | `daralifta.mjs`, `dar_*.mjs` | Dar al-Ifta |
 | `misrquran_vs_esa.mjs`, `probe_misrquran*.mjs` | Misr Quran |
 | `aladhan_vs_esa.mjs`, `check_api_engine.mjs` | Public APIs |
