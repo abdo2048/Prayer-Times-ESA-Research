@@ -1,75 +1,84 @@
-# Why data/esa.sqlite is not in git
+# The working database and the tracked archive
 
-`data/esa.sqlite` is the working database: 146,669 city-days across 2,191 dates
-and 6 harvest runs, 59 MB, and it rewrites itself on every harvest. Committing
-it would mean a 59 MB binary in every clone and a diff nobody can read on every
-change.
+`data/esa.sqlite` is the local working database. It contains **146,669
+city-day rows**, **2,191 dates**, **82 cities**, and **6 harvest runs**. It is
+not tracked in Git because it is a generated binary and can be rebuilt from the
+committed export.
 
-What git tracks instead:
+## What Git tracks
 
-| File | Size | What it is |
-|---|---|---|
-| `data/export/observations.csv.gz` | 2.9 MB | All 146,669 rows, 15 columns, UTF-8 CSV gzipped. |
+| File | Size | What it contains |
+|---|---:|---|
+| `data/export/observations.csv.gz` | 2.9 MB | All 146,669 observation rows, 15 columns, UTF-8 CSV compressed with gzip. |
 | `data/export/days.csv.gz` | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
-| `data/export/runs.csv.gz` | <1 KB | Harvest runs and their stats (6). |
-| `data/export/observations.sha256` | <1 KB | Observations / model-input digest (the six prayer-time columns of every row), compared by `--verify` when no live database exists (CI, fresh clone). Refreshed by `sync_db_export.mjs`. |
-| `data/schema.sql` | <1 KB | Table definitions, index included. |
+| `data/export/runs.csv.gz` | <1 KB | Harvest-run metadata and statistics (6 runs). |
+| `data/export/observations.sha256` | <1 KB | Digest of the model inputs: date, city key, and six prayer-time columns for every observation row. |
+| `data/schema.sql` | <1 KB | SQLite table definitions and indexes. |
 
-That is 8.4 MB → 2.9 MB of gzipped text, and it is a **lossless** round trip.
-Verify it yourself:
+The export is a lossless representation of the tracked observations, date
+ledger, and run ledger. The digest is deliberately narrower: it covers
+`date`, `city_key`, and the six prayer-time columns. It does **not** checksum
+the entire SQLite file, every table, or all harvesting metadata.
+
+## Fresh clone: create the working database
+
+A fresh clone does not contain `data/esa.sqlite`. Create it first, then verify
+the rebuilt observations against the committed digest:
 
 ```sh
-node scripts/sync_db_export.mjs    # write the export from the live database
+node scripts/rebuild_db.mjs --force
 node scripts/rebuild_db.mjs --verify
-#   observations   146669 rows
-#   days             2191 rows
-#   runs                6 rows
-#   live    <sha256>
-#   rebuilt <sha256>
-#   IDENTICAL
 ```
 
-`--verify` builds a throwaway database from the export and compares a SHA-256
-digest of the six time columns of every row against the live file. If the
-export is stale the script exits non-zero and says so. On a machine without the
-live database it compares against `data/export/observations.sha256` instead;
-`node scripts/rebuild_db.mjs --write-digest` refreshes that file from the live
-database if you ever need to rebuild it by hand.
+The verification command should finish with `IDENTICAL`. On a fresh clone it
+compares the rebuilt observation digest with
+`data/export/observations.sha256`. The `--verify` command builds a temporary
+database; it does not create or replace `data/esa.sqlite`.
 
-That digest covers exactly the columns the calculations read (`date`,
-`city_key`, and the six prayer times) — an **observations / model-input
-digest**, not a full database-integrity checksum. It deliberately ignores the
-`days` and `runs` ledgers and any other column, because those are harvesting
-metadata rather than model inputs. A whole-archive checksum can be added later
-if you also want to guarantee metadata and provenance reproducibility.
+## Existing working database: verify it
 
-## Rebuilding from nothing
-
-On a fresh clone there is no `data/esa.sqlite` at all. Build it:
+When `data/esa.sqlite` already exists, run:
 
 ```sh
-node scripts/rebuild_db.mjs          # -> data/esa.sqlite, ~30 s
+node scripts/rebuild_db.mjs --verify
 ```
 
-Then everything that reads the archive works unchanged, because it all opens
-`data/esa.sqlite` by that path.
+The command builds a temporary database from the committed export and compares
+its observation digest with the existing working database. A mismatch means
+the local database and tracked export do not contain the same observation
+inputs.
+
+## After a harvest: update the tracked export
+
+After fetching new dates into the working database, synchronize the tracked
+CSV exports and then verify them:
+
+```sh
+node scripts/sync_db_export.mjs
+node scripts/rebuild_db.mjs --verify
+```
+
+Do not run `sync_db_export.mjs` on a fresh clone simply to make a check pass.
+It writes the tracked exports from the local database; it is intended for a
+harvest or another deliberate change to the archive. The digest can be
+refreshed separately with `node scripts/rebuild_db.mjs --write-digest`, but
+that should only be done as part of an intentional archive update.
 
 ## If you need the raw HTML
 
-`data/raw/` held one gzipped page per date — 2,191 files, 37 MB — and is not
-tracked either. It is a cache, not evidence: every page is re-fetched from the
-Authority's calendar postback, which still serves any date. The parsed result is
-what the export contains. To regenerate:
+`data/raw/` is a re-fetchable cache, not the canonical archive. It is not
+tracked. The current harvest contains 2,191 dates. To fetch a specific period:
 
 ```sh
-node scripts/harvest_esa.mjs --from 2024-01 --to 2024-12
+node scripts/harvest_esa.mjs --from=2024-01 --to=2024-12
 ```
 
-Harvesting is resume-safe, so an interrupted run picks up where it stopped.
+Harvesting is resume-safe. An interrupted run resumes from the first date
+missing from the fetch ledger.
 
 ## One caution
 
-The export is a *derived* artifact. If you harvest new rows and then commit
-without running `sync_db_export.mjs`, the repository will hold an older archive
-than your disk does, and `--verify` will tell you so. That is the intended
-behaviour — the failure is loud, not silent.
+The export is a derived artefact. If you harvest new rows and commit without
+running `sync_db_export.mjs`, Git will still contain the older archive. The
+verification command is designed to report that mismatch rather than silently
+accepting it.
