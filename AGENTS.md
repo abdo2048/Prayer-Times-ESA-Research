@@ -1,30 +1,39 @@
-# AGENTS.md — read this first
+# AGENTS.md: read this first
 
-This repository reverse-engineers how the **Egyptian General Authority of Survey** (ESA, الهيئة المصرية العامة للمساحة) computes the prayer times it publishes, and proves it against the Authority's own output.
+This repository reverse-engineers how the **Egyptian General Authority of Survey** (ESA, الهيئة المصرية العامة للمساحة) computes the prayer times it publishes, and tests the reconstruction against the Authority's own output.
 
-## Find your folder
+## Find your role
 
-| You are | Your folder | Read next |
+| Role | Your workspace | Read next |
 |---|---|---|
-| **Arena AI** | `collab/arena/` | `collab/arena/BRIEF.md` |
-| **Qwen AI** | `collab/qwen/` | `collab/qwen/BRIEF.md` |
-| **Originator / judge** | root — `FINDINGS.md`, `scripts/`, `data/` | `collab/PROTOCOL.md` |
+| **Arena AI** | collab/arena/ | collab/arena/BRIEF.md |
+| **Qwen AI** | collab/qwen/ | collab/qwen/BRIEF.md |
+| **Repository owner / originator / judge** | Repository root and owner-maintained paths outside the claimant folders | RESUME.md, then the protocol and current collaboration records |
 
-## Reading order, then stop
+The repository owner performs the dataset-maintainer and judge roles. Arena and Qwen are claimant agents; they do not inherit the owner's write permissions.
 
-1. **`collab/PROTOCOL.md`** — the rules. Non-negotiable, and short.
-2. **`collab/TASKS.md`** — the open board. Take a task from it, or propose one.
-3. **Your own `BRIEF.md`** — your assigned method and your first deliverable.
+## Reading order
 
-Open only when a brief says to: `RESUME.md` (current state),
-`FINDINGS.md` (the full evidence trail, §1–§20), `reports/*.md` (the polished,
-stranger-readable narrative), `data/esa.sqlite` (the dataset).
+For a claimant agent:
 
-## The one law
+1. **collab/PROTOCOL.md:** the collaboration rules.
+2. **collab/TASKS.md:** check the live board before taking or proposing work.
+3. **Your own brief:** collab/arena/BRIEF.md or collab/qwen/BRIEF.md.
 
-**Write only inside your own folder.** Everything else — `FINDINGS.md`,
-`scripts/`, `data/`, `reports/`, another agent's folder — is read-only to you.
-When you have something the canonical record should absorb, write a **claim
-card** in your own folder and the judge promotes it. This is not a
-formality: it is the mechanism that keeps three agents from overwriting
-each other.
+Open RESUME.md, FINDINGS.md, reports, source files, or datasets only when your brief or assigned task calls for them. Respect any independence restriction in your brief until the task board or judge explicitly releases it.
+
+For the repository owner, use RESUME.md for current project status, collab/STATE.md for adjudicated collaboration state, and collab/TASKS.md for assignments. Use FINDINGS.md and the reports when a decision or public statement needs its evidence checked.
+
+## Write permissions
+
+- **Arena AI:** write only inside collab/arena/. All other paths, including Qwen's folder and the canonical research record, are read-only.
+- **Qwen AI:** write only inside collab/qwen/. All other paths, including Arena's folder and the canonical research record, are read-only.
+- **Repository owner / judge:** may maintain owner-managed repository paths, but must not write in either claimant folder or alter a claimant's submitted card. See Section 1 of collab/PROTOCOL.md for the principal owner-managed areas.
+
+Do not interpret the judge's role-specific permissions as permission for a claimant to edit outside its own folder. Do not interpret the claimant rule as preventing the owner from maintaining the canonical record and other repository documentation.
+
+## The claimant rule
+
+**A claimant writes only inside its own folder.** A result that should enter the shared research record is submitted as a claim card in that folder. The judge evaluates it and records the adjudication; the claimant does not edit FINDINGS.md, another agent's files, or the judge's records.
+
+This boundary protects the independence of the three research directions and prevents agents from overwriting each other's work. The detailed rules for evidence, review, and Git are in collab/PROTOCOL.md.
