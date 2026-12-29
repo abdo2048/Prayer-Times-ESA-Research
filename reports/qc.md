@@ -309,7 +309,7 @@ No other date/place combination is missing anywhere in the archive.
 | 5 | **Live re-fetch** of the disputed period | 24 dates × 81 cities, 2023-05 → 2023-12 | **1,944 / 1,944 rows identical, 0 cells differ** |
 | 6 | **Print vs web** cross-check | hand-read printed Ramadan sheet vs archive, 29 days × 6 times | **174 / 174 identical** |
 | 7 | Independent republication | Dar al-Ifta's own prayer widget vs archive | **20 / 20 snapshots identical** |
-| 8 | **Row-invariant scan** | 146,669 rows tested for NOON/TWILIGHT/ORDER violations | **31 failing rows (36 violations), 23 cities** |
+| 8 | **Row-invariant scan (ARENA-012)** | 144,953-row tracked-export snapshot tested for NOON/TWILIGHT/ORDER violations | **31 failing rows (36 violations), 23 cities**. The scan was not rerun after the export expanded to 146,669 rows. |
 | 9 | **Dhuhr = solar noon** | 28,470 Dhuhr values vs the midpoint of sunrise and sunset | mean **0.0 min**, median 0.0, max \|dev\| **1** min |
 
 Checks 5-8 are the important ones, because they test the archive against a **second, independent
@@ -326,12 +326,13 @@ copy** of the same data rather than against itself:
   official fatwa authority), which many people believe publishes different times. It does not.
   Details in [`dar-alifta.md`](dar-alifta.md).
 - **Check 8** is the only check that targets ESA's *internal* arithmetic rather than agreement
-  with a copy. It scans all 146,669 rows for physical impossibility: a noon earlier than
-  sunrise, twilight inverted, times out of order. Exactly 31 rows fail (36 violations across 25
-  NOON, 7 TWILIGHT and 4 ORDER instances), in 23 cities, concentrated in 2023 (26 rows) and 2024
-  (5). 18 of the 25 NOON failures fall on a single date, 2023-06-06. That is a failure rate of
-  **0.021 %**. These are ESA's own served values, reproduced faithfully, they are the reason a
-  perfect reconstruction cannot exist.
+  with a copy. ARENA-012 ran its invariant scan on the then-tracked export snapshot of
+  **144,953 rows**, before the final export synchronization brought the tracked export to
+  146,669 rows. The scan found 31 failing rows (36 violations across 25 NOON, 7 TWILIGHT and
+  4 ORDER instances) in 23 cities, concentrated in 2023 (26 rows) and 2024 (5). 18 of the 25
+  NOON failures fall on 2023-06-06. The failure rate in that scanned snapshot was **0.021 %**.
+  The scan was not rerun on the expanded 146,669-row archive, so 31 is not claimed as a
+  full-archive count. These are ESA's own served values, preserved by the archive.
 - **Check 9** confirms the Dhuhr definition directly: across all 28,470 values the published
   Dhuhr equals the solar-noon midpoint of sunrise and sunset with mean deviation **0.0 min** and
   a maximum of one minute either way, all 78 per-city medians are exactly 0. Fridays are
@@ -378,7 +379,7 @@ Stated plainly, so no reader over-claims on its behalf:
 | Are there holes? | **Three city-days**, all identified in section 6, no missing dates |
 | Are there duplicates or nulls? | **None** |
 | Are the 2023 wrong values a scraping bug? | **No**: they are served live today |
-| Does ESA's own output violate its own astronomy? | **31 rows of 146,669 (0.021 %)**: its served values, not an archive defect |
+| Does ESA's own output violate its own astronomy? | **ARENA-012 found 31 failing rows in its 144,953-row snapshot (0.021 %)**. The scan was not rerun on the expanded 146,669-row export. |
 | Is the city list stable? | **No**: four roster changes, see section 5 |
 | Is any of it modelled rather than observed? | **No**: all 146,669 rows are ESA server output |
 
