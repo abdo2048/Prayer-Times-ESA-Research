@@ -55,9 +55,12 @@ The current editorial priorities are:
    environment supported by that agent workflow or Kaggle when an interactive
    notebook is more useful. Record the exact commit, runtime versions, commands,
    and outputs. Colab remains a short-session alternative, not the default.
-4. Continue the reader-facing report and Arabic terminology review as a
-   separate editorial phase. Preserve exact values, source limits, and the
-   distinction between forward validation and a blind test.
+4. The key report and Arabic summary corrections are synchronized: ARENA-012's
+   144,953-row scan denominator is no longer presented as a scan of the full
+   146,669-row archive, and the digest is described as an observations-input
+   check. A broader readability and terminology pass remains separate.
+   Preserve exact values, source limits, and the distinction between forward
+   validation and a blind test.
 5. Keep claim cards, decisions, source files, archive exports, workbooks, and
    model code out of style-only rewrites.
 
