@@ -76,14 +76,17 @@ The gzipped UTF-8 CSV files are the tracked source data. The database and the an
 | [observations.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.csv.gz) | 2.85 MB | All 146,669 rows, 15 columns. |
 | [days.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/days.csv.gz) | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
 | [runs.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/runs.csv.gz) | <1 KB | The six harvest runs and their statistics. |
-| [observations.sha256](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.sha256) | <1 KB | Digest of the six prayer-time columns of every row, checked by `rebuild_db.mjs --verify`. |
+| [observations.sha256](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.sha256) | <1 KB | {% include glossary-term.html key="observations-digest" label="Observations digest" id="observations-digest-downloads" %} for the date, city key and six prayer-time columns in every row, checked by `rebuild_db.mjs --verify`. |
 | [schema.sql](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/schema.sql) | <1 KB | Table definitions. |
 
-The round trip is verifiable and was designed to be:
+On a fresh clone, create the local working database from the tracked CSV export, then verify the observation inputs:
 
 ```sh
-node scripts/rebuild_db.mjs --verify     # prints IDENTICAL
+node scripts/rebuild_db.mjs --force
+node scripts/rebuild_db.mjs --verify
 ```
+
+The `--force` command creates the persistent local file `data/esa.sqlite`. The `--verify` command builds a temporary database and checks the observations digest; it does not create or refresh the persistent file. `IDENTICAL` confirms that the date, city key and six prayer-time columns match. It is not a byte-for-byte checksum of the complete SQLite database, its other tables or harvesting metadata.
 
 The `city_label` field preserves ESA's Arabic label, including tatweel characters. The `raw_times` field preserves the time strings as served, including inconsistent spacing and omitted leading zeroes. Use `city_key` when joining records because it is the normalized key.
 
