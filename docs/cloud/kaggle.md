@@ -1,233 +1,145 @@
-# Kaggle Notebooks
+# Kaggle Notebooks (optional)
 
-Kaggle is the right surface for a **long job**: a parameter sweep, a multi-year
-re-harvest, anything that needs to survive longer than a Colab tab. The free
-quota is more generous than Colab's and the session limit is longer, and output
-written to `/kaggle/working` is saved with the notebook version.
+Kaggle is an optional environment for future long-running, human-operated
+notebook tasks. It is not part of the required research workflow, and no
+calculation is being requested by this guide. For a future AI-agent task,
+consider using the execution environment provided by that agent or API
+service first. Use Kaggle when an interactive notebook and saved notebook
+outputs are more useful.
 
-The catch is that Kaggle is opinionated in two ways that will silently produce a
-wrong answer if you ignore them:
+The instructions below use the current `main` branch. They do not use the
+obsolete `judge/feedback-adjudication` branch or the former `testing1`
+repository path.
 
-1. **Internet is off by default.** `git clone` fails until you turn it on.
-2. **The image changes.** Kaggle updates its base image, so "it worked last
-   month" is not a guarantee about `node`.
+## 1. Create a notebook
 
-Both are handled below.
+1. Open [Kaggle Code](https://www.kaggle.com/code) and create a notebook.
+2. In Session options, turn **Internet** on so Git can clone the public repo.
+3. Set **Accelerator** to **None**. The current model is CPU-based.
+4. Use the default notebook output persistence setting that suits the task.
 
----
+## 2. Check Node 22.5 or newer
 
-## Step 0 — create the notebook and turn on internet
-
-1. <https://www.kaggle.com/code> → **New Notebook**.
-2. Right sidebar → **Session options** → **Internet** → **On**.
-3. **Accelerator** → **None**. This repository has no GPU work. Selecting a GPU
-   wastes quota and changes nothing about the result.
-4. **Persistence** → **Files only** is enough.
-
-If internet is off, Cell 1 fails with `Could not resolve host: github.com` — that
-is the tell, not a network outage.
-
----
-
-## Cell 1 — check Node, install only if needed
-
-Kaggle images have historically shipped Node, but the version is not guaranteed
-to be ≥ 22.5, and `node:sqlite` needs that. Test rather than assume:
+Kaggle images change. Test the runtime before using `node:sqlite`.
 
 ```python
 %%bash
-set -e
+set -euo pipefail
 if node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=5)?0:1)' 2>/dev/null; then
-  echo "node $(node -v) is new enough, nothing to do"
+  echo "Node $(node -v) is new enough."
 else
-  echo "installing Node 22"
   base="https://nodejs.org/dist/latest-v22.x"
   tarball=$(curl -fsSL "$base/SHASUMS256.txt" | grep -o 'node-v[0-9.]*-linux-x64\.tar\.gz' | head -n1)
+  test -n "$tarball"
   curl -fsSL "$base/$tarball" -o /tmp/node.tar.gz
   mkdir -p "$HOME/.local/node"
   tar -xzf /tmp/node.tar.gz -C "$HOME/.local/node" --strip-components=1
-  export PATH="$HOME/.local/node/bin:$PATH"
-  # Later cells run in a fresh shell, so persist it. Append, never replace.
   grep -q '.local/node/bin' "$HOME/.bashrc" 2>/dev/null || \
     printf '\nexport PATH="$HOME/.local/node/bin:$PATH"\n' >> "$HOME/.bashrc"
+  export PATH="$HOME/.local/node/bin:$PATH"
 fi
 node -v
 ```
 
-Note the `$HOME/.local/node` target rather than a `sudo` install. Kaggle gives
-you a writable home and no useful root, so a user-local Node is the only
-portable option — and it is also why the PATH has to be written to `.bashrc`:
-each `%%bash` cell is a new shell.
+Node must be at least 22.5.0.
 
----
-
-## Cell 2 — clone, and pin the commit
+## 3. Clone the current repository and record the commit
 
 ```python
 %%bash
-set -e
+set -euo pipefail
 cd /kaggle/working
 if [ -d esa/.git ]; then
   git -C esa fetch --quiet origin
-  git -C esa checkout --quiet judge/feedback-adjudication
-  git -C esa pull --quiet --ff-only || true
+  git -C esa checkout --quiet main
+  git -C esa pull --quiet --ff-only origin main
 else
-  git clone --quiet --branch judge/feedback-adjudication \
-    https://github.com/abdo2048/testing1.git esa
+  git clone --quiet --branch main \
+    https://github.com/abdo2048/Prayer-Times-ESA-Research.git esa
 fi
 cd esa
-echo "HEAD: $(git rev-parse --short HEAD)  branch: $(git rev-parse --abbrev-ref HEAD)"
+echo "HEAD:   $(git rev-parse HEAD)"
+echo "branch: $(git branch --show-current)"
 ```
 
-**Write the HEAD hash into the notebook title or a markdown cell.** A notebook
-that reports a number without recording the commit it ran is not reproducible,
-and this repository's entire claim structure depends on numbers being traceable
-to a state of the tree.
+Copy the full HEAD SHA into the notebook title or task record. Always attach
+generated results to the exact commit that produced them.
 
----
+## 4. Build and verify the database
 
-## Cell 3 — build and verify the database
+A fresh clone has no persistent `data/esa.sqlite`. Build it first, then run
+the verification check:
 
 ```python
 %%bash
+set -euo pipefail
 cd /kaggle/working/esa
-node scripts/rebuild_db.mjs --verify | tail -n 3
+if [ -f data/esa.sqlite ]; then
+  echo "Working database exists; verifying it."
+else
+  node scripts/rebuild_db.mjs --force
+fi
+node scripts/rebuild_db.mjs --verify | tee /kaggle/working/esa-db-verify.txt
+grep -qx 'IDENTICAL' /kaggle/working/esa-db-verify.txt
 ```
 
-Must print `IDENTICAL`, with `146669 / 2191 / 6` rows. This is the R1 gate. If it
-says `MISMATCH`, the committed export is stale:
+The `--verify` option creates a temporary database and compares the
+observations digest. It does not create `data/esa.sqlite`. The digest covers
+date, city key, and six prayer-time columns, not the complete SQLite file or
+the `days` and `runs` metadata tables. See
+[`data/README.md`](../../data/README.md).
+
+If this check fails, stop and preserve the log and HEAD SHA. Do not run
+`sync_db_export.mjs` unless the task deliberately harvested new source data
+and the owner intends to update the tracked archive.
+
+## 5. Optional model reproduction
+
+When a future task explicitly calls for reproducing the canonical model:
 
 ```python
 %%bash
+set -euo pipefail
 cd /kaggle/working/esa
-node scripts/sync_db_export.mjs
-node scripts/rebuild_db.mjs --verify | tail -n 3
+node scripts/eras_v2.mjs | tee /kaggle/working/eras-v2.txt
+node scripts/eras.mjs | tee /kaggle/working/eras-v1.txt
+git rev-parse HEAD > /kaggle/working/HEAD.txt
 ```
 
-The rebuild writes `data/esa.sqlite` — 59 MB — into `/kaggle/working`. If you
-save a notebook version, that binary goes into the output. It is usually better
-to leave it out: see Cell 6.
+The 2027 result is **forward validation**. The numerical parameters were not
+fitted on 2027 values, but D-030 consulted that calendar once to select the
+Asr convention. The next untouched calendar year is 2028.
 
----
+This guide intentionally does not include an automatic parameter sweep. A
+sweep is a separate research task and must specify its question, fixed input
+commit, expected output, and stop conditions before it is run.
 
-## Cell 4 — the model
+## 6. Save the useful outputs
+
+Keep the text output, verification log, and HEAD SHA. The generated SQLite
+file is reproducible from the tracked export and is usually unnecessary in a
+notebook output bundle:
 
 ```python
 %%bash
-cd /kaggle/working/esa
-time node scripts/eras_v2.mjs
-```
-
-29 s. Expect, in order:
-
-```
-physical  definitional  exact 87.880%   within1 99.801%
-fitted    definitional  exact 89.249%   within1 99.821%
-2027 held-out (label-swapped removed) physical 94.645 / 99.998
-2027 held-out (label-swapped removed) fitted   96.926 / 99.998
-```
-
-The 2027 rows are the out-of-sample test: the model was fitted on
-2022-01-01…2026-12-09 and the Authority's 2027 calendar was never used for
-fitting. That is why they are the load-bearing numbers.
-
----
-
-## Cell 5 — a sweep, which is what Kaggle is actually for
-
-This is the shape of a real job: vary the horizon and the latitude bias, score
-each combination, and write a table. About four minutes for the grid below.
-
-```python
-%%bash
-cd /kaggle/working/esa
-out=/kaggle/working/sweep_horizon.csv
-echo "horizon,latbias,tier,exact,within1" > "$out"
-for h in -0.80 -0.82 -0.833 -0.84 -0.845 -0.86; do
-  for b in 0 0.02; do
-    node scripts/eras_v2.mjs --horizon "$h" --latbias "$b" \
-      | grep -E '^ +(exact|within1)' \
-      | awk -v h="$h" -v b="$b" '{gsub("%","",$3); print h","b","$1","$3","$0}' \
-      >> "$out"
-  done
-done
-cat "$out"
-```
-
-The output is a CSV you can download from the notebook's Output tab. That file
-is the artifact — the notebook is just how you made it.
-
-Two cautions on sweeps:
-
-- `--horizon` and `--latbias` change what is fitted, so a sweep over them is a
-  sweep over the *definition* of the model, not over its inputs. Do not report
-  the best grid point as a discovery; the −0.845 / +0.020 pair is already the
-  answer, and the sweep exists to show the surface is shallow around it.
-- Every sweep must be re-run against the same HEAD. A sweep that mixes commits
-  is not a sweep.
-
----
-
-## Cell 6 — keep what matters, drop the 59 MB binary
-
-```python
-%%bash
+set -euo pipefail
 cd /kaggle/working
-# The rebuild artifact is regenerable; the export already encodes it.
 rm -f esa/data/esa.sqlite esa/data/esa.sqlite-wal esa/data/esa.sqlite-shm
-mkdir -p results
-cd esa && node scripts/eras_v2.mjs > /kaggle/working/results/eras_v2.txt 2>&1
-cd /kaggle/working && ls -la results esa/data/export
+ls -lh eras-v2.txt eras-v1.txt HEAD.txt esa-db-verify.txt
 ```
 
-Kaggle saves everything under `/kaggle/working` into the notebook version's
-output. Keeping the text report and dropping the sqlite keeps the version small
-and keeps the artifact reconstructible — the export is what git tracks, so the
-binary adds nothing a reader cannot rebuild.
-
----
-
-## Making it a scheduled job
-
-Kaggle has no cron. If you want a recurring run you have two options:
-
-- **Kaggle:** use the notebook's own scheduling UI if your account has it, and
-  accept that it re-clones and re-verifies each time.
-- **GitHub Actions:** the better fit for anything recurring, because the job can
-  commit its result and fail the build when a number moves. See
-  [`github-actions.md`](github-actions.md).
-
----
+Only remove the working database after all commands that need it have
+finished. Never commit it to the repository.
 
 ## Troubleshooting
 
-**`Could not resolve host: github.com`** — internet is off. Session options →
-Internet → On. You must restart the session after changing it.
-
-**`node: command not found`** in a later cell — the PATH export in Cell 1 did not
-persist. Re-run Cell 1; it appends to `.bashrc`, which is what the following
-cells read.
-
-**`ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite`** — Node is below 22.5. Check the
-first line of Cell 1's output; if it said "new enough" while being v18, your
-image has a shim on PATH ahead of the real binary. `which -a node` will show it.
-
-**`database is locked`** — `/kaggle/working` is a network mount and SQLite over
-it is slower and less forgiving than a local disk. For a long sweep, copy the
-database to `/tmp` first:
-
-```python
-%%bash
-cd /kaggle/working/esa
-cp data/esa.sqlite /tmp/esa.sqlite
-```
-
-and set `ESADB=/tmp/esa.sqlite` — but be aware only some scripts honour that, so
-check before relying on it. The simplest fix is to describe the problem rather
-than fight it: run the whole job in one cell, so nothing holds a second
-connection.
-
-**Numbers differ from the table** — check the HEAD hash from Cell 2. `main` is
-v1 and prints 80.240. A different HEAD on the branch means someone changed the
-model, which is a finding in its own right and should be written down, not
-worked around.
+- **`Could not resolve host: github.com`**: enable Internet in Session
+  options, then restart the session.
+- **`node: command not found` in a later cell**: run Step 2 again. The Node
+  path is appended to `.bashrc`; the current cell also exports it.
+- **`ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite`**: the active Node binary is
+  below 22.5. Check `which -a node` and `node -v`.
+- **`IDENTICAL` is not printed**: stop. Keep the log and HEAD SHA; do not
+  continue to model reproduction.
+- **A recorded score differs**: do not alter the expectation. Check the exact
+  commit and runtime, then investigate under a separate research task.
