@@ -8,7 +8,7 @@ This repository reverse-engineers how the **Egyptian General Authority of Survey
 |---|---|---|
 | **Arena AI** | collab/arena/ | collab/arena/BRIEF.md |
 | **Qwen AI** | collab/qwen/ | collab/qwen/BRIEF.md |
-| **Repository owner / originator / judge** | Repository root and the owner-maintained paths listed in §1 of collab/PROTOCOL.md | RESUME.md, then the protocol and current collaboration records |
+| **Repository owner / originator / judge** | Repository root and owner-maintained paths outside the claimant folders | RESUME.md, then the protocol and current collaboration records |
 
 The repository owner performs the dataset-maintainer and judge roles. Arena and Qwen are claimant agents; they do not inherit the owner's write permissions.
 
@@ -28,9 +28,9 @@ For the repository owner, use RESUME.md for current project status, collab/STATE
 
 - **Arena AI:** write only inside collab/arena/. All other paths, including Qwen's folder and the canonical research record, are read-only.
 - **Qwen AI:** write only inside collab/qwen/. All other paths, including Arena's folder and the canonical research record, are read-only.
-- **Repository owner / judge:** write only to the owner-maintained paths explicitly listed in §1 of collab/PROTOCOL.md. This permission does not include either claimant's folder or the right to rewrite a claimant's submitted card.
+- **Repository owner / judge:** may maintain owner-managed repository paths, but must not write in either claimant folder or alter a claimant's submitted card. See §1 of collab/PROTOCOL.md for the principal owner-managed areas.
 
-Do not interpret the judge's role-specific permissions as permission for a claimant to edit outside its own folder. Do not interpret the claimant rule as preventing the owner from maintaining the canonical record.
+Do not interpret the judge's role-specific permissions as permission for a claimant to edit outside its own folder. Do not interpret the claimant rule as preventing the owner from maintaining the canonical record and other repository documentation.
 
 ## The claimant rule
 
