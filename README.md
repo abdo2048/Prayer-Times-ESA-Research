@@ -8,7 +8,7 @@ The method was reconstructed from ESA's published times. We did not inspect the 
 
 ## Main results
 
-The historical results use two parameter sets. The fitted tier uses a horizon of -0.845° and a global latitude correction of +0.020°. The physical tier uses the standard -0.833° horizon and zero global latitude correction. Both tiers infer city coordinates from ESA's own output.
+The historical results use two parameter sets. The fitted tier uses a horizon of −0.845° and a global latitude correction of +0.020°. The physical tier uses the standard −0.833° horizon and zero global latitude correction. Both tiers infer city coordinates from ESA's own output.
 
 | Test set | Exact agreement | Within ±1 minute | Scope |
 |---|---:|---:|---|
@@ -59,6 +59,7 @@ For more detail:
 - [The claims and their evidence status](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/claims/)
 - [Dar al-Ifta comparison](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/dar-alifta/)
 - [Sources registry](https://abdo2048.github.io/Prayer-Times-ESA-Research/reports/sources-registry/)
+- [Download the annual workbooks and archive](https://abdo2048.github.io/Prayer-Times-ESA-Research/downloads/)
 - [Full evidence record](FINDINGS.md)
 
 ## Where files live
