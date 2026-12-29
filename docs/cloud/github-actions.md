@@ -1,10 +1,11 @@
 # GitHub Actions
 
-This is the surface that fits the repository's shape best. Not because it is
-powerful — the job is CPU-only and finishes in minutes — but because it is the
-only one that can **commit its own result and fail the build when a number
-moves**. That turns "the numbers are still the numbers" from a habit into a
-check.
+GitHub Actions serves two separate repository tasks. The `verify` job is the
+non-interactive guard that checks the archive, workbooks, model outputs, SPA
+reference tables and site build. The `harvest` job is the only automated write:
+when started manually or on its monthly schedule, it fetches new ESA rows,
+updates only `data/export/`, verifies the result and commits that export with
+the Actions bot. It is not a general-purpose AI-agent execution environment.
 
 The workflow is at [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml).
 Two jobs:
@@ -12,7 +13,7 @@ Two jobs:
 | Job | When | What it proves |
 |---|---|---|
 | `verify` | every push and pull request | the committed export reproduces the database, and the model still prints the recorded numbers |
-| `harvest` | monthly, manual, or scheduled | new Authority data can be fetched and exported without breaking the archive |
+| `harvest` | monthly, manual, or scheduled | new Authority data can be fetched and the refreshed `data/export/` files committed by the Actions bot after verification |
 
 ---
 
