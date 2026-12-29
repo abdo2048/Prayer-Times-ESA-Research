@@ -1,4 +1,4 @@
-# AGENTS.md — read this first
+# AGENTS.md: read this first
 
 This repository reverse-engineers how the **Egyptian General Authority of Survey** (ESA, الهيئة المصرية العامة للمساحة) computes the prayer times it publishes, and tests the reconstruction against the Authority's own output.
 
@@ -16,9 +16,9 @@ The repository owner performs the dataset-maintainer and judge roles. Arena and 
 
 For a claimant agent:
 
-1. **collab/PROTOCOL.md** — the collaboration rules.
-2. **collab/TASKS.md** — check the live board before taking or proposing work.
-3. **Your own brief** — collab/arena/BRIEF.md or collab/qwen/BRIEF.md.
+1. **collab/PROTOCOL.md:** the collaboration rules.
+2. **collab/TASKS.md:** check the live board before taking or proposing work.
+3. **Your own brief:** collab/arena/BRIEF.md or collab/qwen/BRIEF.md.
 
 Open RESUME.md, FINDINGS.md, reports, source files, or datasets only when your brief or assigned task calls for them. Respect any independence restriction in your brief until the task board or judge explicitly releases it.
 
@@ -28,7 +28,7 @@ For the repository owner, use RESUME.md for current project status, collab/STATE
 
 - **Arena AI:** write only inside collab/arena/. All other paths, including Qwen's folder and the canonical research record, are read-only.
 - **Qwen AI:** write only inside collab/qwen/. All other paths, including Arena's folder and the canonical research record, are read-only.
-- **Repository owner / judge:** may maintain owner-managed repository paths, but must not write in either claimant folder or alter a claimant's submitted card. See §1 of collab/PROTOCOL.md for the principal owner-managed areas.
+- **Repository owner / judge:** may maintain owner-managed repository paths, but must not write in either claimant folder or alter a claimant's submitted card. See Section 1 of collab/PROTOCOL.md for the principal owner-managed areas.
 
 Do not interpret the judge's role-specific permissions as permission for a claimant to edit outside its own folder. Do not interpret the claimant rule as preventing the owner from maintaining the canonical record and other repository documentation.
 
