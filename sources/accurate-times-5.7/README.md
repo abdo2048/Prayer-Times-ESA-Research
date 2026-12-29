@@ -24,7 +24,7 @@ capture tool's random IDs.
 
 Every other external source in this repository has to be *inferred from*: we read
 a score or a slogan and guess the arithmetic behind it. Accurate Times prints its
-own parameters in a dialog. FINDINGS.md Section 20.6 is able to state what each setting is, not what
+own parameters in a dialog. FINDINGS.md §20.6 is able to state what each setting is, not what
 it appears to be, and that is why it settles questions the statistical sources
 could only narrow.
 
@@ -32,7 +32,7 @@ could only narrow.
 
 - **Settled:** nothing in the visible prayer-time settings should be adopted.
   Accurate Times disagrees with ESA by a constant per-prayer clock offset whose
-  sign and magnitude rule out elevation (FINDINGS FINDINGS.md Section 20.6).
+  sign and magnitude rule out elevation (FINDINGS.md §20.6).
 - **Opened a new lead, not yet taken:** the program carries a **crescent-visibility
   module**. On 2026-12-18 Accurate Times prints **7 رجب 1448** where ESA prints
   **9 رجب 1448**. That is a candidate explanation for the Hijri two-regime
