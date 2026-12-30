@@ -64,8 +64,12 @@ echo "  node $(node -v)  npm $(npm -v 2>/dev/null || echo n/a)"
 echo "=== 2/4  repository ==="
 if [ -d "$REPO_DIR/.git" ]; then
   git -C "$REPO_DIR" fetch --quiet origin "$BRANCH"
-  git -C "$REPO_DIR" checkout --quiet "$BRANCH"
-  git -C "$REPO_DIR" pull --quiet --ff-only origin "$BRANCH" || true
+  if git -C "$REPO_DIR" show-ref --verify --quiet "refs/heads/$BRANCH"; then
+    git -C "$REPO_DIR" checkout --quiet "$BRANCH"
+  else
+    git -C "$REPO_DIR" checkout --quiet -B "$BRANCH" FETCH_HEAD
+  fi
+  git -C "$REPO_DIR" pull --quiet --ff-only origin "$BRANCH"
 else
   git clone --quiet --branch "$BRANCH" "$REPO_URL" "$REPO_DIR"
 fi
@@ -76,11 +80,12 @@ echo "=== 3/4  the database ==="
 # data/esa.sqlite is a 59 MB binary and is NOT in git. The tracked archive is
 # data/export/*.csv.gz + data/schema.sql, and rebuilding from it is ~15 s.
 if [ -f data/esa.sqlite ]; then
-  echo "  present, verifying"
-  node scripts/rebuild_db.mjs --verify | tail -n 3
+  echo "  present, verifying against the tracked export"
 else
-  node scripts/rebuild_db.mjs
+  echo "  missing, building from the tracked export"
+  node scripts/rebuild_db.mjs --force
 fi
+node scripts/rebuild_db.mjs --verify | tail -n 3
 
 echo "=== 4/4  ready ==="
 cat <<'EOF'

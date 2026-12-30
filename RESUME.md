@@ -30,19 +30,45 @@ Other established results include:
 
 The public website is live at [the English homepage](https://abdo2048.github.io/Prayer-Times-ESA-Research/) and [the Arabic homepage](https://abdo2048.github.io/Prayer-Times-ESA-Research/ar/). The Arabic homepage, executive summary, report guide, glossary, downloads, claims register, Dar al-Ifta report, and sources registry are translated. The longer technical reports and evidence journal have Arabic summaries, clearly labelled as summaries rather than full translations.
 
-The site tooltip fix and Arabic content were merged in PR #5 as `9e1c8f2`. The bilingual GitHub README and the editorial roadmap were merged in PR #6 as `2b5146c`. The current editorial queue is `docs/editorial/README.md`.
+The site tooltip fix and Arabic content were merged in PR #5 as `9e1c8f2`. The bilingual GitHub README and editorial roadmap were merged in PR #6 as `2b5146c`. The current handoff and superseded-plan update were merged in PR #7 as `0a47996`. The claimant-permission and protocol clarification was merged in PR #8 as `aaf5f95`. The current editorial queue is `docs/editorial/README.md`.
 
 ## Current work
 
-The scientific reconstruction is not being changed as part of the editorial pass. The next documentation priorities are:
+The scientific reconstruction remains unchanged. This documentation pass does
+not run calculations, refit parameters, alter the archive, or edit the research
+scripts.
 
-1. Clarify the role and write-permission rules in `AGENTS.md` and `collab/PROTOCOL.md`.
-2. Make the open task board and canonical collaboration state easier to scan in `collab/TASKS.md` and `collab/STATE.md`.
-3. Correct and simplify the technical guides, especially `docs/cloud/README.md`, `data/README.md`, and `scripts/README.md`.
-4. Review the public reports as one English-language set, then check their Arabic counterparts against the shared glossary.
-5. Keep historical research records, claim cards, source files, datasets, and model code out of style-only rewrites.
+The collaboration records now show one remaining open claimant task: **A2**,
+an inventory of what the live ESA postback serves. It is a separate future
+investigation, not part of this documentation pass. A1 was closed by ARENA-001
+for the promoted five-parameter recovery; its separate "two tables" claim was
+not promoted. The other Arena and Qwen tasks are closed or out of scope.
 
-The original project plan is retained in `PLAN.md`, but it is superseded. Use this file for current status and the editorial roadmap for the order of work.
+The current editorial priorities are:
+
+1. Keep the collaboration task board and judge state aligned with the claim
+   cards and decisions.
+2. Maintain accurate setup instructions for a fresh clone, the generated
+   SQLite working database, and the observations digest.
+3. Keep Colab and Kaggle as optional future execution environments, not
+   prerequisites. For a future compute-heavy agent task, use an execution
+   environment supported by that agent workflow or Kaggle when an interactive
+   notebook is more useful. Record the exact commit, runtime versions, commands,
+   and outputs. Colab remains a short-session alternative, not the default.
+4. The reader-facing English and Arabic report paths have had a source-level
+   readability and consistency review. The report guides distinguish the Arabic
+   summaries from the full English evidence chronology; the broken relative links
+   from Arabic summaries to full English reports are fixed. The shared glossary
+   now defines the historical scoring sample, fitted and physical tiers, forward
+   validation, and observations digest for both pages and tooltips. The Arabic
+   page metadata and RTL layout rules were reviewed. A live-browser visual check
+   at desktop and mobile widths remains unverified. Preserve exact values,
+   source limits, and the distinction between forward validation and a blind test.
+5. Keep claim cards, decisions, source files, archive exports, workbooks, and
+   model code out of style-only rewrites.
+
+The original project plan is retained in `PLAN.md`, but it is superseded. Use
+this file for current status and the editorial roadmap for the order of work.
 
 ## Workbook display decision — D-036 Part B superseded
 
@@ -77,14 +103,14 @@ the verification source of truth.
 | 2022 single-city key | **RESOLVED (2026-12-13)** — the city is **منوف**; the site itself serves only 1 row for Feb–Dec 2022 (verified live, `scripts/probe_2022_rows.mjs`) |
 | Per-city parameter table | **DONE (2026-12-13)** — `scripts/city_fit.mjs` → `data/city_fit.json`, 79 cities, all 19.5°/17.5°, **81.20 % exact / 99.778 % ±1** |
 | **2027 official calendar** | ***BREAKTHROUGH — ESA SERVES THE WHOLE OF 2027* (found 2026-12-17)** — the `praytimes.aspx` postback returns **78 city rows for every date from 2027-01-01 to 2027-12-31**; 2028-01-01 returns **0 rows** (probe to 2028-01-01). Static `/monthly/2027/1/*.jpg` still 404, so the year comes through the postback only. Spot check: ESA's own Cairo 2027-12-31 = **05:18 06:51 11:58 14:46 17:05 18:28**, identical to the leaked PDF row for the same date. Harvested with `scripts/harvest_esa.mjs --from=2027-01 --to=2027-12`. Probes: `scripts/probe_jan2027.mjs`, `scripts/probe_2027_extent.mjs` → `data/probe_jan2027.txt`, `data/probe_2027_extent.txt` |
-| ESA Facebook cards | **READ + VALIDATED (2026-12-14)** — 5 cities × 6 times; 31 Dec 2024 card **30/30 identical to archive**; 14 Dec 2026 card is **5 days past the archive end = first true out-of-sample test**: our inversion **27/30 = 90 % exact, 30/30 ±1** (FINDINGS §17) |
+| ESA Facebook cards | **READ + VALIDATED (2026-12-14)** — 5 cities × 6 times; 31 Dec 2024 card **30/30 identical to archive**; when first evaluated, the 14 Dec 2026 card was **five days beyond the archive's then-current end** and provided a historical out-of-sample prediction: our inversion **27/30 = 90 % exact, 30/30 ±1**. Harvest run 6 later extended the archive through 2026-12-31, so the card's date is now inside the archive (FINDINGS §17). |
 | `hijri` column in archive | **TWO REGIMES (corrected 2026-12-18, QWEN-003)** — 2022–2025 carries one frozen default string «30 ربيع الأول 1448» on all 1,461 dates (89,731 rows); **2026-01-01 onward** it carries the computed data-date Hijri on **all 730 dates present from that day** (365 in 2026 + 365 in 2027; 56,938 rows; e.g. 2026-01-01 = 12 Rajab 1447), 729 of which differ from the default. 2026-09-12's computed label equals the default by coincidence, which is why the frozen string spans **1,462 dates / 89,809 rows** and why the column holds **730 distinct labels in total** across 2,191 dates. Never varies by city. Never date a harvest by it; unusable as a date key for 2022–2025 (FINDINGS §17.5, D-012). **As served in 2026:** Internet Archive captures of 2024–2025 pages show computed data-date Hijri (e.g. 2024-05-24 «16 ذو القعدة 1445», 2025-02-12 «13 شعبان 1446»), while the 2026 harvest returns the frozen default for those years; switch bracketed 2025-02-12 … 2026-12-07 (FINDINGS §17.5, D-016). |
 | Egyptra.pro | **CLOSED FOOTNOTE (2026-12-14)** — owner ruled it out; no data contributed. Kept only as a cautionary illustration in FINDINGS §18 (declares our exact parameters 19.5/17.5/Shafi/−0.833 yet scores **45/54 = 83.3 %** vs ESA). Do not spend further effort on it. |
 | **Source review (§20)** | **DONE (2026-12-14)** — astronomycenter.net / IAC (Odeh) **independently names Egypt's 19.5°/17.5°** while arguing no study justifies anything but 18°; praytimes.org `Egypt 19.5/17.5`, no coordinates/rounding/accuracy claim; `mohamoud_2017.pdf` Table 1.0 is the **same convention census**, not an independent witness; **salatcalendar.com** (IAC's own calculator) **reaches only 54–64 % exact vs ESA**, and a forward model with IAC's coordinates + a **0.644° elevation dip** reaches **100 % ±1** — so the residual is elevation + city point, not the angle. Wrote `FINDINGS.md` §20, `reports/salatcalendar-vs-esa.md`, `scripts/salatcalendar_harvest.mjs` |
 | **2027 annual table (`685.pdf`)** | **SETTLED — IT *IS* THE AUTHORITY'S 2027 CALENDAR (2026-12-17)** — direct comparison against ESA's own published 2027 rows, **no model in between**: **157,314 / 157,320 values identical = 100.00 % exact**, 157,320 / 157,320 = 100.00 % within ±1 min, **73 whole-city blocks × 365 days**, every prayer at 100.00 %. The only 6 differences are all **2027-01-01** in the column labelled `رى` (one foreign row contaminating the head of the شلاتين column). 2 further blocks are OCR page-debris, not cities (`سيدي بر ي` 3 rows → سيدى برانى 18/18; `شالتيى` 1 row → شلاتين 6/6). Comparator: `scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt` (FINDINGS §19.3–§19.5). **The 84.91 % model figure is now a statement about *our reconstruction*, not about the leak's quality.** **Custody (unchanged)** — the Authority's working spreadsheet handed to a reporter (Excel 2019 → iLovePDF, author `shimaa`, no letterhead, created 6 min before the article). Contents: daily grid pp. 1–730, **imsakiyya pp. 731–811**, **Eid pp. 812–814**. **Clone check (`data/_check_clones.txt`):** the three clerical defects are in the Authority's own 2027 output — الحمام = الفيوم in **2,190/2,190 values for 2027** (all other years <8 %), طابا/بلطيم not clones (50.50 % / 46.48 %) |
 | **2027 Cairo rebuild (§19.7)** | **DONE (2026-12-16)** — `scripts/gen_2027_cairo.mjs` → `data/esa_2027_cairo.{xlsx,sql,json}`; **84.16 % exact / 100.00 % within ±1 min**, 129 perfect days, max difference 1 min. Imsakiyya block **80.46 % / 100.00 %**; −20/−120 margins exact on all 2,262 rows (RESUME §4d) |
 | **Git repository** | **RENAMED (2026-12-28)** — current public repository: https://github.com/abdo2048/Prayer-Times-ESA-Research. The tracked archive is in `data/export/*.csv.gz`; `data/esa.sqlite`, raw HTML, and the original photographs are excluded. The reading copies are in `data/scan/1447/`. The committed observations digest covers the date, city key, and six prayer-time columns for all observation rows. It is not a checksum of the full SQLite database or its metadata. |
-| **Agent collaboration** | **PROCESS ESTABLISHED.** The Arena and Qwen claim-card process is documented in `collab/`. The Qwen Q7 question about the historical five-minute margin was closed by D-021 after the Cairo 1447 imsakiyya and ESA Facebook card checks. The latest collaboration state is dated 2026-12-25. Remaining claimant work is listed in `collab/TASKS.md`. |
+| **Agent collaboration** | **PROCESS ESTABLISHED AND DOCUMENTED.** The Arena and Qwen claim-card process is documented in `collab/`. Q7 was closed by D-021 after the Cairo 1447 imsakiyya and ESA Facebook card checks. The collaboration state and task board were reconciled on 2026-12-29: A2 is the only open task; A1 and the remaining listed tasks are closed or out of scope. |
 | **Archive sync note (2026-12-18)** | `data/esa.sqlite` now has **146,669 rows / 2,191 dates** because harvest run 6 (2026-12-17 22:31–22:37, 22 dates, 1,716 rows) filled **2026-12-10 → 2026-12-31**; `data/export/observations.csv.gz` is still **144,953 rows / 2,169 dates** and has not been re-synced. The 2027 rows are in both (**28,470 rows, 78 cities, 365 dates, 2027-01-01 → 2027-12-31**). **Superseded 2026-12-22 — the export has since been re-synced; see the next row.** |
 | **Archive sync note (2026-12-22)** | **The export caught up.** `data/export/observations.csv.gz` now decompresses to **146,669 rows / 2,191 dates** and `days.csv.gz` to **2,191** — the same data as `data/esa.sqlite`, so `node scripts/rebuild_db.mjs --verify` prints **IDENTICAL**. This supersedes the 2026-12-18 row above, which was correct as of that date. |
 | **Collaboration layer** | **DONE (2026-12-17)** — `AGENTS.md`, `collab/PROTOCOL.md`, `collab/TASKS.md`, `collab/STATE.md`, `collab/judge/{SCORECARD,DECISIONS}.md`, `collab/arena/BRIEF.md`, `collab/qwen/BRIEF.md`. `.github/CODEOWNERS` was written and then **deleted**: it cannot restrict writes, only require review on a PR, and Arena and Qwen have no GitHub accounts (`Qwen` and `Arena` are already taken by unrelated users). Enforcement is the owner being the only committer — see `collab/PROTOCOL.md` §6 |

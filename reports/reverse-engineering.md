@@ -640,7 +640,7 @@ The same sweep shows why the residual looked seasonal in an earlier reading: eva
 
 ### 12.8 ESA's own output is not always self-consistent
 
-A scan of all **146,669 rows** for physically impossible values, a "noon" at or before sunrise, twilight inverted, times out of order, finds:
+ARENA-012 scanned the then-tracked export snapshot of **144,953 rows** for physically impossible values: a "noon" at or before sunrise, twilight inverted, or times out of order. The scan was not rerun after the tracked export expanded to 146,669 rows.
 
 | violation | count |
 |---|---:|
@@ -659,7 +659,7 @@ Named cases, each verified against the raw served page:
 - **Abu Zenima Dhuhr**, `720` on 2024-06-17.
 - **Siwa**, Fajr → Sunrise span of 42 minutes on 2023-05-30 and 05-31, against a normal ~70.
 
-These rows are in the archive as published. They are ESA's defects, not the reconstruction's, and no model can reproduce them, which is why the ±1-minute bound, not exactness, is the honest quality claim.
+These rows were present in the 144,953-row snapshot scanned by ARENA-012. They are ESA's published values, not reconstruction defects. The scan was not rerun on the expanded export, so the 31-row count must not be presented as a full-archive count.
 
 ### 12.9 Reconciling the sample with the tracked export
 
@@ -686,7 +686,7 @@ Friday is not special: the mean residual on Fridays is **0.004 min** against **0
 
 Several apps and libraries advertise exact agreement with ESA. Two claims can now be separated.
 
-**Claim A: "Our method reproduces ESA."** An honest implementation of the recovered method reaches **89.249 % exact / 99.821 % within ±1 minute** on the era-aware sample, and **87.880 % / 99.801 %** with no free parameter at all (section 8.5). 100 % is not achievable by method alone, not because of any missing term, but because minute rounding destroys the information needed to be identical: two implementations that differ by two seconds will disagree on roughly one minute in twenty, forever. The Authority's own output also contains 31 rows that no astronomy can produce (section 12.8).
+**Claim A: "Our method reproduces ESA."** An honest implementation of the recovered method reaches **89.249 % exact / 99.821 % within ±1 minute** on the era-aware sample, and **87.880 % / 99.801 %** with no free parameter at all (section 8.5). 100 % is not achievable by method alone, not because of any missing term, but because minute rounding destroys the information needed to be identical: two implementations that differ by two seconds will disagree on roughly one minute in twenty, forever. ARENA-012 identified 31 rows that no astronomy can produce in its 144,953-row scan snapshot (section 12.8); that scan was not rerun on the expanded archive.
 
 **Claim B: "Our output matches ESA's output."** This *is* achievable, but only by storing ESA's output. The open-source **Mihrab Methods** engine is the clearest case, and unusually it says so itself: it reports ESA **99.373 % exact "by the method alone"** plus a hand-maintained list of **1,056 correction entries** to reach 100 %, **for 2026 only**.
 
@@ -835,7 +835,7 @@ Three Python checks back the later sections and read the tracked CSV export dire
 
 ```powershell
 $env:PYTHONUTF8="1"
-python -X utf8 ..\collab\arena\scripts\x2_invariants.py       # §12.8: 31 failing rows
+python -X utf8 ..\collab\arena\scripts\x2_invariants.py       # ARENA-012: 31 failing rows in the 144,953-row snapshot
 python -X utf8 ..\collab\qwen\scripts\x2_dhuhr_midpoint.py    # §12.10: mean −0.0 min
 python -X utf8 ..\collab\qwen\scripts\q7_margin.py            # printed-sheet ±5 margin: 174/174
 ```

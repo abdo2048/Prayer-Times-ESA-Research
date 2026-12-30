@@ -28,8 +28,8 @@ The historical sample covers 116,149 city-day rows and 696,894 individual prayer
 
 | Test set | Model tier | Values compared | Exact match | Within ±1 minute |
 |---|---|---:|---:|---:|
-| Historical sample | v2.1 fitted | 696,894 | **89.249%** | **99.821%** |
-| Historical sample | v2.1 physical | 696,894 | **87.880%** | **99.801%** |
+| {% include glossary-term.html key="historical-scoring-sample" label="Historical sample" id="historical-scoring-sample-home" %} | {% include glossary-term.html key="fitted-tier" label="v2.1 fitted tier" id="fitted-tier-home" %} | 696,894 | **89.249%** | **99.821%** |
+| Historical sample | {% include glossary-term.html key="physical-tier" label="v2.1 physical tier" id="physical-tier-home" %} | 696,894 | **87.880%** | **99.801%** |
 | 2027 {% include glossary-term.html key="clean-subset" label="clean 75-city subset" %} | {% include glossary-term.html key="forward-validation" label="Forward validation" %} | 164,250 | **96.926%** | **99.998%** |
 | 2027, all 78 cities | Forward validation | 170,820 | **93.244%** | **96.613%** |
 
@@ -54,7 +54,7 @@ The project does not claim to have identified the exact software ESA runs. It sh
 
 The archive is a faithful record of what ESA served. That does not mean every published value is astronomically correct.
 
-- **31 rows out of 146,669** contain physically impossible times. They affect 23 cities.
+- **ARENA-012 found 31 physically impossible rows in a 144,953-row snapshot** of the then-tracked export, with 36 rule violations across 23 cities. The scan was not rerun on the later 146,669-row archive.
 - **In part of 2023, the published times for 18 cities imply incorrect effective coordinates.** The resulting times differ by up to 16 minutes.
 - Dar al-Ifta republishes ESA's values. Twenty archived snapshots match exactly, so it is not an independent calculation.
 - A comparison with salatcalendar.com remains incomplete because ten of the 24 city locations were not resolved by that service.
@@ -96,6 +96,7 @@ The tracked archive contains 2,191 dates from 1 January 2022 to 31 December 2027
 The CSV export is the source for the working database and the six annual workbooks. Anyone can check the database rebuild with:
 
 ```sh
+node scripts/rebuild_db.mjs --force
 node scripts/rebuild_db.mjs --verify
 ```
 

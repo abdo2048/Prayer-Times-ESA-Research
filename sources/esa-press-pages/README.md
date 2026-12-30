@@ -18,7 +18,7 @@ parameters on a public page — and it was **closed as false** on 2026-12-14. Al
 three pages are content of the **presses sector** (قطاع المطابع): machine
 inventories, printing history, directorate remit. **Zero prayer-time material.**
 
-The by-product is a real finding (FINDINGS §13.4.1): printing is executed by a
+The by-product is a real finding (FINDINGS.md §13.4.1): printing is executed by a
 separate sector from the geodesy/calendar directorate that computes the times.
 That is *why* the printed and web calendars agree to the minute — same upstream
 numbers, two downstream channels.

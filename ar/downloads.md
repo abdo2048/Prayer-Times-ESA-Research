@@ -74,16 +74,17 @@ nav_order: 11
 | [observations.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.csv.gz) | 2.85 MB | الصفوف الـ146,669 كلها، وتتضمن 15 عمودًا. |
 | [days.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/days.csv.gz) | 22 KB | سجل عمليات الجمع، صف واحد لكل تاريخ جرى طلبه (2,191 تاريخًا). |
 | [runs.csv.gz](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/runs.csv.gz) | أقل من 1 KB | عمليات الجمع الست وإحصاءاتها. |
-| [observations.sha256](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.sha256) | أقل من 1 KB | بصمة أعمدة مواقيت الصلاة الستة في كل صف، ويتحقق منها الأمر \`rebuild_db.mjs --verify\`. |
+| [observations.sha256](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/export/observations.sha256) | أقل من 1 KB | {% include glossary-term.html key="observations-digest" label="بصمة بيانات المواقيت" id="observations-digest-downloads-ar" %} للتاريخ ومفتاح المدينة وأعمدة مواقيت الصلاة الستة في كل صف. ويتحقق منها الأمر \`rebuild_db.mjs --verify\`. |
 | [schema.sql](https://github.com/abdo2048/Prayer-Times-ESA-Research/blob/main/data/schema.sql) | أقل من 1 KB | تعريفات الجداول. |
 
-يمكن التحقق من إعادة بناء البيانات:
+على نسخة جديدة من المستودع، أنشئ قاعدة البيانات المحلية أولًا، ثم تحقق من مدخلاتها:
 
 \`\`\`sh
+node scripts/rebuild_db.mjs --force
 node scripts/rebuild_db.mjs --verify
 \`\`\`
 
-يجب أن يطبع الأمر \`IDENTICAL\`.
+يجب أن يطبع التحقق الكلمة \`IDENTICAL\`. ينشئ الأمر \`--force\` ملف قاعدة البيانات المحلي الدائم من ملفات CSV؛ أما \`--verify\` فيبني قاعدة مؤقتة للتحقق ولا ينشئ الملف الدائم. وتغطي البصمة التاريخ ومفتاح المدينة وأوقات الصلاة الستة، لا ملف SQLite كاملًا ولا جداول بيانات الجمع الوصفية.
 
 يحفظ الحقل \`city_label\` الاسم العربي الذي استخدمته الهيئة، بما في ذلك حروف التطويل. أما الحقل \`raw_times\` فيحفظ النصوص الزمنية كما أرسلها الخادم، بما في ذلك اختلاف المسافات وحذف الأصفار الأولى. استخدم \`city_key\` عند ربط السجلات، لأنه المفتاح الموحّد.
 

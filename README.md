@@ -28,7 +28,7 @@ The fitted tier is the canonical v2.1 model. The earlier v1 model, which evaluat
 - ESA's 2027 annual table matches the Authority's live calendar on 157,314 of 157,320 values. All 157,320 are within one minute.
 - Dar al-Ifta's archived prayer pages matched ESA in all 20 Wayback snapshots tested. It is not an independent calculation source for those dates.
 - During eight months in 2023, 18 cities published times belonging to another location. A live re-fetch of the same 1,944 rows found no differences.
-- A scan of the full archive found 31 rows with 36 physical-invariant violations across 23 cities.
+- ARENA-012's invariant scan found 31 failing rows and 36 physical-invariant violations across 23 cities in the then-tracked 144,953-row snapshot. It was not rerun on the expanded 146,669-row archive.
 
 ## How the model works
 
