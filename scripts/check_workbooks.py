@@ -33,6 +33,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 
 import make_workbooks as mw
+from make_research_adjusted_2027 import build_research_adjusted_2027
 
 DB = os.path.join(ROOT, "data", "esa.sqlite")
 EXPORT_SHA = os.path.join(ROOT, "data", "export", "observations.sha256")
@@ -181,8 +182,38 @@ def main():
             for sheet, coord, old, new in cell_diffs(want, got):
                 print("    [%s] %s  committed=%r  rebuilt=%r" % (sheet, coord, old, new))
 
+        # Rebuild the research-adjusted companion from the freshly rebuilt
+        # 2027 ESA-source workbook, then compare every workbook part and cell.
+        adjusted_got = os.path.join(tmp, "2027-research-adjusted.xlsx")
+        build_research_adjusted_2027(os.path.join(tmp, "2027.xlsx"), adjusted_got)
+        adjusted_want = os.path.join(WORKBOOKS, "2027-research-adjusted.xlsx")
+        if not os.path.exists(adjusted_want):
+            print("2027-research-adjusted  MISSING  %s" % adjusted_want)
+            bad.append("2027-research-adjusted")
+        else:
+            hg, hw = sha256(adjusted_got), sha256(adjusted_want)
+            if hg == hw:
+                print("2027-research-adjusted  MATCH    %s" % hg[:16])
+            else:
+                pa, pb = zip_parts(adjusted_want), zip_parts(adjusted_got)
+                names = sorted(set(pa) | set(pb))
+                part_bad = [n for n in names if pa.get(n, (None,))[0] != pb.get(n, (None,))[0]]
+                if not part_bad:
+                    print("2027-research-adjusted  SAME CONTENT  committed=%s rebuilt=%s"
+                          % (hw[:16], hg[:16]))
+                else:
+                    bad.append("2027-research-adjusted")
+                    print("2027-research-adjusted  DRIFT  committed=%s rebuilt=%s"
+                          % (hw[:16], hg[:16]))
+                    for n in part_bad:
+                        print("    part %s  committed=%s  rebuilt=%s"
+                              % (n, (pa.get(n) or ("absent",))[0][:12],
+                                 (pb.get(n) or ("absent",))[0][:12]))
+                    for sheet, coord, old, new in cell_diffs(adjusted_want, adjusted_got):
+                        print("    [%s] %s  committed=%r  rebuilt=%r" % (sheet, coord, old, new))
+
         if not bad:
-            print("WORKBOOKS OK — all six rebuild with identical content")
+            print("WORKBOOKS OK — all six annual files and the research-adjusted 2027 companion rebuild with identical content")
             return 0
         print("WORKBOOKS DRIFT — %d of %d differ: %s"
               % (len(bad), len(YEARS), ", ".join(str(y) for y in bad)))
