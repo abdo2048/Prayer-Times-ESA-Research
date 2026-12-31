@@ -213,7 +213,7 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
     log.append([
         "City", "Documented source-table issue", "What the 2027 daily block shows",
         "Reference longitude E", "Reference latitude N", "Latitude used by fitted tier",
-        "Dates recalculated", "City-day rows", "Prayer-time values replaced", "Evidence",
+        "Dates recalculated", "City-day rows", "Prayer-time values recalculated", "Evidence",
     ])
     _header(log, 1, 10)
     for city in ("طابا", "الحمام", "بلطيم"):
@@ -323,7 +323,7 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
 
     print(
         "2027 research-adjusted companion: %d source rows; %d rows recalculated; "
-        "%d time cells replaced; %s"
+        "%d time cells recalculated; %s"
         % (max(0, adjusted.max_row - 1), sum(changed_city_days.values()),
            changed_values, output_path)
     )
