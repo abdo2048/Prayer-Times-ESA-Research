@@ -1,0 +1,68 @@
+name: regenerate 2027 workbooks
+
+on:
+  push:
+    branches:
+      - feat/2027-workbook-anomalies-adjusted
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-2027-workbooks
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: generate and verify 2027 workbook editions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: \${{ github.ref_name }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: install the workbook writer
+        run: pip install --quiet 'openpyxl==3.1.5'
+
+      - name: rebuild and verify the working database
+        run: |
+          set -euo pipefail
+          node scripts/rebuild_db.mjs --force
+          node scripts/rebuild_db.mjs --verify | tee /tmp/rebuild.txt
+          grep -q '^IDENTICAL$' /tmp/rebuild.txt
+
+      - name: regenerate all annual source workbooks
+        run: python scripts/make_workbooks.py --all
+
+      - name: build the 2027 research-adjusted companion
+        run: |
+          python scripts/make_research_adjusted_2027.py \\
+            --input data/workbooks/2027.xlsx \\
+            --output data/workbooks/2027-research-adjusted.xlsx
+
+      - name: check every workbook from a fresh scratch rebuild
+        run: python scripts/check_workbooks.py
+
+      - name: record the generated workbook hashes
+        run: |
+          sha256sum data/workbooks/2027.xlsx data/workbooks/2027-research-adjusted.xlsx
+
+      - name: commit only the two 2027 workbook outputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/workbooks/2027.xlsx data/workbooks/2027-research-adjusted.xlsx
+          if git diff --cached --quiet; then
+            echo "2027 workbook outputs are already current"
+            exit 0
+          fi
+          git commit -m "data: add annotated and research-adjusted 2027 workbooks"
+          git push origin "HEAD:\${GITHUB_REF_NAME}"

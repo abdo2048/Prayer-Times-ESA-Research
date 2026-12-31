@@ -282,7 +282,7 @@ def build_readme(ws, year, meta):
         ("Columns", "Date · City (Arabic) · City (English) · Fajr · Sunrise · Dhuhr · Asr · Maghrib · Isha · Notes"),
         ("English city names", "Editorial navigation aid only. The Arabic name is authoritative; "
                                "the Authority has no English list."),
-        ("Notes sheet", "One row per flagged city-day, with the exact quantity that makes it wrong."),
+        ("Notes sheet", "One row per issue or affected city/date window, with its scope and evidence."),
         ("Locations sheet", "The city roster for this year, with the first and last date each appears."),
     ]
     for k, v in rows:
@@ -297,9 +297,9 @@ def build_readme(ws, year, meta):
         (FILL_IMPOSSIBLE, "Impossible row",
          "The six times contradict each other, under any coordinates or any angles. "
          "See the Notes sheet for the arithmetic."),
-        (FILL_WRONG_COORD, "Wrong coordinates",
-         "The Authority served a different town's timetable for part of 2023. "
-         "The shift is real and measurable, between about 0.6 and 16 minutes."),
+        (FILL_WRONG_COORD, "Location or source-table mismatch",
+         "A published city block may use another location's coordinates or copied times. "
+         "The Notes sheet identifies the affected city, date range and evidence."),
         (FILL_INCOMPLETE, "Year not fully published",
          "The Authority's own site returned nothing for this city on these dates. "
          "The row is absent, not wrong."),
@@ -469,6 +469,66 @@ def collect_year(year, names, invariants, breakpoints):
                     row["note_short"] = "Wrong coordinates — see Notes"
                     break
         rows.append(row)
+
+    # 2027 source-table anomalies. These annotations describe the Authority's
+    # published daily values; they never alter a time cell. One note per city
+    # block is more useful than 365 repeated notes for the same defect.
+    if year == 2027:
+        known = [
+            {
+                "city": "طابا", "kind": "source-longitude",
+                "text": ("The 2027 daily block implies approximately 29.464° N, 30.944° E. "
+                         "The historical reference position inferred from 1,074 clean-era days "
+                         "is 29.466° N, 34.393° E. The latitude agrees; the longitude does not "
+                         "(about 334 km between the implied and reference positions). This is a "
+                         "source-table coordinate defect, not a correction made in this workbook."),
+            },
+            {
+                "city": "الحمام", "kind": "copied-city-row",
+                "text": ("All 365 daily rows (all six prayer columns) are digit-identical to الفيوم. "
+                         "The row is therefore a copied timetable, not an independently computed "
+                         "El-Hammam block. The historical El-Hammam reference position is "
+                         "29.393° E, 30.827° N. The source values are preserved unchanged here."),
+            },
+            {
+                "city": "بلطيم", "kind": "source-coordinate-pair",
+                "text": ("The 2027 daily block is displaced by about 52 km and is consistent with "
+                         "a partly swapped coordinate pair (approximately 31.54° E, 31.10° N), "
+                         "rather than the historical inferred reference position 31.095° E, "
+                         "31.351° N. The source values are preserved unchanged here."),
+            },
+        ]
+        for item in known:
+            affected = [r for r in rows if r["city_ar"] == item["city"]]
+            if len(affected) != 365:
+                sys.exit("2027 workbook expected 365 rows for %s, found %d" %
+                         (item["city"], len(affected)))
+            for r in affected:
+                r["fill"] = FILL_WRONG_COORD
+                r["note_short"] = "Known 2027 source-table anomaly — see Notes"
+            notes.append({
+                "date": datetime.date(2027, 1, 1), "city_ar": item["city"],
+                "city_en": names.get(item["city"], ""),
+                "cols": "All six times — 365 dates", "text": item["text"],
+                "fill": FILL_WRONG_COORD, "short": "Known 2027 source-table anomaly — see Notes",
+                "kind": item["kind"],
+            })
+
+        # This defect belongs to the separate 1448 Ramadan imsakiyya, not the
+        # annual daily grid. Keep a visible note, but do not shade or change the
+        # sound daily rows for Matrouh.
+        notes.append({
+            "date": datetime.date(2027, 2, 8), "city_ar": "مطروح",
+            "city_en": names.get("مطروح", "Matrouh"),
+            "cols": "Ramadan 1448 imsakiyya only — not the daily grid",
+            "text": ("The annual daily 2027 block for مطروح (مرسى مطروح) is supported by the "
+                     "city's historical reference position and is not changed. A separate "
+                     "29-day row in the Ramadan 1448 imsakiyya was found digit-identical to "
+                     "الاسكندرية across its eight columns. This is a defect in the separate "
+                     "Ramadan table; it does not make the annual daily rows wrong."),
+            "fill": FILL_WRONG_COORD, "short": "Ramadan-table duplicate — daily rows retained",
+            "kind": "ramadan-only",
+        })
 
     # one Note row per city per wrong-coordinate window (not one per day)
     for ck, bps in brk_by.items():
@@ -641,6 +701,17 @@ def year_limits(year, rows, notes, names, facts):
                     "2027 is a forward-harvested calendar: the Authority published it ahead of the year. "
                     "It was excluded from numerical fitting but used once for method selection, so it is "
                     "a validation year rather than an untouched one. 2028 is the next untouched calendar."))
+        lim.append((FILL_WRONG_COORD,
+                    "Three daily city blocks have documented source-table anomalies: طابا (wrong longitude), "
+                    "الحمام (365-day copied row from الفيوم) and بلطيم (displaced coordinate pair). "
+                    "Their 1,095 city-day rows are shaded and explained in the Notes sheet. The fourth "
+                    "note concerns مرسى مطروح's separate Ramadan 1448 imsakiyya only; its annual daily "
+                    "rows are retained unchanged."))
+        lim.append((None,
+                    "A separate research-adjusted companion workbook recalculates only طابا، الحمام and "
+                    "بلطيم from historical inferred reference positions with the canonical v2.1 fitted "
+                    "tier. It preserves the ESA source sheet side by side. These are research-derived "
+                    "alternatives, not official corrections issued by the Authority."))
     if roster["absent"]:
         n_abs = len(roster["absent"])
         if n_abs == 1:
