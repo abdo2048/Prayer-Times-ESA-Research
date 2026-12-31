@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: regenerate-2027-workbooks
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
