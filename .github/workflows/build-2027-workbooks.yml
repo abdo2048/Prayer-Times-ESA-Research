@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: regenerate-2027-workbooks
+  group: regenerate-2027-workbooks-focused
   cancel-in-progress: true
 
 jobs:
