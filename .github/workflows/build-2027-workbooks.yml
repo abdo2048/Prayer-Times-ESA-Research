@@ -39,19 +39,17 @@ jobs:
           node scripts/rebuild_db.mjs --verify | tee /tmp/rebuild.txt
           grep -q '^IDENTICAL$' /tmp/rebuild.txt
 
-      - name: regenerate all annual source workbooks
-        run: python scripts/make_workbooks.py --all
+      - name: regenerate the 2027 ESA-as-published workbook
+        run: python scripts/make_workbooks.py --year 2027
 
       - name: build the 2027 research-adjusted companion
-        run: |
-          python scripts/make_research_adjusted_2027.py --input data/workbooks/2027.xlsx --output data/workbooks/2027-research-adjusted.xlsx
+        run: python scripts/make_research_adjusted_2027.py --input data/workbooks/2027.xlsx --output data/workbooks/2027-research-adjusted.xlsx
 
-      - name: check every workbook from a fresh scratch rebuild
-        run: python scripts/check_workbooks.py
+      - name: verify both 2027 workbook editions from a fresh scratch rebuild
+        run: python scripts/check_2027_workbooks.py
 
       - name: record the generated workbook hashes
-        run: |
-          sha256sum data/workbooks/2027.xlsx data/workbooks/2027-research-adjusted.xlsx
+        run: sha256sum data/workbooks/2027.xlsx data/workbooks/2027-research-adjusted.xlsx
 
       - name: commit only the two 2027 workbook outputs
         run: |
