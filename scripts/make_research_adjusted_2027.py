@@ -25,11 +25,6 @@ if HERE not in sys.path:
 from make_workbooks import archive_stamp, pin_modified
 
 PRAYERS = ("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha")
-REFERENCE = {
-    "طابا": (34.393, 29.466),
-    "الحمام": (29.393, 30.827),
-    "بلطيم": (31.095, 31.351),
-}
 ISSUES = {
     "طابا": (
         "Wrong longitude in the 2027 daily block",
@@ -148,6 +143,7 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
     changed_city_days = {city: 0 for city in corrections}
     changed_values = 0
     matched_dates = {city: set() for city in corrections}
+    audit_rows = []
     for row_num in range(2, adjusted.max_row + 1):
         city = adjusted.cell(row_num, 2).value
         date_key = _date_key(adjusted.cell(row_num, 1).value)
@@ -162,8 +158,18 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
         for col in range(1, 11):
             adjusted.cell(row_num, col).fill = PatternFill(fill_type=None)
         for col, prayer in enumerate(PRAYERS, start=4):
+            source_time = source.cell(row_num, col).value
+            if not isinstance(source_time, time):
+                raise ValueError(city + " " + date_key + ": source " + prayer + " is not an Excel time")
+            replacement_time = _time_value(times[prayer])
+            source_minutes = source_time.hour * 60 + source_time.minute
+            replacement_minutes = replacement_time.hour * 60 + replacement_time.minute
+            audit_rows.append([
+                date_key, city, prayer, source_time, replacement_time,
+                replacement_minutes - source_minutes,
+            ])
             cell = adjusted.cell(row_num, col)
-            cell.value = _time_value(times[prayer])
+            cell.value = replacement_time
             cell.number_format = "h:mm AM/PM"
             cell.fill = PatternFill("solid", fgColor=PALE_GREEN)
             cell.alignment = Alignment(horizontal="center", vertical="center")
@@ -183,7 +189,9 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
                 str(changed_city_days[city]) + " rows and " + str(len(matched_dates[city])) + " dates"
             )
     if changed_values != 365 * 3 * 6:
-        raise ValueError("Expected 6,570 changed prayer cells, found " + str(changed_values))
+        raise ValueError("Expected 6,570 recalculated prayer cells, found " + str(changed_values))
+    if len(audit_rows) != 365 * 3 * 6:
+        raise ValueError("Expected 6,570 value-by-value audit records, found " + str(len(audit_rows)))
 
     adjusted.auto_filter.ref = "A1:K" + str(adjusted.max_row)
     adjusted.freeze_panes = "D2"
@@ -193,11 +201,11 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
     _key_value_sheet(cover, "2027 — Research-adjusted edition", [
         ("Purpose", "A research companion to ESA's published 2027 daily calendar. It preserves the source values and displays a separate, reproducible alternative for three documented city-block defects."),
         ("Important status", "This is NOT an official ESA correction or an official prayer-time publication. The replacement values are calculated by this research project from its reconstructed v2.1 model."),
-        ("What changed", "Only طابا, الحمام and بلطيم have replacement times in Research-Adjusted Times: 365 dates × six prayer columns per city = 6,570 time cells. The other 75 city blocks are copied unchanged from ESA."),
+        ("What changed", "Only طابا, الحمام and بلطيم have replacement times in Research-Adjusted Times: 365 dates × six prayer columns per city = 6,570 recalculated time cells. The other 75 city blocks are copied unchanged from ESA."),
         ("What did not change", "The original ESA times remain intact in ESA Published Times. The archive database, tracked CSV export and source PDF are not changed by this generator."),
         ("Matrouh", "مرسى مطروح's annual daily block is retained unchanged. The documented duplicate is in the separate Ramadan 1448 imsakiyya, where its row matches Alexandria; see the Ramadan 1448 Comparison sheet."),
         ("Halayeb", "حلايب is not adjusted. Its 2027 fit is flagged as unresolved/poorly conditioned in the research record, so this companion does not guess a replacement."),
-        ("How to audit", "Compare ESA Published Times with Research-Adjusted Times, then read the per-city reasoning and links in Correction Log and Method & Sources."),
+        ("How to audit", "Compare ESA Published Times with Research-Adjusted Times, then inspect all 6,570 original/replacement prayer-cell pairs in Value-by-Value Audit. Read the per-city reasoning in Correction Log and Method & Sources."),
         ("2027 status", "The 2027 calendar is forward validation, not a fully blind test: D-030 consulted it once to select the Asr convention. 2028 is the next untouched annual calendar."),
     ])
 
@@ -211,7 +219,9 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
     for city in ("طابا", "الحمام", "بلطيم"):
         meta = correction_data["cities"][city]
         issue, evidence, citation = ISSUES[city]
-        lon, lat = REFERENCE[city]
+        reference = meta["reference_position"]
+        lon = reference["longitude_east"]
+        lat = reference["latitude_north"]
         log.append([
             city, issue, evidence, lon, lat, meta["fitted_tier_latitude_used"],
             "2027-01-01 through 2027-12-31", 365, 365 * 6,
@@ -227,6 +237,24 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
         log.column_dimensions[col].width = width
     log.freeze_panes = "A2"
     log.auto_filter.ref = "A1:J" + str(log.max_row)
+
+    audit = wb.create_sheet("Value-by-Value Audit")
+    audit.append([
+        "Date", "City", "Prayer", "ESA published time",
+        "Research-calculated time", "Difference (minutes; research minus ESA)",
+    ])
+    _header(audit, 1, 6)
+    for row in audit_rows:
+        audit.append(row)
+        row_num = audit.max_row
+        audit.cell(row_num, 1).number_format = "yyyy-mm-dd"
+        audit.cell(row_num, 4).number_format = "h:mm AM/PM"
+        audit.cell(row_num, 5).number_format = "h:mm AM/PM"
+        audit.cell(row_num, 6).number_format = '+0;-0;0'
+    for col, width in {"A": 13, "B": 18, "C": 16, "D": 22, "E": 25, "F": 38}.items():
+        audit.column_dimensions[col].width = width
+    audit.freeze_panes = "A2"
+    audit.auto_filter.ref = "A1:F" + str(audit.max_row)
 
     method = wb.create_sheet("Method & Sources")
     _key_value_sheet(method, "Method, reference positions and sources", [
@@ -278,7 +306,7 @@ def build_research_adjusted_2027(input_path, output_path, corrections_json_path=
 
     desired = [
         "Research Read Me", "Research-Adjusted Times", "ESA Published Times",
-        "Correction Log", "Method & Sources", "Ramadan 1448 Comparison",
+        "Correction Log", "Value-by-Value Audit", "Method & Sources", "Ramadan 1448 Comparison",
     ]
     desired.extend(name for name in wb.sheetnames if name not in desired)
     wb._sheets = [wb[name] for name in desired]
