@@ -282,7 +282,8 @@ def build_readme(ws, year, meta):
         ("Columns", "Date · City (Arabic) · City (English) · Fajr · Sunrise · Dhuhr · Asr · Maghrib · Isha · Notes"),
         ("English city names", "Editorial navigation aid only. The Arabic name is authoritative; "
                                "the Authority has no English list."),
-        ("Notes sheet", "One row per issue or affected city/date window, with its scope and evidence."),
+        ("Notes sheet", "One row per issue or affected city/date window, with its scope and evidence."
+         if year == 2027 else "One row per flagged city-day, with the exact quantity that makes it wrong."),
         ("Locations sheet", "The city roster for this year, with the first and last date each appears."),
     ]
     for k, v in rows:
@@ -297,9 +298,13 @@ def build_readme(ws, year, meta):
         (FILL_IMPOSSIBLE, "Impossible row",
          "The six times contradict each other, under any coordinates or any angles. "
          "See the Notes sheet for the arithmetic."),
-        (FILL_WRONG_COORD, "Location or source-table mismatch",
-         "A published city block may use another location's coordinates or copied times. "
-         "The Notes sheet identifies the affected city, date range and evidence."),
+        (FILL_WRONG_COORD,
+         "Location or source-table mismatch" if year == 2027 else "Wrong coordinates",
+         ("A published city block may use another location's coordinates or copied times. "
+          "The Notes sheet identifies the affected city, date range and evidence.")
+         if year == 2027 else
+         ("The Authority served a different town's timetable for part of 2023. "
+          "The shift is real and measurable, between about 0.6 and 16 minutes.")),
         (FILL_INCOMPLETE, "Year not fully published",
          "The Authority's own site returned nothing for this city on these dates. "
          "The row is absent, not wrong."),
