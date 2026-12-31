@@ -1,6 +1,6 @@
 # `scripts/` — a map, not a folder hierarchy
 
-There are 126 executable scripts here and they are **deliberately flat**. Moving them into
+There are 129 executable scripts here and they are **deliberately flat**. Moving them into
 `lib/`, `probes/`, `harvest/` would have broken the 54 script paths cited across
 `FINDINGS.md`, `RESUME.md`, `collab/`, and `reports/` — and a citation whose path
 404s is worse than an untidy directory. So the structure is *this file*: the
@@ -12,7 +12,8 @@ Read the tier you need, not the directory.
 
 ## Tier 1 — the runnable spine
 
-Five scripts do the actual work. Everything else is evidence-gathering that has
+Five scripts form the core runnable spine. The dedicated 2027 workbook chain is
+documented separately below; the remaining scripts are evidence-gathering that has
 already happened.
 
 | Script | What it does | Run it as |
@@ -28,6 +29,24 @@ working database, then `node scripts/rebuild_db.mjs --verify`, then
 `node scripts/eras_v2.mjs`. If `data/esa.sqlite` already exists, do not overwrite
 it; start with `--verify`. Verification uses a temporary rebuild and does not
 create the persistent working database.
+
+## 2027 workbook editions
+
+The annual source workbooks are generated from the archived ESA observations. The
+2027 source workbook preserves the Authority's daily values and adds notes for the
+three documented city-block defects. A separate companion applies the existing v2.1
+fitted tier to طابا, الحمام and بلطيم while retaining the ESA values and a cell-by-cell
+audit trail.
+
+| Script | What it does | Run it as |
+|---|---|---|
+| `make_workbooks.py` | Builds deterministic annual source workbooks. The 2027 Notes sheet contains three daily-table anomaly notes plus the separate Ramadan 1448 note for مرسى مطروح; source times are not changed. | `python scripts/make_workbooks.py --year 2027` or `--all` |
+| `generate_2027_research_times.mjs` | Applies the canonical v2.1 fitted tier to the three affected 2027 city blocks at their historical inferred reference positions. No parameter fitting or sweep. | Called by `make_research_adjusted_2027.py`. |
+| `make_research_adjusted_2027.py` | Builds the separate 2027 research companion with ESA Published Times, Research-Adjusted Times, Correction Log, Value-by-Value Audit, Method & Sources and Ramadan 1448 Comparison. | `python scripts/make_research_adjusted_2027.py --input data/workbooks/2027.xlsx --output data/workbooks/2027-research-adjusted.xlsx` |
+| `check_2027_workbooks.py` | Rebuilds the two 2027 editions into a scratch directory and compares every internal workbook part with the committed files. | `python scripts/check_2027_workbooks.py` |
+
+The full `check_workbooks.py` guard also checks the research companion alongside all
+six annual source workbooks.
 
 ## Tier 2 — library
 
